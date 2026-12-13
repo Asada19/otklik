@@ -1,0 +1,51 @@
+# Скачать то, что лежит на сайте, поставить на чистую машину, открыть и снять экран.
+# Запуск вручную после каждой новой версии: gh workflow run check.yml
+name: check
+on: workflow_dispatch
+permissions:
+  contents: read
+env:
+  FILES: https://github.com/Asada19/otklik/releases/latest/download
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - run: |
+          curl -sSLO "$FILES/Otklik-mac-arm64.dmg"
+          curl -sSLO "$FILES/SHA256SUMS.txt"
+          grep mac-arm64 SHA256SUMS.txt | shasum -a 256 -c
+          hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg Otklik-mac-arm64.dmg
+          cp -R /tmp/dmg/Otklik.app /Applications/
+          codesign --verify --deep --strict /Applications/Otklik.app
+          mkdir shots
+          open /Applications/Otklik.app
+          sleep 40
+          screencapture -x shots/mac.png
+          pgrep -fl jobhunt-core
+          cat ~/Library/Application\ Support/JobHuntDesktop/app.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: mac, path: shots }
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - run: |
+          for f in Otklik-linux-amd64.deb Otklik-linux-x86_64.AppImage SHA256SUMS.txt; do curl -sSLO "$FILES/$f"; done
+          grep linux SHA256SUMS.txt | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb imagemagick dbus-x11 ./Otklik-linux-amd64.deb
+          mkdir shots
+          export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
+          Xvfb :99 -screen 0 1400x900x24 & sleep 2
+          JOBHUNT_DATA=$(mktemp -d) dbus-run-session -- otklik & sleep 30
+          import -window root shots/deb.png
+          pkill -x otklik; sleep 5
+          chmod +x Otklik-linux-x86_64.AppImage
+          JOBHUNT_DATA=$(mktemp -d) dbus-run-session -- ./Otklik-linux-x86_64.AppImage & sleep 40
+          import -window root shots/appimage.png
+          pgrep -fl jobhunt-core
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: linux, path: shots }
