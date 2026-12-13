@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung: Otklik installieren und zum ersten Mal starten</title>
+<meta name="description" content="So installierst du Otklik auf Mac, Windows und Linux, startest es zum ersten Mal, schließt ein Modell an und lädst den Lebenslauf hoch.">
+<meta name="theme-color" content="#080809">
+<link rel="canonical" href="https://asada19.github.io/otklik/de/guide/">
+<!--langs-head-->
+<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/guide/">
+<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/en/guide/">
+<link rel="alternate" hreflang="uk" href="https://asada19.github.io/otklik/uk/guide/">
+<link rel="alternate" hreflang="es" href="https://asada19.github.io/otklik/es/guide/">
+<link rel="alternate" hreflang="de" href="https://asada19.github.io/otklik/de/guide/">
+<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/guide/">
+<!--/langs-head-->
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+    <nav aria-label="Bereiche">
+      <a href="../#features">Funktionen</a><a href="../#how">So geht’s</a><a href="../#price">Preis</a><a href="./" aria-current="page">Anleitung</a>
+    </nav>
+    <!--langs--><details class="langs"><summary aria-label="Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>DE</summary><div><a href="../../guide/" hreflang="ru" lang="ru">Русский</a><a href="../../en/guide/" hreflang="en" lang="en">English</a><a href="../../uk/guide/" hreflang="uk" lang="uk">Українська</a><a href="../../es/guide/" hreflang="es" lang="es">Español</a><a href="../../de/guide/" hreflang="de" lang="de" aria-current=true>Deutsch</a></div></details><!--/langs-->
+    <a class="btn small" href="../#download">Download</a>
+  </div>
+</header>
+<main id="main" class="wrap guide">
+  <nav class="toc" aria-label="Inhalt">
+    <a href="#mac">Installation auf dem Mac</a>
+    <a href="#windows">Installation auf Windows</a>
+    <a href="#linux">Installation auf Linux</a>
+    <a href="#search">Deine Suche</a>
+    <a href="#model">Modell mit Schlüssel</a>
+    <a href="#local">Modell auf dem Computer</a>
+    <a href="#resume">Lebenslauf</a>
+    <a href="#apply">So bewirbst du dich</a>
+    <a href="#channels">Kanäle</a>
+    <a href="#data">Wo die Daten liegen</a>
+    <a href="#trouble">Wenn etwas nicht klappt</a>
+  </nav>
+  <div class="text">
+    <h1>Installation und erster Start</h1>
+    <p>Vom Download bis zu den ersten Stellen dauert es ein paar Minuten. Modell und Lebenslauf kannst du später ergänzen.</p>
+
+    <h2 id="mac">Installation auf dem Mac</h2>
+    <p>Du brauchst einen Mac mit Apple Silicon (M1 oder neuer) und macOS 12 oder neuer.</p>
+    <ol>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Lade die DMG-Datei</a>, öffne sie und zieh Otklik in den Ordner „Programme“.</li>
+      <li>Öffne die App. macOS meldet, dass es den Entwickler nicht überprüfen kann. Klick auf „Fertig“, nicht auf „In den Papierkorb legen“.</li>
+      <li>Öffne die Systemeinstellungen und dort „Datenschutz & Sicherheit“. Unten steht eine Zeile zu Otklik: Klick auf „Dennoch öffnen“ und bestätige mit Passwort oder Touch ID.</li>
+    </ol>
+    <p>Das machst du einmal nach der Installation und nach jedem Update, weil die Beta noch nicht mit einem Apple-Zertifikat signiert ist. Im Zweifel vergleiche die Prüfsumme der Datei mit der auf der <a href="https://github.com/Asada19/otklik/releases/latest">Versionsseite</a>:</p>
+    <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
+
+    <h2 id="windows">Installation auf Windows</h2>
+    <p>Du brauchst Windows 10 oder 11 auf einem normalen x64-Prozessor. Administratorrechte sind nicht nötig.</p>
+    <ol>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe">Lade das Installationsprogramm</a> und öffne es. Falls der Browser warnt, dass die Datei selten heruntergeladen wird, wähle „Beibehalten“.</li>
+      <li>Windows zeigt ein blaues Fenster: „Der Computer wurde durch Windows geschützt“. Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.</li>
+      <li>Geh durch die Installation. Otklik erscheint im Startmenü.</li>
+    </ol>
+    <p>Die Warnung erscheint, weil die Beta nicht signiert ist. Im Zweifel vergleiche die Prüfsumme mit der auf der <a href="https://github.com/Asada19/otklik/releases/latest">Versionsseite</a>. Öffne PowerShell und führe aus:</p>
+    <pre><code>Get-FileHash $HOME\Downloads\Otklik-windows-x64-setup.exe</code></pre>
+
+    <h2 id="linux">Installation auf Linux</h2>
+    <p>Du brauchst einen x86-64-Prozessor. Für Ubuntu ab 22.04, Debian ab 12 und Mint ab 21 nimm das <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb">deb-Paket</a>:</p>
+    <pre><code>sudo apt install ~/Downloads/Otklik-linux-amd64.deb</code></pre>
+    <p>Die App erscheint im Menü als Otklik, im Terminal startest du sie mit <code>otklik</code>.</p>
+    <p>Für andere Systeme gibt es ein <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a>. Es muss nicht installiert werden, du erlaubst nur das Ausführen:</p>
+    <pre><code>chmod +x ~/Downloads/Otklik-linux-x86_64.AppImage
+~/Downloads/Otklik-linux-x86_64.AppImage</code></pre>
+    <p>Meldet das AppImage etwas zu FUSE, häng <code>--appimage-extract-and-run</code> an den Befehl oder installiere das Paket <code>libfuse2</code> (in Ubuntu 24.04 heißt es <code>libfuse2t64</code>).</p>
+    <p>Der Modellschlüssel liegt im Passwortspeicher des Systems. GNOME und KDE bringen ihn mit. In anderen Umgebungen installiere <code>gnome-keyring</code>, sonst wird der Schlüssel nicht gespeichert.</p>
+
+    <h2 id="search">Deine Suche</h2>
+    <p>Die App öffnet sich in der Sprache deines Computers. Möchtest du eine andere, wähle sie im ersten Schritt oder später in den Einstellungen.</p>
+    <p>Wähle im ersten Schritt bis zu vier Berufe oder schreib deinen eigenen. Ergänze Erfahrung, Land, Arbeitsform und Gehalt: Außer dem Beruf darf alles leer bleiben.</p>
+    <p>Nach dem Klick auf „Stellen anzeigen“ liest die App die passenden Kanäle der letzten drei Tage. Solange kein Modell angeschlossen ist, werden Stellen nur nach Stichwörtern ausgewählt, ohne Bewertung.</p>
+
+    <h2 id="model">Modell mit Schlüssel</h2>
+    <p>Das Modell liest jede Stelle, vergleicht sie mit deiner Suche und deinem Lebenslauf, bewertet sie und schreibt die Bewerbung. Den Schlüssel holst du dir selbst beim Dienst und zahlst direkt dort.</p>
+    <table>
+      <thead><tr><th>Dienst</th><th>Wo es den Schlüssel gibt</th><th>Gut zu wissen</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com</a></td><td>Es gibt ein kostenloses Kontingent, keine Karte nötig. Dort darf Google die Anfragen zur Verbesserung seiner Produkte nutzen.</td></tr>
+        <tr><td>DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys">platform.deepseek.com</a></td><td>Günstig, zuerst musst du Guthaben aufladen.</td></tr>
+        <tr><td>Claude</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td>Ein Claude-Pro-Abo gilt hier nicht: Der Schlüssel wird separat abgerechnet.</td></tr>
+        <tr><td>ChatGPT</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td>Ein ChatGPT-Plus-Abo gilt hier nicht: Der Schlüssel wird separat abgerechnet.</td></tr>
+        <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/settings/keys">openrouter.ai</a></td><td>Ein Schlüssel für Hunderte Modelle. Die Anfragen gehen darüber an die Firma, deren Modell du gewählt hast.</td></tr>
+        <tr><td>Anderer Dienst</td><td>Beim Dienst selbst</td><td>Alles, was zur OpenAI-API kompatibel ist: Mistral, Groq, Grok oder ein eigener Server. Du brauchst Adresse und Modellnamen.</td></tr>
+      </tbody>
+    </table>
+    <p>Gemini, Claude und ChatGPT gibt es nicht in jedem Land. Jeder Dienst führt eine Liste der Länder.</p>
+    <ol>
+      <li>Erstelle beim Dienst einen Schlüssel und kopiere ihn. Meist wird er nur einmal angezeigt.</li>
+      <li>Wähle in der App beim Schritt „Modell“ oder in den Einstellungen den Dienst und füge den Schlüssel ein. Die App prüft ihn mit einer kurzen Anfrage.</li>
+      <li>Zuerst ist ein günstiges Modell eingestellt, für die Bewertung reicht es. Ein anderes wählst du in den Einstellungen.</li>
+    </ol>
+    <p>Der Schlüssel liegt im Passwortspeicher des Systems. Löschen kannst du ihn jederzeit in den Einstellungen.</p>
+
+    <h2 id="local">Ein Modell auf deinem eigenen Computer</h2>
+    <p>Kostenlos, ohne Schlüssel und ohne Internet: Stellen und Lebenslauf verlassen den Computer nicht. Nötig sind mindestens 8 GB Arbeitsspeicher, besser 16, damit Browser und andere Programme neben dem Modell Platz haben.</p>
+    <ol>
+      <li>Installiere <a href="https://ollama.com/download">Ollama</a>, ein kostenloses Programm für lokale Modelle, und öffne es.</li>
+      <li>Wähle in der App „Auf diesem Computer“. Die Modellliste erscheint von selbst, eins ist als passend für deinen Computer markiert.</li>
+      <li>Klick auf „Laden“. Das leichteste, <code>gemma4:e2b</code>, ist 4,6 GB groß, für Laptops empfehlen wir es. Während es lädt, kannst du die App schon benutzen.</li>
+    </ol>
+    <p>Wir haben es an zehn Beiträgen aus Kanälen geprüft. Werbung hat es aussortiert und der passendsten Stelle die höchste Bewertung gegeben, einige unpassende bekamen aber eine mittlere statt einer niedrigen. Vergleiche die Bewertung also mit dem Stellentext und lies die Nachricht noch einmal. Auf zwei Kernen ohne Grafikkarte dauerte es rund 40 Sekunden pro Stelle. Nach drei Minuten ohne Arbeit gibt das Modell den Speicher frei.</p>
+    <p>Nutzt du LM Studio, schalte dort den lokalen Server ein: Die Modelle erscheinen in derselben Liste.</p>
+
+    <h2 id="resume">Lebenslauf</h2>
+    <p>Zieh eine PDF-, DOCX- oder TXT-Datei ins Fenster. Das Modell verteilt sie auf Felder, du prüfst und speicherst. Steht in der Antwort eine Zahl, Firma oder Fähigkeit, die in der Datei fehlt, bleibt das Feld leer und du siehst eine Warnung.</p>
+    <p>Ohne Modell kannst du den Lebenslauf von Hand ausfüllen. Ein Scan reicht nicht: Der Text in der Datei muss sich markieren lassen.</p>
+
+    <h2 id="apply">So bewirbst du dich</h2>
+    <ol>
+      <li>Öffne eine Stelle und klick auf „Bewerbung vorbereiten“. Nach etwa einer Minute sind Nachricht und CV dafür da.</li>
+      <li>Lies und überarbeite den Text. Das Modell kann sich irren, und dem Recruiter antwortest am Ende du.</li>
+      <li>Kopiere den Text, öffne das PDF und schick beides von deinem Konto an den Recruiter. Der Kontakt steht in der Karte.</li>
+      <li>Klick auf „Ich habe mich beworben“: Die Stelle wandert zu den Bewerbungen, dort siehst du auch, wie viele Tage du schon wartest.</li>
+    </ol>
+    <p>In der Liste hilft die Tastatur: <code>X</code> entfernt eine Stelle, <code>L</code> legt sie für später zurück.</p>
+
+    <h2 id="channels">Kanäle</h2>
+    <p>Die Kanäle werden zu deinem Beruf ausgewählt. Unter „Quellen“ kannst du jeden abschalten und eigene über den Namen hinzufügen. Es gehen nur öffentliche Kanäle: Prüfe, ob sich <code>t.me/s/kanalname</code> im Browser öffnet.</p>
+    <p>Solange die App offen ist, werden die Kanäle jede halbe Stunde geprüft.</p>
+
+    <h2 id="data">Wo die Daten liegen</h2>
+    <ul>
+      <li><b>Mac:</b> <code>~/Library/Application Support/JobHuntDesktop</code></li>
+      <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
+      <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
+    </ul>
+    <p>Dort liegen die Stellendatenbank, dein Lebenslauf und die fertigen CVs. Um alles zu entfernen, lösche den Schlüssel in den Einstellungen, schließe die App und lösche diesen Ordner und die App selbst.</p>
+
+    <h2 id="trouble">Wenn etwas nicht klappt</h2>
+    <h3>Keine Stellen</h3>
+    <p>Schau unter „Quellen“ nach: Bei jedem Kanal steht, wann er gelesen wurde und was schiefging. Sind die Kanäle in Ordnung, füge einen weiteren Beruf hinzu oder nimm überflüssige Fähigkeiten aus der Suche. Außerhalb der IT gibt es weniger englische Kanäle.</p>
+    <h3>Das Modell antwortet nicht</h3>
+    <p>Meist ist das Guthaben beim Dienst leer oder der Schlüssel unvollständig kopiert. Die App schreibt, was genau los ist. Läuft das Modell auf dem Computer, prüfe, ob Ollama geöffnet ist.</p>
+    <h3>Etwas anderes</h3>
+    <p><a href="https://github.com/Asada19/otklik/issues/new">Melde den Fehler</a>: was du getan hast, was du gesehen hast und welches System du nutzt. Häng weder Lebenslauf noch Schlüssel an, die Seite ist öffentlich.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+      <p>Stellen aus Telegram, bewertet nach deinem Lebenslauf. Für Mac, Windows und Linux.</p></div>
+    <nav aria-label="App"><h2>App</h2><a href="../#features">Funktionen</a><a href="../#how">So geht’s</a><a href="../#price">Preis</a><a href="./">Anleitung</a></nav>
+    <nav aria-label="Kontakt"><h2>Kontakt</h2><a href="https://github.com/Asada19/otklik/issues">Fehler melden</a><a href="https://github.com/Asada19/otklik/releases">Alle Versionen</a></nav>
+    <p class="legal">© 2026 Otklik. Nicht verbunden mit Telegram oder den Diensten, deren Modelle du anschließen kannst.</p>
+  </div>
+</footer>
+</body>
+</html>

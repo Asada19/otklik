@@ -7,6 +7,11 @@ permissions:
 env:
   FILES: https://github.com/Asada19/otklik/releases/latest/download
 jobs:
+  pages:  # переводы полные, а страницы на других языках собраны из нынешних русских
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 i18n/build.py && git diff --exit-code
   mac:
     runs-on: macos-15
     timeout-minutes: 15

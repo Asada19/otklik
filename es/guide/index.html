@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía: instalar y abrir Otklik por primera vez</title>
+<meta name="description" content="Cómo instalar Otklik en Mac, Windows y Linux, abrirlo por primera vez, conectar un modelo y subir tu currículum.">
+<meta name="theme-color" content="#080809">
+<link rel="canonical" href="https://asada19.github.io/otklik/es/guide/">
+<!--langs-head-->
+<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/guide/">
+<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/en/guide/">
+<link rel="alternate" hreflang="uk" href="https://asada19.github.io/otklik/uk/guide/">
+<link rel="alternate" hreflang="es" href="https://asada19.github.io/otklik/es/guide/">
+<link rel="alternate" hreflang="de" href="https://asada19.github.io/otklik/de/guide/">
+<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/guide/">
+<!--/langs-head-->
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+    <nav aria-label="Secciones">
+      <a href="../#features">Funciones</a><a href="../#how">Cómo funciona</a><a href="../#price">Precio</a><a href="./" aria-current="page">Guía</a>
+    </nav>
+    <!--langs--><details class="langs"><summary aria-label="Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>ES</summary><div><a href="../../guide/" hreflang="ru" lang="ru">Русский</a><a href="../../en/guide/" hreflang="en" lang="en">English</a><a href="../../uk/guide/" hreflang="uk" lang="uk">Українська</a><a href="../../es/guide/" hreflang="es" lang="es" aria-current=true>Español</a><a href="../../de/guide/" hreflang="de" lang="de">Deutsch</a></div></details><!--/langs-->
+    <a class="btn small" href="../#download">Descargar</a>
+  </div>
+</header>
+<main id="main" class="wrap guide">
+  <nav class="toc" aria-label="Contenido">
+    <a href="#mac">Instalar en Mac</a>
+    <a href="#windows">Instalar en Windows</a>
+    <a href="#linux">Instalar en Linux</a>
+    <a href="#search">Tu búsqueda</a>
+    <a href="#model">Modelo con clave</a>
+    <a href="#local">Modelo en tu ordenador</a>
+    <a href="#resume">Currículum</a>
+    <a href="#apply">Cómo presentarte</a>
+    <a href="#channels">Canales</a>
+    <a href="#data">Dónde están los datos</a>
+    <a href="#trouble">Si algo no funciona</a>
+  </nav>
+  <div class="text">
+    <h1>Instalación y primer inicio</h1>
+    <p>De la descarga a las primeras ofertas pasan unos minutos. El modelo y el currículum se pueden añadir después.</p>
+
+    <h2 id="mac">Instalar en Mac</h2>
+    <p>Necesitas un Mac con Apple Silicon (M1 o posterior) y macOS 12 o posterior.</p>
+    <ol>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Descarga el archivo DMG</a>, ábrelo y arrastra Otklik a la carpeta Aplicaciones.</li>
+      <li>Abre la app. macOS dirá que no puede comprobar el desarrollador. Pulsa «Aceptar», no «Trasladar a la Papelera».</li>
+      <li>Abre Ajustes del Sistema y entra en «Privacidad y seguridad». Abajo verás una línea sobre Otklik: pulsa «Abrir igualmente» y confirma con tu contraseña o Touch ID.</li>
+    </ol>
+    <p>Se hace una vez después de instalar y después de cada actualización, porque la beta aún no está firmada con un certificado de Apple. Si tienes dudas, compara la suma de comprobación del archivo con la de la <a href="https://github.com/Asada19/otklik/releases/latest">página de la versión</a>:</p>
+    <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
+
+    <h2 id="windows">Instalar en Windows</h2>
+    <p>Necesitas Windows 10 u 11 con un procesador x64 normal. No hacen falta permisos de administrador.</p>
+    <ol>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe">Descarga el instalador</a> y ábrelo. Si el navegador avisa de que el archivo se descarga poco, elige conservarlo.</li>
+      <li>Windows muestra una ventana azul: «Windows protegió su PC». Pulsa «Más información» y después «Ejecutar de todas formas».</li>
+      <li>Completa la instalación. Otklik aparece en el menú Inicio.</li>
+    </ol>
+    <p>El aviso aparece porque la beta no está firmada con un certificado. Si tienes dudas, compara la suma de comprobación con la de la <a href="https://github.com/Asada19/otklik/releases/latest">página de la versión</a>. Abre PowerShell y ejecuta:</p>
+    <pre><code>Get-FileHash $HOME\Downloads\Otklik-windows-x64-setup.exe</code></pre>
+
+    <h2 id="linux">Instalar en Linux</h2>
+    <p>Necesitas un procesador x86-64. Para Ubuntu 22.04, Debian 12, Mint 21 o posteriores, usa el <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb">paquete deb</a>:</p>
+    <pre><code>sudo apt install ~/Downloads/Otklik-linux-amd64.deb</code></pre>
+    <p>La app aparece en el menú como Otklik, y desde la terminal se abre con <code>otklik</code>.</p>
+    <p>Para otros sistemas hay una <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a>. No hace falta instalarla, solo permitir que se ejecute:</p>
+    <pre><code>chmod +x ~/Downloads/Otklik-linux-x86_64.AppImage
+~/Downloads/Otklik-linux-x86_64.AppImage</code></pre>
+    <p>Si la AppImage se queja de FUSE, añade <code>--appimage-extract-and-run</code> al comando o instala el paquete <code>libfuse2</code> (en Ubuntu 24.04 se llama <code>libfuse2t64</code>).</p>
+    <p>La clave del modelo se guarda en el almacén de contraseñas del sistema. GNOME y KDE ya lo traen. En otros entornos instala <code>gnome-keyring</code>; si no, la clave no se guardará.</p>
+
+    <h2 id="search">Tu búsqueda</h2>
+    <p>La app se abre en el idioma de tu ordenador. Si quieres otro, elígelo en el primer paso o después en los ajustes.</p>
+    <p>En el primer paso elige hasta cuatro profesiones o escribe la tuya. Añade nivel, país, modalidad y sueldo: salvo la profesión, todo puede quedar vacío.</p>
+    <p>Al pulsar «Mostrar ofertas», la app lee los canales adecuados de los últimos tres días. Mientras no haya un modelo conectado, las ofertas se eligen solo por palabras, sin nota.</p>
+
+    <h2 id="model">Modelo con clave</h2>
+    <p>El modelo lee cada oferta, la compara con tu búsqueda y tu currículum, le pone nota y escribe la candidatura. La clave la consigues en el servicio y le pagas directamente.</p>
+    <table>
+      <thead><tr><th>Servicio</th><th>Dónde conseguir la clave</th><th>A tener en cuenta</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com</a></td><td>Tiene un límite gratuito y no pide tarjeta. En el plan gratuito Google puede usar tus peticiones para mejorar sus productos.</td></tr>
+        <tr><td>DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys">platform.deepseek.com</a></td><td>Barato, pero antes hay que recargar el saldo.</td></tr>
+        <tr><td>Claude</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td>La suscripción a Claude Pro no sirve: la clave se factura aparte.</td></tr>
+        <tr><td>ChatGPT</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td>La suscripción a ChatGPT Plus no sirve: la clave se factura aparte.</td></tr>
+        <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/settings/keys">openrouter.ai</a></td><td>Una clave para cientos de modelos. Las peticiones pasan por él hasta la empresa del modelo que elijas.</td></tr>
+        <tr><td>Otro servicio</td><td>En el propio servicio</td><td>Sirve cualquiera compatible con la API de OpenAI: Mistral, Groq, Grok o tu propio servidor. Hacen falta la dirección y el nombre del modelo.</td></tr>
+      </tbody>
+    </table>
+    <p>Gemini, Claude y ChatGPT no están disponibles en todos los países. Cada servicio publica su lista.</p>
+    <ol>
+      <li>Crea una clave en el servicio y cópiala. Normalmente se muestra una sola vez.</li>
+      <li>En la app, en el paso «Modelo» o en los ajustes, elige el servicio y pega la clave. La app la comprueba con una petición corta.</li>
+      <li>Al principio se activa un modelo barato, suficiente para valorar ofertas. Puedes elegir otro en los ajustes.</li>
+    </ol>
+    <p>La clave se guarda en el almacén de contraseñas del sistema. Puedes borrarla en los ajustes cuando quieras.</p>
+
+    <h2 id="local">Un modelo en tu propio ordenador</h2>
+    <p>Gratis, sin clave y sin internet: las ofertas y tu currículum no salen del ordenador. Hacen falta al menos 8 GB de memoria, mejor 16, para que el navegador y los demás programas quepan junto al modelo.</p>
+    <ol>
+      <li>Instala <a href="https://ollama.com/download">Ollama</a>, un programa gratuito para ejecutar modelos, y ábrelo.</li>
+      <li>En la app elige «En este ordenador». La lista de modelos aparece sola y uno está marcado como adecuado para tu equipo.</li>
+      <li>Pulsa «Descargar». El más ligero, <code>gemma4:e2b</code>, ocupa 4,6 GB y es el que aconsejamos para un portátil. Mientras se descarga puedes usar la app.</li>
+    </ol>
+    <p>Lo probamos con diez publicaciones de canales. Descartó la publicidad y dio la nota más alta a la mejor oferta, pero a algunas que no encajaban les puso una nota media en vez de baja. Por eso, compara la nota con el texto de la oferta y relee el mensaje. Con dos núcleos y sin tarjeta gráfica tardó unos 40 segundos por oferta. Tras tres minutos sin trabajo, el modelo libera la memoria.</p>
+    <p>Si usas LM Studio, activa su servidor local y sus modelos aparecerán en la misma lista.</p>
+
+    <h2 id="resume">Currículum</h2>
+    <p>Arrastra un archivo PDF, DOCX o TXT a la ventana. El modelo lo reparte por campos, y tú los revisas y guardas. Si en su respuesta hay una cifra, empresa o habilidad que no está en el archivo, el campo queda vacío y aparece un aviso.</p>
+    <p>Sin modelo puedes rellenar el currículum a mano. Un escaneo no sirve: hace falta un archivo con texto que se pueda seleccionar.</p>
+
+    <h2 id="apply">Cómo presentarte</h2>
+    <ol>
+      <li>Abre una oferta y pulsa «Preparar la candidatura». En un minuto tendrás el mensaje y el CV para ella.</li>
+      <li>Lee y corrige el texto. El modelo puede equivocarse, y quien responde al reclutador eres tú.</li>
+      <li>Copia el texto, abre el PDF y envíalo al reclutador desde tu cuenta. El contacto está en la ficha.</li>
+      <li>Pulsa «Ya me presenté»: la oferta pasa a Candidaturas, donde también ves cuántos días llevas esperando.</li>
+    </ol>
+    <p>En la lista va bien el teclado: <code>X</code> quita una oferta, <code>L</code> la guarda para luego.</p>
+
+    <h2 id="channels">Canales</h2>
+    <p>Los canales se eligen según tu profesión. En la pantalla «Fuentes» puedes apagar cualquiera y añadir los tuyos por su nombre. Solo sirven los canales públicos: comprueba que <code>t.me/s/nombre_del_canal</code> se abre en el navegador.</p>
+    <p>Mientras la app está abierta, los canales se revisan cada media hora.</p>
+
+    <h2 id="data">Dónde están los datos</h2>
+    <ul>
+      <li><b>Mac:</b> <code>~/Library/Application Support/JobHuntDesktop</code></li>
+      <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
+      <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
+    </ul>
+    <p>Ahí están la base de ofertas, tu currículum y los CV creados. Para borrarlo todo, elimina la clave en los ajustes, cierra la app y borra esta carpeta y la propia app.</p>
+
+    <h2 id="trouble">Si algo no funciona</h2>
+    <h3>No hay ofertas</h3>
+    <p>Mira la pantalla «Fuentes»: en cada canal se ve cuándo se leyó y qué falló. Si los canales están bien, añade otra profesión o quita habilidades de más de la búsqueda. Fuera de IT hay menos canales en inglés.</p>
+    <h3>El modelo no responde</h3>
+    <p>Casi siempre falta saldo en el servicio o la clave se copió incompleta. La app te dirá qué pasó exactamente. Si el modelo está en tu ordenador, comprueba que Ollama esté abierto.</p>
+    <h3>Otra cosa</h3>
+    <p><a href="https://github.com/Asada19/otklik/issues/new">Cuéntanos el error</a>: qué hiciste, qué viste y qué sistema usas. No adjuntes tu currículum ni la clave, la página es pública.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+      <p>Ofertas de Telegram valoradas según tu currículum. Para Mac, Windows y Linux.</p></div>
+    <nav aria-label="App"><h2>App</h2><a href="../#features">Funciones</a><a href="../#how">Cómo funciona</a><a href="../#price">Precio</a><a href="./">Guía</a></nav>
+    <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
+    <p class="legal">© 2026 Otklik. Sin relación con Telegram ni con los servicios cuyos modelos puedes conectar.</p>
+  </div>
+</footer>
+</body>
+</html>

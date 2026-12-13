@@ -13,6 +13,14 @@
 <meta property="og:url" content="https://asada19.github.io/otklik/">
 <meta property="og:image" content="https://asada19.github.io/otklik/media/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<!--langs-head-->
+<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/">
+<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/en/">
+<link rel="alternate" hreflang="uk" href="https://asada19.github.io/otklik/uk/">
+<link rel="alternate" hreflang="es" href="https://asada19.github.io/otklik/es/">
+<link rel="alternate" hreflang="de" href="https://asada19.github.io/otklik/de/">
+<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/">
+<!--/langs-head-->
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -45,6 +53,7 @@
       <a href="#price">Цена</a>
       <a href="guide/">Инструкция</a>
     </nav>
+    <!--langs--><details class="langs"><summary aria-label="Русский"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>RU</summary><div><a href="./" hreflang="ru" lang="ru" aria-current=true>Русский</a><a href="./en/" hreflang="en" lang="en">English</a><a href="./uk/" hreflang="uk" lang="uk">Українська</a><a href="./es/" hreflang="es" lang="es">Español</a><a href="./de/" hreflang="de" lang="de">Deutsch</a></div></details><!--/langs-->
     <a class="btn small" href="#download">Скачать</a>
   </div>
 </header>
@@ -63,7 +72,7 @@
     <p class="fine">Бесплатно, пока идёт бета. Регистрация и вход в Telegram не нужны.</p>
     <p class="fine"><span>macOS 12 и новее, Apple Silicon</span> <span>Windows 10 и 11, x64</span> <span>Linux x86-64: deb или <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
 
-    <div class="window run" id="run" role="img" aria-label="Пример работы: приложение читает 28 каналов, отбирает вакансии тестировщика, оценивает их, собирает CV и пишет сообщение рекрутеру.">
+    <div class="window run" id="run" role="img" aria-label="Пример работы: приложение читает 31 канал, отбирает вакансии тестировщика, оценивает их, собирает CV и пишет сообщение рекрутеру.">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Отклик, проверка каналов</span></div>
       <div class="log" aria-hidden="true">
         <p class="state"><b class="t-good">Готово</b> <span>Тестировщик, удалённо из Грузии</span></p>
@@ -79,7 +88,7 @@
     <header class="title"><span class="badge">Возможности</span><h2>От ленты каналов до готового отклика</h2>
       <p>Приложение берёт на себя чтение, отбор и черновики. Решаешь и отправляешь ты.</p></header>
     <div class="cards">
-      <article class="card t-sent"><svg><use href="#i-feed"/></svg><h3>Читает каналы за тебя</h3><p>Каждые полчаса проверяет открытые каналы под твою профессию. Одна и та же вакансия из трёх каналов придёт один раз.</p><small>90 проверенных каналов, можно добавить свои</small></article>
+      <article class="card t-sent"><svg><use href="#i-feed"/></svg><h3>Читает каналы за тебя</h3><p>Каждые полчаса проверяет открытые каналы под твою профессию. Одна и та же вакансия из трёх каналов придёт один раз.</p><small>97 проверенных каналов, можно добавить свои</small></article>
       <article class="card t-key"><svg><use href="#i-score"/></svg><h3>Оценивает с причиной</h3><p>Модель сравнивает вакансию с твоим запросом и резюме и пишет, что совпало, а за что снизила балл.</p><small>От 0 до 10 у каждой вакансии</small></article>
       <article class="card t-tech"><svg><use href="#i-cv"/></svg><h3>Собирает CV под вакансию</h3><p>Ставит вперёд опыт, который просят, и сохраняет PDF. Цифры и технологии сверяет с твоим резюме: чего там нет, в CV не попадёт.</p><small>Отдельный PDF под каждую вакансию</small></article>
       <article class="card t-sent"><svg><use href="#i-text"/></svg><h3>Пишет рекрутеру</h3><p>Короткое сообщение о том, чем ты подходишь именно сюда. Поправь, скопируй и отправь со своего аккаунта.</p><small>Само ничего не отправляет</small></article>
@@ -148,7 +157,7 @@
       <div class="in">
         <p class="sum"><b>$0</b> <span>без карты и регистрации</span></p>
         <ul class="ticks">
-          <li>Сколько угодно вакансий</li><li>90 каналов и свои</li><li>Оценка с причиной</li><li>CV под каждую вакансию</li>
+          <li>Сколько угодно вакансий</li><li>97 каналов и свои</li><li>Оценка с причиной</li><li>CV под каждую вакансию</li>
           <li>Сообщения рекрутерам</li><li>31 профессия и своя</li><li>Импорт резюме из PDF и DOCX</li><li>Пробелы в навыках</li>
         </ul>
         <div class="get" data-get>
@@ -171,8 +180,9 @@
   <div class="wrap narrow">
     <header class="title"><span class="badge">Вопросы</span><h2>Что обычно спрашивают</h2></header>
     <div class="faq">
-      <details><summary>Откуда берутся вакансии?</summary><p>Из открытых Telegram-каналов. В каталоге 90 каналов, каждый проверен: живой и больше чем наполовину состоит из вакансий. Под твою профессию включаются только подходящие. Любой другой открытый канал можно добавить по имени.</p></details>
+      <details><summary>Откуда берутся вакансии?</summary><p>Из открытых Telegram-каналов. В каталоге 97 каналов, 76 на русском и 21 на английском. Каждый проверен: живой и больше чем наполовину состоит из вакансий. Под твою профессию включаются только подходящие. Любой другой открытый канал можно добавить по имени.</p></details>
       <details><summary>Нужно ли входить в Telegram?</summary><p>Нет. Приложение читает страницы вида t.me/s/канал, которые открыты всем в браузере. Закрытые каналы и чаты оно не видит.</p></details>
+      <details><summary>На каких языках работает приложение?</summary><p>На русском, английском, украинском, испанском и немецком. Сначала берётся язык компьютера, поменять его можно в настройках. На этом языке модель объясняет оценку, а сообщение рекрутеру пишет на языке вакансии. Резюме можно собрать на любом из пяти языков.</p></details>
       <details><summary>Приложение само отправляет отклики?</summary><p>Нет. Оно готовит сообщение и CV, а отправляешь ты: копируешь текст, открываешь чат с рекрутером и прикладываешь PDF. Потом отмечаешь «Я откликнулся», и вакансия переходит в отклики.</p></details>
       <details><summary>Куда уходят мои данные?</summary><p>База, резюме и черновики лежат на твоём компьютере. Когда ты подключаешь модель по ключу, тексты вакансий и твой опыт получает сервис, который ты выбрал: без этого модель не сможет их сравнить. Телефон и почта при оценке не передаются. Исключение — импорт файла: чтобы разложить резюме по полям, модель читает его целиком. Если модель работает на твоём компьютере или не подключена, приложение только читает каналы и никому ничего не передаёт.</p></details>
       <details><summary>Какую модель выбрать?</summary><p>Если не знаешь, начни с Gemini: у него есть бесплатный лимит и карта не нужна. Но на бесплатном уровне Google может использовать запросы для улучшения своих продуктов. Из России и Беларуси Gemini не работает, там возьми DeepSeek: он недорогой, счёт нужно пополнить заранее. Если резюме не должно уходить с компьютера, запусти модель у себя: это бесплатно, но она медленнее и ошибается чаще. <a href="guide/#model">Как подключить</a>.</p></details>

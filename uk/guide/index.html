@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інструкція: встановлення і перший запуск Otklik</title>
+<meta name="description" content="Як установити Otklik на Mac, Windows і Linux, відкрити вперше, підключити модель і завантажити резюме.">
+<meta name="theme-color" content="#080809">
+<link rel="canonical" href="https://asada19.github.io/otklik/uk/guide/">
+<!--langs-head-->
+<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/guide/">
+<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/en/guide/">
+<link rel="alternate" hreflang="uk" href="https://asada19.github.io/otklik/uk/guide/">
+<link rel="alternate" hreflang="es" href="https://asada19.github.io/otklik/es/guide/">
+<link rel="alternate" hreflang="de" href="https://asada19.github.io/otklik/de/guide/">
+<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/guide/">
+<!--/langs-head-->
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">До змісту</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+    <nav aria-label="Розділи">
+      <a href="../#features">Можливості</a><a href="../#how">Як це працює</a><a href="../#price">Ціна</a><a href="./" aria-current="page">Інструкція</a>
+    </nav>
+    <!--langs--><details class="langs"><summary aria-label="Українська"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>UA</summary><div><a href="../../guide/" hreflang="ru" lang="ru">Русский</a><a href="../../en/guide/" hreflang="en" lang="en">English</a><a href="../../uk/guide/" hreflang="uk" lang="uk" aria-current=true>Українська</a><a href="../../es/guide/" hreflang="es" lang="es">Español</a><a href="../../de/guide/" hreflang="de" lang="de">Deutsch</a></div></details><!--/langs-->
+    <a class="btn small" href="../#download">Завантажити</a>
+  </div>
+</header>
+<main id="main" class="wrap guide">
+  <nav class="toc" aria-label="Зміст">
+    <a href="#mac">Встановлення на Mac</a>
+    <a href="#windows">Встановлення на Windows</a>
+    <a href="#linux">Встановлення на Linux</a>
+    <a href="#search">Що шукаєш</a>
+    <a href="#model">Модель за ключем</a>
+    <a href="#local">Модель на комп’ютері</a>
+    <a href="#resume">Резюме</a>
+    <a href="#apply">Як відгукуватися</a>
+    <a href="#channels">Канали</a>
+    <a href="#data">Де лежать дані</a>
+    <a href="#trouble">Якщо не працює</a>
+  </nav>
+  <div class="text">
+    <h1>Встановлення і перший запуск</h1>
+    <p>Від завантаження до перших вакансій кілька хвилин. Модель і резюме можна додати потім.</p>
+
+    <h2 id="mac">Встановлення на Mac</h2>
+    <p>Потрібен Mac на Apple Silicon (M1 і новіші) та macOS 12 або новіша.</p>
+    <ol>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Завантаж файл DMG</a>, відкрий його і перетягни Otklik у папку «Програми».</li>
+      <li>Відкрий застосунок. macOS скаже, що не може перевірити розробника. Натисни «Готово», а не «Перемістити в Смітник».</li>
+      <li>Відкрий «Системні параметри», розділ «Приватність і безпека». Унизу буде рядок про Otklik: натисни «Все одно відкрити» і підтверди паролем або Touch ID.</li>
+    </ol>
+    <p>Так треба зробити один раз після встановлення та після кожного оновлення. Причина: бета ще не підписана сертифікатом Apple. Якщо сумніваєшся, порівняй контрольну суму файлу з тією, що вказана на <a href="https://github.com/Asada19/otklik/releases/latest">сторінці версії</a>:</p>
+    <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
+
+    <h2 id="windows">Встановлення на Windows</h2>
+    <p>Потрібна Windows 10 або 11 на звичайному процесорі x64. Права адміністратора не потрібні.</p>
+    <ol>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe">Завантаж інсталятор</a> і відкрий його. Якщо браузер попередить, що файл завантажують рідко, вибери «Зберегти».</li>
+      <li>Windows покаже синє вікно з попередженням, що комп’ютер захищено. Натисни «Докладніше», потім кнопку, яка все одно запускає програму.</li>
+      <li>Пройди встановлення. Otklik з’явиться в меню «Пуск».</li>
+    </ol>
+    <p>Попередження є, бо бета не підписана сертифікатом. Якщо сумніваєшся, порівняй контрольну суму з тією, що вказана на <a href="https://github.com/Asada19/otklik/releases/latest">сторінці версії</a>. Відкрий PowerShell і виконай:</p>
+    <pre><code>Get-FileHash $HOME\Downloads\Otklik-windows-x64-setup.exe</code></pre>
+
+    <h2 id="linux">Встановлення на Linux</h2>
+    <p>Потрібен процесор x86-64. Для Ubuntu 22.04 і новіших, Debian 12 і новіших, Mint 21 і новіших бери <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb">пакет deb</a>:</p>
+    <pre><code>sudo apt install ~/Downloads/Otklik-linux-amd64.deb</code></pre>
+    <p>Застосунок з’явиться в меню під назвою Otklik, з термінала запускається командою <code>otklik</code>.</p>
+    <p>Для інших систем є <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a>. Його не треба встановлювати, лише дозволити запуск:</p>
+    <pre><code>chmod +x ~/Downloads/Otklik-linux-x86_64.AppImage
+~/Downloads/Otklik-linux-x86_64.AppImage</code></pre>
+    <p>Якщо AppImage пише про FUSE, додай до команди <code>--appimage-extract-and-run</code> або встанови пакет <code>libfuse2</code> (в Ubuntu 24.04 він називається <code>libfuse2t64</code>).</p>
+    <p>Ключ моделі зберігається у сховищі паролів системи. У GNOME і KDE воно вже є. В інших середовищах установи <code>gnome-keyring</code>, інакше ключ не збережеться.</p>
+
+    <h2 id="search">Що шукаєш</h2>
+    <p>Застосунок відкривається мовою комп’ютера. Якщо потрібна інша, вибери її на першому кроці або потім у налаштуваннях.</p>
+    <p>На першому кроці вибери до чотирьох професій або впиши свою. Додай рівень, країну, формат роботи та зарплату: усе, крім професії, можна залишити порожнім.</p>
+    <p>Після кнопки «Показати вакансії» застосунок прочитає відповідні канали за останні три дні. Поки модель не підключена, вакансії відібрані лише за словами, без оцінок.</p>
+
+    <h2 id="model">Модель за ключем</h2>
+    <p>Модель читає кожну вакансію, порівнює з твоїм запитом і резюме, ставить оцінку та пише відгук. Ключ береш у сервісі й платиш йому напряму.</p>
+    <table>
+      <thead><tr><th>Сервіс</th><th>Де взяти ключ</th><th>Що врахувати</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com</a></td><td>Є безкоштовний ліміт, картка не потрібна. На безкоштовному рівні Google може використовувати запити, щоб покращувати свої продукти.</td></tr>
+        <tr><td>DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys">platform.deepseek.com</a></td><td>Недорогий, спершу треба поповнити рахунок.</td></tr>
+        <tr><td>Claude</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td>Підписка Claude Pro не підходить: ключ має окремий рахунок.</td></tr>
+        <tr><td>ChatGPT</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td>Підписка ChatGPT Plus не підходить: ключ має окремий рахунок.</td></tr>
+        <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/settings/keys">openrouter.ai</a></td><td>Один ключ для сотень моделей. Запити йдуть через нього до компанії, чию модель вибрано.</td></tr>
+        <tr><td>Інший сервіс</td><td>У самого сервісу</td><td>Підійде будь-який, сумісний з API OpenAI: Mistral, Groq, Grok або свій сервер. Потрібні адреса та назва моделі.</td></tr>
+      </tbody>
+    </table>
+    <p>Gemini, Claude і ChatGPT працюють не в усіх країнах. Перелік країн є на сайті кожного сервісу.</p>
+    <ol>
+      <li>Створи ключ у сервісі та скопіюй його. Зазвичай його показують один раз.</li>
+      <li>У застосунку на кроці «Модель» або в налаштуваннях вибери сервіс і встав ключ. Застосунок перевірить його коротким запитом.</li>
+      <li>Спочатку вмикається недорога модель, для оцінки вакансій її вистачає. Іншу можна вибрати в налаштуваннях.</li>
+    </ol>
+    <p>Ключ лежить у сховищі паролів системи. Видалити його можна в налаштуваннях будь-коли.</p>
+
+    <h2 id="local">Модель на своєму комп’ютері</h2>
+    <p>Безкоштовно, без ключа та без інтернету: вакансії та резюме не залишають комп’ютер. Потрібно від 8 ГБ пам’яті, краще 16, щоб поруч із моделлю вмістилися браузер та інші програми.</p>
+    <ol>
+      <li>Установи <a href="https://ollama.com/download">Ollama</a>, безкоштовну програму для запуску моделей, і відкрий її.</li>
+      <li>У застосунку вибери «На цьому комп’ютері». Список моделей з’явиться сам, одна з них позначена як придатна для твого комп’ютера.</li>
+      <li>Натисни «Завантажити». Найлегша, <code>gemma4:e2b</code>, важить 4,6 ГБ, для ноутбука радимо її. Поки вона завантажується, застосунком можна користуватися.</li>
+    </ol>
+    <p>Ми перевірили її на десяти дописах із каналів. Рекламу вона відсіяла, найкращій вакансії поставила найвищий бал, але частина чужих отримала середній замість низького. Тому звіряй оцінку з текстом вакансії, а лист перечитуй. На двох ядрах без відеокарти йшло близько 40 секунд на вакансію. Після трьох хвилин без роботи модель звільняє пам’ять.</p>
+    <p>Якщо в тебе LM Studio, увімкни в ній локальний сервер: її моделі з’являться в тому самому списку.</p>
+
+    <h2 id="resume">Резюме</h2>
+    <p>Перетягни файл PDF, DOCX або TXT у вікно. Модель розкладе його по полях, а ти перевіриш і збережеш. Якщо у відповіді є число, компанія чи навичка, яких немає у файлі, поле залишиться порожнім і з’явиться попередження.</p>
+    <p>Без моделі резюме можна заповнити вручну. Скан без тексту не підійде: потрібен файл, у якому текст виділяється.</p>
+
+    <h2 id="apply">Як відгукуватися</h2>
+    <ol>
+      <li>Відкрий вакансію і натисни «Підготувати відгук». За хвилину з’являться повідомлення та CV під неї.</li>
+      <li>Прочитай і виправ текст. Модель може помилитися, а відповідати рекрутеру будеш ти.</li>
+      <li>Скопіюй текст, відкрий PDF і надішли рекрутеру зі свого акаунта. Контакт указано в картці.</li>
+      <li>Натисни «Відгук надіслано»: вакансія перейде у відгуки, там само видно, скільки днів триває очікування.</li>
+    </ol>
+    <p>У списку зручно працювати з клавіатури: <code>X</code> прибирає вакансію, <code>L</code> відкладає.</p>
+
+    <h2 id="channels">Канали</h2>
+    <p>Канали підбираються під професію. На екрані «Джерела» будь-який можна вимкнути, а свій додати за іменем. Підходять лише відкриті канали: перевір, що в браузері відкривається <code>t.me/s/назва_каналу</code>.</p>
+    <p>Поки застосунок відкритий, канали перевіряються щопівгодини.</p>
+
+    <h2 id="data">Де лежать дані</h2>
+    <ul>
+      <li><b>Mac:</b> <code>~/Library/Application Support/JobHuntDesktop</code></li>
+      <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
+      <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
+    </ul>
+    <p>Там база вакансій, резюме та готові CV. Щоб видалити все, видали ключ у налаштуваннях, закрий застосунок, зітри цю папку і сам застосунок.</p>
+
+    <h2 id="trouble">Якщо не працює</h2>
+    <h3>Вакансій немає</h3>
+    <p>Подивися екран «Джерела»: у кожного каналу видно, коли його читали і що пішло не так. Якщо з каналами все гаразд, додай ще одну професію або прибери зайві навички із запиту. Англійською каналів поза IT менше.</p>
+    <h3>Модель не відповідає</h3>
+    <p>Найчастіше на рахунку сервісу немає грошей або ключ скопійовано не повністю. Застосунок напише, що саме сталося. Якщо модель на комп’ютері, перевір, що відкрита Ollama.</p>
+    <h3>Щось інше</h3>
+    <p><a href="https://github.com/Asada19/otklik/issues/new">Напиши про помилку</a>: що ти робиш, що бачиш, яка система. Резюме і ключ не додавай, сторінка відкрита всім.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+      <p>Вакансії з Telegram з оцінкою під твоє резюме. Для Mac, Windows і Linux.</p></div>
+    <nav aria-label="Застосунок"><h2>Застосунок</h2><a href="../#features">Можливості</a><a href="../#how">Як це працює</a><a href="../#price">Ціна</a><a href="./">Інструкція</a></nav>
+    <nav aria-label="Зв’язок"><h2>Зв’язок</h2><a href="https://github.com/Asada19/otklik/issues">Повідомити про помилку</a><a href="https://github.com/Asada19/otklik/releases">Усі версії</a></nav>
+    <p class="legal">© 2026 Otklik. Не пов’язано з Telegram і сервісами, чиї моделі можна підключити.</p>
+  </div>
+</footer>
+</body>
+</html>

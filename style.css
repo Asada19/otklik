@@ -36,6 +36,21 @@ img, video { display: block; max-width: 100%; height: auto; }
 .top nav a { color: var(--soft); text-decoration: none; padding: 8px 0; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
 
+.langs, .langs summary { font: 400 12px/1 var(--mono); letter-spacing: 0; }
+.langs { position: relative; border: 0; }
+.langs summary { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--soft); cursor: pointer; list-style: none; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: none; }
+.langs summary:hover, .langs[open] summary { color: var(--ink); border-color: var(--edge); }
+.langs svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.langs div { position: absolute; right: 0; top: calc(100% + 8px); display: grid; min-width: 168px; padding: 6px; border: 1px solid var(--edge); border-radius: 6px; background: var(--raised); }
+.langs div a { padding: 12px; border-radius: 4px; color: var(--soft); text-decoration: none; }
+.langs div a:hover { background: var(--line); color: var(--ink); }
+.langs div a[aria-current] { color: var(--key); }
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; padding: 10px 56px 10px 24px; position: relative; border-bottom: 1px solid var(--line); background: var(--raised); font-size: 15px; }
+.offer button { position: absolute; right: 12px; top: 50%; width: 36px; height: 36px; margin-top: -18px; border: 0; border-radius: 5px; background: none; color: var(--soft); font: 400 22px/1 var(--mono); cursor: pointer; }
+.offer button:hover { color: var(--ink); }
+
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 22px; border: 1px solid var(--key); border-radius: 5px;
   background: var(--key); color: #17120a; font: 600 13px/1.2 var(--mono); text-decoration: none; transition: background-color .15s, border-color .15s; }
 .btn:hover { background: #ffcb66; border-color: #ffcb66; }
@@ -53,7 +68,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--soft); font: 400 12px/1.4 var(--mono); }
 .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; }
 h1 { margin: 34px auto 0; font: 700 clamp(26px, 5.1vw, 54px)/1.24 var(--mono); letter-spacing: -.045em; }
-h1 span { display: block; }
+h1 span { display: block; text-wrap: balance; }
 .lead { max-width: 660px; margin: 28px auto 0; color: var(--soft); font-size: 19px; line-height: 1.6; text-wrap: pretty; }
 .get { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 .fine { margin-top: 14px; color: var(--dim); font-size: 13.5px; line-height: 1.5; }
@@ -157,7 +172,7 @@ summary { display: flex; justify-content: space-between; gap: 20px; padding: 18p
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; width: 11px; height: 11px; margin-top: 5px; background: linear-gradient(var(--soft) 0 0) 50% / 100% 1.5px no-repeat, linear-gradient(var(--soft) 0 0) 50% / 1.5px 100% no-repeat; }
 details[open] summary::after { background: linear-gradient(var(--key) 0 0) 50% / 100% 1.5px no-repeat; }
-summary:hover { color: var(--key); }
+details:not(.langs) summary:hover { color: var(--key); }
 details p { padding: 0 44px 22px 4px; color: var(--soft); text-wrap: pretty; }
 details p a, .guide a { color: var(--key); text-underline-offset: 3px; }
 
@@ -218,13 +233,15 @@ details p a, .guide a { color: var(--key); text-underline-offset: 3px; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 36px); }
+  .top .wrap { gap: 10px; }
+  .offer { justify-content: flex-start; padding-left: 18px; }
   section { padding: 72px 0; }
   .hero { padding: 48px 0 56px; }
   .lead { font-size: 17px; }
   .get .btn { width: 100%; }
   .fine span { display: block; } .fine span + span { margin-left: 0; }
   .log { padding: 18px 16px; font-size: 11.5px; }
-  .log li { grid-template-columns: 58px 1fr; gap: 10px; }
+  .log li { grid-template-columns: 64px 1fr; gap: 10px; }
   .log li em { display: none; }
   .log ol { min-height: 320px; }
   .cards, .steps, .ticks, .facts { grid-template-columns: 1fr; }

@@ -1,7 +1,7 @@
 // Журнал на первом экране и выбор кнопки под систему посетителя. Без скрипта страница полностью рабочая.
 const RUNS = [
   { state: "Тестировщик, удалённо из Грузии", steps: [
-    ["Каналы", "sent", "Читаю открытые каналы про тестирование", "28 каналов"],
+    ["Каналы", "sent", "Читаю открытые каналы про тестирование", "31 канал"],
     ["Отбор", "", "Подходят по словам, повторы склеены", "41 вакансия"],
     ["Оценка", "key", "Acme, Senior QA Engineer: 8 из 10", "Playwright есть"],
     ["Оценка", "key", "Globex, инженер по тестированию: 7 из 10", "гибрид, Тбилиси"],
@@ -11,7 +11,7 @@ const RUNS = [
     ["Текст", "sent", "Пишу рекрутеру Acme", "черновик"],
     ["Ждёт", "good", "Прочитай, поправь и отправь", ""]] },
   { state: "Frontend-разработчик, Казахстан", steps: [
-    ["Каналы", "sent", "Читаю открытые каналы про фронтенд", "31 канал"],
+    ["Каналы", "sent", "Читаю открытые каналы про фронтенд", "32 канала"],
     ["Отбор", "", "Подходят по словам, повторы склеены", "57 вакансий"],
     ["Оценка", "key", "Umbrella, Frontend Developer: 9 из 10", "React, TypeScript"],
     ["Оценка", "bad", "Hooli, Fullstack: 4 из 10", "половина задач на PHP"],
@@ -21,7 +21,7 @@ const RUNS = [
     ["Текст", "sent", "Пишу рекрутеру Umbrella", "черновик"],
     ["Ждёт", "good", "Прочитай, поправь и отправь", ""]] },
   { state: "Product manager, с переездом", steps: [
-    ["Каналы", "sent", "Читаю открытые каналы про продукт", "26 каналов"],
+    ["Каналы", "sent", "Читаю открытые каналы про продукт", "27 каналов"],
     ["Отбор", "", "Подходят по словам, повторы склеены", "22 вакансии"],
     ["Оценка", "key", "Globex, Product Manager: 8 из 10", "B2B, рост"],
     ["Оценка", "bad", "Initech, Project Manager: 2 из 10", "это не продукт"],
@@ -64,6 +64,7 @@ if (run) {
   }
 }
 
+// --- дальше без перевода ---
 // Кнопка под систему посетителя — первой, остальные становятся второстепенными.
 const agent = navigator.userAgent;
 const os = /Android|iPhone|iPad/.test(agent) ? "" : /Windows/.test(agent) ? "windows" : /Linux/.test(agent) ? "linux" : /Mac/.test(agent) ? "mac" : "";
@@ -72,4 +73,31 @@ if (os) {
     box.prepend(box.querySelector(`[data-os=${os}]`));
     for (const other of box.querySelectorAll(`[data-os]:not([data-os=${os}])`)) other.classList.add("line");
   }
+}
+
+// Страница на другом языке, чем браузер: предлагаем его язык один раз, сами никуда не уводим.
+const OFFER = {
+  ru: ["Эта страница есть на русском", "Открыть", "Закрыть"],
+  en: ["This page is available in English", "Open", "Close"],
+  uk: ["Ця сторінка є українською", "Відкрити", "Закрити"],
+  es: ["Esta página está en español", "Abrir", "Cerrar"],
+  de: ["Diese Seite gibt es auf Deutsch", "Öffnen", "Schließen"],
+};
+const store = { get() { try { return localStorage.getItem("lang-offer"); } catch { return "no"; } }, set() { try { localStorage.setItem("lang-offer", "no"); } catch { /* без памяти */ } } };
+const here = document.documentElement.lang;
+const want = navigator.languages.map(x => x.slice(0, 2).toLowerCase()).find(x => OFFER[x]) || "en";
+const target = document.querySelector(`.langs a[hreflang=${want}]`);
+document.querySelector(".langs")?.addEventListener("click", e => { if (e.target.closest("a")) store.set(); });
+addEventListener("click", e => { for (const box of document.querySelectorAll(".langs[open]")) if (!box.contains(e.target)) box.open = false; });
+addEventListener("keydown", e => { if (e.key === "Escape") for (const box of document.querySelectorAll(".langs[open]")) { box.open = false; box.firstElementChild.focus(); } });
+if (target && want !== here && !store.get()) {
+  const bar = document.createElement("aside"), link = document.createElement("a"), shut = document.createElement("button");
+  const [text, open, close] = OFFER[want];
+  bar.className = "offer"; bar.lang = want;
+  link.href = target.getAttribute("href"); link.textContent = open; link.className = "btn small";
+  shut.type = "button"; shut.ariaLabel = close; shut.textContent = "×";
+  shut.addEventListener("click", () => { store.set(); bar.remove(); });
+  link.addEventListener("click", () => store.set());
+  bar.append(text, link, shut);
+  document.body.prepend(bar);
 }
