@@ -18,6 +18,7 @@ jobs:
           hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg Otklik-mac-arm64.dmg
           cp -R /tmp/dmg/Otklik.app /Applications/
           codesign --verify --deep --strict /Applications/Otklik.app
+          sudo rm -rf /Library/Frameworks/Python.framework  # у людей его нет, а приложение могло бы на него опереться
           mkdir shots
           open /Applications/Otklik.app
           sleep 40
