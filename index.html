@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отклик: вакансии из Telegram с оценкой под твоё резюме</title>
+<meta name="description" content="Приложение для Mac и Linux. Читает каналы с вакансиями в Telegram, оценивает каждую под твоё резюме, готовит сообщение рекрутеру и CV.">
+<meta name="theme-color" content="#080809">
+<link rel="canonical" href="https://asada19.github.io/otklik/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Отклик: вакансии найдутся сами">
+<meta property="og:description" content="Читает каналы с вакансиями в Telegram, оценивает каждую под твоё резюме, готовит сообщение рекрутеру и CV.">
+<meta property="og:url" content="https://asada19.github.io/otklik/">
+<meta property="og:image" content="https://asada19.github.io/otklik/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8c-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2-.1 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.8-1.1-2.8-3.8ZM14.3 5.5c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></g></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.3"/></symbol>
+    <symbol id="i-score" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14.5" r="1.2"/></symbol>
+    <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12ZM9 10.5h7M9 14h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+    <symbol id="i-gap" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-6"/><path d="M16.5 8.5 19 6l2.5 2.5" /></symbol>
+    <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/></symbol>
+    <symbol id="i-seek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="mark.svg" width="28" height="28" alt=""><b>Отклик</b></a>
+    <nav aria-label="Разделы">
+      <a href="#features">Возможности</a>
+      <a href="#how">Как работает</a>
+      <a href="#price">Цена</a>
+      <a href="guide/">Инструкция</a>
+    </nav>
+    <a class="btn small" href="#download">Скачать</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="pill"><i></i>Резюме и отклики хранятся на твоём компьютере</p>
+    <h1><span>Хватит листать каналы.</span> <span class="t-key">Вакансии найдутся сами.</span></h1>
+    <p class="lead">Отклик читает каналы с вакансиями в Telegram, отбирает твою профессию, ставит каждой вакансии оценку и объясняет её. Потом готовит сообщение рекрутеру и CV под эту вакансию.</p>
+    <div class="get" data-get>
+      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Скачать для Mac</a>
+      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Скачать для Linux</a>
+      <a class="btn line" href="#how">Как это работает</a>
+    </div>
+    <p class="fine">Бесплатно, пока идёт бета. Регистрация и вход в Telegram не нужны.</p>
+    <p class="fine"><span>macOS 12 и новее, Apple Silicon</span> <span>Linux x86-64: deb или <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
+
+    <div class="window run" id="run" role="img" aria-label="Пример работы: приложение читает 28 каналов, отбирает вакансии тестировщика, оценивает их, собирает CV и пишет сообщение рекрутеру.">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Отклик 0.1, проверка каналов</span></div>
+      <div class="log" aria-hidden="true">
+        <p class="state"><b class="t-good">Готово</b> <span>Тестировщик, удалённо из Грузии</span></p>
+        <ol></ol>
+      </div>
+    </div>
+    <p class="fine">Пример на вымышленных компаниях.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <header class="title"><span class="badge">Возможности</span><h2>От ленты каналов до готового отклика</h2>
+      <p>Приложение берёт на себя чтение, отбор и черновики. Решаешь и отправляешь ты.</p></header>
+    <div class="cards">
+      <article class="card t-sent"><svg><use href="#i-feed"/></svg><h3>Читает каналы за тебя</h3><p>Каждые полчаса проверяет открытые каналы под твою профессию. Одна и та же вакансия из трёх каналов придёт один раз.</p><small>90 проверенных каналов, можно добавить свои</small></article>
+      <article class="card t-key"><svg><use href="#i-score"/></svg><h3>Оценивает с причиной</h3><p>Модель сравнивает вакансию с твоим запросом и резюме и пишет, что совпало, а за что снизила балл.</p><small>От 0 до 10 у каждой вакансии</small></article>
+      <article class="card t-tech"><svg><use href="#i-cv"/></svg><h3>Собирает CV под вакансию</h3><p>Ставит вперёд опыт, который просят, и сохраняет PDF. Цифры и технологии сверяет с твоим резюме: чего там нет, в CV не попадёт.</p><small>Отдельный PDF под каждую вакансию</small></article>
+      <article class="card t-sent"><svg><use href="#i-text"/></svg><h3>Пишет рекрутеру</h3><p>Короткое сообщение о том, чем ты подходишь именно сюда. Поправь, скопируй и отправь со своего аккаунта.</p><small>Само ничего не отправляет</small></article>
+      <article class="card t-good"><svg><use href="#i-globe"/></svg><h3>Смотрит на твою страну</h3><p>Отмечает, возьмут ли на работу из твоей страны, сколько платят и говорят ли в команде по-русски.</p><small>56 стран в настройках</small></article>
+      <article class="card t-bad"><svg><use href="#i-gap"/></svg><h3>Показывает пробелы</h3><p>Считает, какие навыки чаще всего просят в подходящих вакансиях, а в твоём резюме их нет.</p><small>По вакансиям за последние 30 дней</small></article>
+    </div>
+  </div>
+</section>
+
+<section class="ruled">
+  <div class="wrap">
+    <header class="title"><span class="badge">В деле</span><h2>Видно, почему вакансия тебе подходит</h2>
+      <p>Оценку можно проверить: рядом причина, требования и условия. CV и текст собираются по одной кнопке.</p></header>
+    <div class="pair">
+      <div class="window">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Вакансии</span></div>
+        <div class="jobs">
+          <article class="job open">
+            <b class="grade t-key">8</b>
+            <div><h3>Senior QA Engineer</h3><p><b>Acme</b>, удалённо, Европа <span class="t-good">$3000–4000</span></p>
+              <p class="tags"><span>Playwright</span><span>Python</span><span>Allure</span></p>
+              <p class="why">Playwright и проверка API есть в двух последних местах работы. Минус балл: просят нагрузочное тестирование, в резюме его нет.</p>
+              <p class="marks"><span class="t-good">Можно из Грузии</span> <span class="t-good">Русскоязычная команда</span></p></div>
+          </article>
+          <article class="job"><b class="grade">7</b><div><h3>Инженер по тестированию</h3><p><b>Globex</b>, Тбилиси, гибрид</p></div></article>
+          <article class="job dim"><b class="grade">3</b><div><h3>QA Automation (Java)</h3><p><b>Initech</b>, удалённо. <span class="t-bad">Нужна Java, в резюме Python</span></p></div></article>
+        </div>
+      </div>
+      <div class="window">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Отклик для Acme</span></div>
+        <div class="draft">
+          <h4>Сообщение рекрутеру</h4>
+          <p class="letter">Здравствуйте! Увидела вакансию Senior QA Engineer. В нынешней команде написала 120 автотестов на Playwright: регресс сократился с двух дней до трёх часов. Работаю удалённо из Тбилиси. CV приложила, буду рада созвониться.</p>
+          <h4>Что изменилось в CV</h4>
+          <ul class="diff"><li><b>Выше</b> 120 автотестов на Playwright</li><li><b>Выше</b> Проверка API в CI</li><li><b>Заголовок</b> Senior QA Engineer, Playwright и Python</li><li class="off"><b>Убрано</b> Вёрстка писем, 2019</li></ul>
+          <p class="row" aria-hidden="true"><span class="btn small">Скопировать текст</span><span class="btn small line">Открыть PDF</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <header class="title"><span class="badge">Как работает</span><h2>Первые вакансии через пару минут</h2>
+      <p>Без регистрации и без входа в Telegram. Ключ модели и резюме можно добавить потом.</p></header>
+    <figure class="video">
+      <video src="media/demo.mp4" poster="media/demo.jpg" width="1320" height="860" controls muted playsinline preload="none"></video>
+      <figcaption>Запись приложения. Вакансии и резюме вымышленные.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><svg><use href="#i-get"/></svg><h3>Скачай и открой</h3><p>Один файл для Mac или Linux. Аккаунт заводить не нужно.</p></li>
+      <li><svg><use href="#i-seek"/></svg><h3>Скажи, что ищешь</h3><p>Профессия, уровень, страна и зарплата. Каналы подберутся сами, и вакансии начнут появляться сразу.</p></li>
+      <li><svg><use href="#i-key"/></svg><h3>Подключи модель</h3><p>Вставь свой ключ DeepSeek. Он хранится в системном хранилище паролей, а не в файле.</p></li>
+      <li><svg><use href="#i-cv"/></svg><h3>Загрузи резюме</h3><p>PDF, DOCX или текст разложится по полям. Проверь их, и оценки станут личными.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="price" class="ruled">
+  <div class="wrap narrow">
+    <header class="title"><span class="badge">Цена</span><h2>Бесплатно, пока идёт бета</h2>
+      <p>Приложение новое, и нам важнее узнать, где оно ошибается.</p></header>
+    <div class="window plan">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Отклик, бета</span></div>
+      <div class="in">
+        <p class="sum"><b>$0</b> <span>без карты и регистрации</span></p>
+        <ul class="ticks">
+          <li>Сколько угодно вакансий</li><li>90 каналов и свои</li><li>Оценка с причиной</li><li>CV под каждую вакансию</li>
+          <li>Сообщения рекрутерам</li><li>31 профессия и своя</li><li>Импорт резюме из PDF и DOCX</li><li>Пробелы в навыках</li>
+        </ul>
+        <div class="get" data-get>
+          <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Скачать для Mac</a>
+          <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Скачать для Linux</a>
+        </div>
+        <p class="fine">Модель оплачивается отдельно: ключ DeepSeek твой, деньги идут напрямую DeepSeek по их тарифу.</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt class="t-key">Без входа</dt><dd>Каналы читаются через их открытые страницы, твой аккаунт Telegram не участвует</dd></div>
+      <div><dt class="t-good">Всё у тебя</dt><dd>Вакансии, резюме и отклики лежат на компьютере, своего сервера у нас нет</dd></div>
+      <div><dt class="t-sent">Решаешь ты</dt><dd>Приложение готовит текст и CV, а отправляешь их сам</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap narrow">
+    <header class="title"><span class="badge">Вопросы</span><h2>Что обычно спрашивают</h2></header>
+    <div class="faq">
+      <details><summary>Откуда берутся вакансии?</summary><p>Из открытых Telegram-каналов. В каталоге 90 каналов, каждый проверен: живой и больше чем наполовину состоит из вакансий. Под твою профессию включаются только подходящие. Любой другой открытый канал можно добавить по имени.</p></details>
+      <details><summary>Нужно ли входить в Telegram?</summary><p>Нет. Приложение читает страницы вида t.me/s/канал, которые открыты всем в браузере. Закрытые каналы и чаты оно не видит.</p></details>
+      <details><summary>Приложение само отправляет отклики?</summary><p>Нет. Оно готовит сообщение и CV, а отправляешь ты: копируешь текст, открываешь чат с рекрутером и прикладываешь PDF. Потом отмечаешь «Я откликнулся», и вакансия переходит в отклики.</p></details>
+      <details><summary>Куда уходят мои данные?</summary><p>База, резюме и черновики лежат на твоём компьютере. Когда ты подключаешь ключ, тексты вакансий и твой опыт получает DeepSeek: без этого модель не сможет их сравнить. Телефон и почта при оценке не передаются. Исключение — импорт файла: чтобы разложить резюме по полям, модель читает его целиком. Без ключа приложение только читает каналы и никому ничего не передаёт.</p></details>
+      <details><summary>Можно ли пользоваться без ключа модели?</summary><p>Да. Вакансии будут отобраны по словам, с должностью, компанией, зарплатой и контактом, если они указаны. Оценок, сообщений и CV под вакансию без модели нет.</p></details>
+      <details><summary>Для каких профессий подходит?</summary><p>В каталоге 31 профессия: разработка, тестирование, инфраструктура, данные и AI, аналитика, продукт, дизайн, маркетинг, тексты, продажи, найм и поддержка. Если твоей нет, впиши её своими словами. Лучше всего покрыты IT-профессии: в этих каналах их больше.</p></details>
+      <details><summary>Почему Mac не даёт открыть приложение?</summary><p>Бета ещё не подписана сертификатом Apple, поэтому macOS просит подтвердить запуск. Это делается один раз: «Системные настройки», раздел «Конфиденциальность и безопасность», кнопка «Всё равно открыть». <a href="guide/#mac">Шаги по порядку</a>.</p></details>
+      <details><summary>Будет ли версия для Windows?</summary><p>Да, она в работе. Сейчас есть Mac на Apple Silicon (M1 и новее) и Linux x86-64.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="last" id="download">
+  <div class="wrap">
+    <h2>Посмотри, что вышло сегодня</h2>
+    <p>Скачай, выбери профессию, и через минуту увидишь свежие вакансии из каналов.</p>
+    <div class="get" data-get>
+      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Скачать для Mac</a>
+      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Скачать для Linux</a>
+    </div>
+    <p class="fine"><span>macOS 12 и новее, Apple Silicon</span> <span>Linux x86-64: deb или <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
+    <p class="fine"><a href="guide/">Как установить и открыть в первый раз</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="./"><img src="mark.svg" width="28" height="28" alt=""><b>Отклик</b></a>
+      <p>Вакансии из Telegram с оценкой под твоё резюме. Для Mac и Linux.</p></div>
+    <nav aria-label="Приложение"><h2>Приложение</h2><a href="#features">Возможности</a><a href="#how">Как работает</a><a href="#price">Цена</a><a href="guide/">Инструкция</a></nav>
+    <nav aria-label="Связь"><h2>Связь</h2><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>
+    <p class="legal">© 2026 Отклик. Не связан с Telegram и DeepSeek.</p>
+  </div>
+</footer>
+</body>
+</html>

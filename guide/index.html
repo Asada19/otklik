@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инструкция: установка и первый запуск Отклика</title>
+<meta name="description" content="Как установить Отклик на Mac и Linux, открыть в первый раз, подключить модель DeepSeek и загрузить резюме.">
+<meta name="theme-color" content="#080809">
+<link rel="canonical" href="https://asada19.github.io/otklik/guide/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../mark.svg" width="28" height="28" alt=""><b>Отклик</b></a>
+    <nav aria-label="Разделы">
+      <a href="../#features">Возможности</a><a href="../#how">Как работает</a><a href="../#price">Цена</a><a href="./" aria-current="page">Инструкция</a>
+    </nav>
+    <a class="btn small" href="../#download">Скачать</a>
+  </div>
+</header>
+<main id="main" class="wrap guide">
+  <nav class="toc" aria-label="Содержание">
+    <a href="#mac">Установка на Mac</a>
+    <a href="#linux">Установка на Linux</a>
+    <a href="#search">Что ищешь</a>
+    <a href="#key">Ключ DeepSeek</a>
+    <a href="#resume">Резюме</a>
+    <a href="#apply">Как откликаться</a>
+    <a href="#channels">Каналы</a>
+    <a href="#data">Где лежат данные</a>
+    <a href="#trouble">Если не работает</a>
+  </nav>
+  <div class="text">
+    <h1>Установка и первый запуск</h1>
+    <p>От скачивания до первых вакансий несколько минут. Ключ модели и резюме можно добавить потом.</p>
+
+    <h2 id="mac">Установка на Mac</h2>
+    <p>Нужен Mac на Apple Silicon (M1 и новее) и macOS 12 или новее.</p>
+    <ol>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Скачай файл DMG</a>, открой его и перетащи Otklik в папку «Программы».</li>
+      <li>Открой приложение. macOS скажет, что не может проверить разработчика. Нажми «Готово», не «Переместить в Корзину».</li>
+      <li>Открой «Системные настройки», раздел «Конфиденциальность и безопасность». Внизу будет строка про Otklik: нажми «Всё равно открыть» и подтверди паролем или Touch ID.</li>
+    </ol>
+    <p>Так нужно сделать один раз после установки и после каждого обновления. Причина: бета ещё не подписана сертификатом Apple. Если сомневаешься, сравни контрольную сумму файла с той, что указана на <a href="https://github.com/Asada19/otklik/releases/latest">странице версии</a>:</p>
+    <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
+
+    <h2 id="linux">Установка на Linux</h2>
+    <p>Нужен процессор x86-64. Для Ubuntu 22.04 и новее, Debian 12 и новее, Mint 21 и новее бери <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb">пакет deb</a>:</p>
+    <pre><code>sudo apt install ~/Downloads/Otklik-linux-amd64.deb</code></pre>
+    <p>Приложение появится в меню под именем Otklik, из терминала запускается командой <code>otklik</code>.</p>
+    <p>Для остальных систем есть <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a>. Его не нужно устанавливать, только разрешить запуск:</p>
+    <pre><code>chmod +x ~/Downloads/Otklik-linux-x86_64.AppImage
+~/Downloads/Otklik-linux-x86_64.AppImage</code></pre>
+    <p>Если AppImage пишет про FUSE, добавь к команде <code>--appimage-extract-and-run</code> или поставь пакет <code>libfuse2</code> (в Ubuntu 24.04 он называется <code>libfuse2t64</code>).</p>
+    <p>Ключ модели хранится в хранилище паролей системы. В GNOME и KDE оно уже есть. В остальных окружениях поставь <code>gnome-keyring</code>, иначе ключ не сохранится.</p>
+
+    <h2 id="search">Что ищешь</h2>
+    <p>На первом шаге выбери до четырёх профессий или впиши свою. Добавь уровень, страну, формат работы и зарплату: всё, кроме профессии, можно оставить пустым.</p>
+    <p>После кнопки «Показать вакансии» приложение прочитает подходящие каналы за последние три дня. Пока модель не подключена, вакансии отобраны только по словам, без оценок.</p>
+
+    <h2 id="key">Ключ DeepSeek</h2>
+    <p>Оценки, сообщения и CV пишет модель DeepSeek по твоему ключу. Платишь ты напрямую DeepSeek, по их тарифу.</p>
+    <ol>
+      <li>Зарегистрируйся на <a href="https://platform.deepseek.com">platform.deepseek.com</a> и пополни счёт.</li>
+      <li>В разделе API keys создай ключ и скопируй его: второй раз сайт его не покажет.</li>
+      <li>Вставь ключ в приложении: на шаге «Модель» или в настройках.</li>
+    </ol>
+    <p>Ключ лежит в хранилище паролей системы. Удалить его можно в настройках в любой момент.</p>
+
+    <h2 id="resume">Резюме</h2>
+    <p>Перетащи файл PDF, DOCX или TXT в окно. Модель разложит его по полям, а ты проверишь и сохранишь. Если она увидит в ответе цифру, компанию или навык, которых в файле нет, поле останется пустым и появится предупреждение.</p>
+    <p>Без ключа резюме можно заполнить вручную. Скан без текста не подойдёт: нужен файл, в котором текст выделяется.</p>
+
+    <h2 id="apply">Как откликаться</h2>
+    <ol>
+      <li>Открой вакансию и нажми «Подготовить отклик». Через минуту появятся сообщение и CV под неё.</li>
+      <li>Прочитай и поправь текст. Модель может ошибиться, а отвечать рекрутеру будешь ты.</li>
+      <li>Скопируй текст, открой PDF и отправь рекрутеру со своего аккаунта. Контакт указан в карточке.</li>
+      <li>Нажми «Я откликнулся»: вакансия перейдёт в отклики, там же видно, сколько дней ждёшь ответа.</li>
+    </ol>
+    <p>В списке удобно работать с клавиатуры: <code>X</code> убирает вакансию, <code>L</code> откладывает.</p>
+
+    <h2 id="channels">Каналы</h2>
+    <p>Каналы подбираются под профессию. На экране «Источники» любой можно выключить, а свой добавить по имени. Подходят только открытые каналы: проверь, что в браузере открывается <code>t.me/s/имя_канала</code>.</p>
+    <p>Пока приложение открыто, каналы проверяются каждые полчаса.</p>
+
+    <h2 id="data">Где лежат данные</h2>
+    <ul>
+      <li><b>Mac:</b> <code>~/Library/Application Support/JobHuntDesktop</code></li>
+      <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
+    </ul>
+    <p>Там база вакансий, резюме и готовые CV. Чтобы удалить всё, удали ключ в настройках, закрой приложение, сотри эту папку и само приложение.</p>
+
+    <h2 id="trouble">Если не работает</h2>
+    <h3>Вакансий нет</h3>
+    <p>Посмотри экран «Источники»: у каждого канала видно, когда его читали и что пошло не так. Если каналы в порядке, добавь ещё одну профессию или убери лишние навыки из запроса.</p>
+    <h3>Модель не отвечает</h3>
+    <p>Чаще всего закончились деньги на счёте DeepSeek или ключ скопирован не целиком. Приложение напишет, что именно случилось.</p>
+    <h3>Что-то другое</h3>
+    <p><a href="https://github.com/Asada19/otklik/issues/new">Напиши об ошибке</a>: что делал, что увидел, какая система. Резюме и ключ не прикладывай, страница открыта всем.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="../"><img src="../mark.svg" width="28" height="28" alt=""><b>Отклик</b></a>
+      <p>Вакансии из Telegram с оценкой под твоё резюме. Для Mac и Linux.</p></div>
+    <nav aria-label="Приложение"><h2>Приложение</h2><a href="../#features">Возможности</a><a href="../#how">Как работает</a><a href="../#price">Цена</a><a href="./">Инструкция</a></nav>
+    <nav aria-label="Связь"><h2>Связь</h2><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>
+    <p class="legal">© 2026 Отклик. Не связан с Telegram и DeepSeek.</p>
+  </div>
+</footer>
+</body>
+</html>
