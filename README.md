@@ -1,6 +1,6 @@
 # Otklik
 
-A desktop app for Mac, Windows and Linux. It reads public Telegram channels with jobs, scores every job against your resume, and prepares a message to the recruiter and a CV. It never sends anything by itself.
+A desktop app for Mac, Windows and Linux. It reads public Telegram channels with jobs, scores every job against your resume, and prepares a message to the recruiter and a CV. It also fills in application forms on websites in a Chrome window and waits for your review before sending.
 
 - Site: [English](https://asada19.github.io/otklik/en/), [Русский](https://asada19.github.io/otklik/), [Українська](https://asada19.github.io/otklik/uk/), [Español](https://asada19.github.io/otklik/es/), [Deutsch](https://asada19.github.io/otklik/de/)
 - Download: https://github.com/Asada19/otklik/releases/latest
@@ -10,7 +10,7 @@ Found a bug? [Tell us](https://github.com/Asada19/otklik/issues/new), in any lan
 
 ## По-русски
 
-«Отклик» читает открытые Telegram-каналы с вакансиями, оценивает каждую вакансию под твоё резюме, готовит сообщение рекрутеру и CV. Само ничего не отправляет. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/guide/).
+«Отклик» читает открытые Telegram-каналы с вакансиями, оценивает каждую вакансию под твоё резюме, готовит сообщение рекрутеру и CV. Формы на сайтах заполняет в окне Chrome и перед отправкой ждёт твоей проверки. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/guide/).
 
 ## Сайт
 

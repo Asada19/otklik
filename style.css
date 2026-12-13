@@ -113,6 +113,8 @@ h3 { font: 600 15px/1.45 var(--mono); letter-spacing: -.02em; }
 .card h3 { margin-top: 20px; }
 .card p { margin: 10px 0 22px; color: var(--soft); font-size: 15px; }
 .card small { margin-top: auto; color: var(--dim); font-size: 13.5px; }
+.card.wide { grid-column: 1 / -1; }
+.card.wide p { max-width: 62ch; }
 
 /* ---------- витрина ---------- */
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
