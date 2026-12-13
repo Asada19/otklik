@@ -49,3 +49,27 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: linux, path: shots }
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - run: |
+          foreach ($f in "Otklik-windows-x64-setup.exe", "SHA256SUMS.txt") { curl.exe -sSLO "$env:FILES/$f" }
+          $want = (Select-String windows SHA256SUMS.txt).Line.Split(" ")[0]
+          $got = (Get-FileHash Otklik-windows-x64-setup.exe).Hash.ToLower()
+          if ($want -ne $got) { throw "контрольная сумма не совпала" }
+          Start-Process -Wait .\Otklik-windows-x64-setup.exe /S
+          Start-Process "$env:LOCALAPPDATA\Otklik\otklik.exe"
+          Start-Sleep 40
+          mkdir shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+          $i.Save("$pwd\shots\windows.png")
+          Get-Process jobhunt-core
+          Get-Content "$env:LOCALAPPDATA\JobHuntDesktop\app.log" -Encoding utf8
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: windows, path: shots }

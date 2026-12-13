@@ -195,6 +195,17 @@ details p a, .guide a { color: var(--key); text-underline-offset: 3px; }
 .text pre { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow-x: auto; }
 .text pre code { overflow-wrap: normal; font-size: 12.5px; }
 .text figure { margin-top: 22px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.text table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 14.5px; }
+.text th { padding: 0 18px 10px 0; text-align: left; font-weight: 400; color: var(--soft); }
+.text td { padding: 12px 18px 12px 0; border-top: 1px solid var(--line); vertical-align: top; color: #c9c9d0; }
+.text td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+/* на телефоне три колонки не помещаются: сервис, ссылка и примечание встают друг под другом */
+@media (max-width: 640px) {
+  .text thead { display: none; }
+  .text table, .text tbody, .text tr, .text td { display: block; }
+  .text tr { padding: 14px 0; border-top: 1px solid var(--line); }
+  .text td { padding: 2px 0; border: 0; }
+}
 .text .get { justify-content: flex-start; margin-top: 24px; }
 
 @media (max-width: 900px) {

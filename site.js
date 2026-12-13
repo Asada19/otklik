@@ -64,12 +64,12 @@ if (run) {
   }
 }
 
-// Кнопка под систему посетителя — первой, вторая становится второстепенной.
-const os = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "linux" : /Mac/.test(navigator.userAgent) ? "mac" : "";
+// Кнопка под систему посетителя — первой, остальные становятся второстепенными.
+const agent = navigator.userAgent;
+const os = /Android|iPhone|iPad/.test(agent) ? "" : /Windows/.test(agent) ? "windows" : /Linux/.test(agent) ? "linux" : /Mac/.test(agent) ? "mac" : "";
 if (os) {
   for (const box of document.querySelectorAll("[data-get]")) {
-    const mine = box.querySelector(`[data-os=${os}]`), other = box.querySelector(`[data-os]:not([data-os=${os}])`);
-    box.prepend(mine);
-    other.classList.add("line");
+    box.prepend(box.querySelector(`[data-os=${os}]`));
+    for (const other of box.querySelectorAll(`[data-os]:not([data-os=${os}])`)) other.classList.add("line");
   }
 }
