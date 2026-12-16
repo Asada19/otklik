@@ -43,6 +43,7 @@
     <a href="#apply">Cómo presentarte</a>
     <a href="#forms">Formularios en webs</a>
     <a href="#channels">Canales</a>
+    <a href="#profiles">Varios perfiles</a>
     <a href="#update">Actualización</a>
     <a href="#data">Dónde están los datos</a>
     <a href="#trouble">Si algo no funciona</a>
@@ -85,6 +86,7 @@
     <p>La app se abre en el idioma de tu ordenador. Si quieres otro, elígelo en el primer paso o después en los ajustes.</p>
     <p>En el primer paso elige hasta cuatro profesiones o escribe la tuya. Añade nivel, país, modalidad y sueldo: salvo la profesión, todo puede quedar vacío.</p>
     <p>Al pulsar «Mostrar ofertas», la app lee los canales adecuados de los últimos tres días. Mientras no haya un modelo conectado, las ofertas se eligen solo por palabras, sin nota.</p>
+    <p>Más adelante, la búsqueda, el umbral de puntuación y tus deseos se cambian en la pantalla «Perfil», pestaña «Búsqueda y deseos».</p>
 
     <h2 id="model">Modelo con clave</h2>
     <p>El modelo lee cada oferta, la compara con tu búsqueda y tu currículum, le pone nota y escribe la candidatura. La clave la consigues en el servicio y le pagas directamente.</p>
@@ -120,6 +122,7 @@
     <h2 id="resume">Currículum</h2>
     <p>Arrastra un archivo PDF, DOCX o TXT a la ventana. El modelo lo reparte por campos, y tú los revisas y guardas. Si en su respuesta hay una cifra, empresa o habilidad que no está en el archivo, el campo queda vacío y aparece un aviso.</p>
     <p>Sin modelo puedes rellenar el currículum a mano. Un escaneo no sirve: hace falta un archivo con texto que se pueda seleccionar.</p>
+    <p>Puedes editar el currículum en la pantalla «Perfil», pestaña «Currículum». Arriba hay enlaces a las secciones y cada empleo se despliega con un clic. Los cambios sin guardar no se pierden si vas a otra pantalla, y el botón «Descartar cambios» recupera lo guardado.</p>
 
     <h2 id="apply">Cómo presentarte</h2>
     <ol>
@@ -143,6 +146,15 @@
     <p>Los canales se eligen según tu profesión. En la pantalla «Fuentes» puedes apagar cualquiera. Para añadir los tuyos, pulsa «Añadir tus canales» y pega nombres o enlaces, hasta 50 a la vez. La app comprueba cada uno: si es público, cuándo fue la última publicación y cuántas encajan con tu profesión. Los grupos, los canales privados y los enlaces de invitación no se abren sin iniciar sesión en Telegram.</p>
     <p>Mientras la app está abierta, los canales se revisan cada media hora.</p>
 
+    <h2 id="profiles">Varios perfiles</h2>
+    <p>Si buscas trabajo en dos direcciones o quieres probar otro currículum, crea otro perfil. Cada uno tiene su currículum, su búsqueda y deseos, sus ofertas, puntuaciones y candidaturas. El modelo, el idioma y la sesión de LinkedIn son comunes.</p>
+    <ol>
+      <li>Pulsa el nombre del perfil a la izquierda, bajo el nombre de la app, y elige «Todos los perfiles y uno nuevo».</li>
+      <li>Escribe un nombre y pulsa «Copia de este perfil» o «Perfil vacío». La copia toma el currículum, la búsqueda, los deseos y tus canales, pero reúne las ofertas de nuevo. El vacío empieza desde el primer paso.</li>
+      <li>Para cambiar de perfil usa el mismo menú. Puedes renombrar o borrar un perfil en la pestaña «Todos los perfiles».</li>
+    </ol>
+    <p>Los canales solo se leen para el perfil abierto. Cuando abras otro, la app se pondrá al día con sus canales de los últimos tres días. El límite de Easy Apply en LinkedIn es común para todos los perfiles.</p>
+
     <h2 id="update">Actualización</h2>
     <p>Cuando sale una versión nueva, abajo a la izquierda aparece el botón «Actualizar». La app descarga el archivo, comprueba su firma, lo instala y se abre de nuevo. Tus datos se conservan. También puedes comprobarlo a mano en Ajustes, en «Acerca de la app».</p>
     <p>El botón existe desde la versión 0.5.0. Si la tuya es anterior, descarga la nueva de la web e instálala encima: después las actualizaciones llegarán solas.</p>
@@ -153,7 +165,7 @@
       <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
       <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
     </ul>
-    <p>Ahí están la base de ofertas, tu currículum, los CV creados, las respuestas guardadas y el perfil de Chrome con tus sesiones en las webs. Para borrarlo todo, elimina la clave en los ajustes, cierra la app y borra esta carpeta y la propia app.</p>
+    <p>Ahí están la base de ofertas, tu currículum, los CV creados, las respuestas guardadas y el perfil de Chrome con tus sesiones en las webs. Los perfiles adicionales están en el mismo sitio, en la carpeta <code>profiles</code>. Para borrarlo todo, elimina la clave en los ajustes, cierra la app y borra esta carpeta y la propia app.</p>
 
     <h2 id="trouble">Si algo no funciona</h2>
     <h3>No hay ofertas</h3>

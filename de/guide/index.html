@@ -43,6 +43,7 @@
     <a href="#apply">So bewirbst du dich</a>
     <a href="#forms">Formulare auf Websites</a>
     <a href="#channels">Kanäle</a>
+    <a href="#profiles">Mehrere Profile</a>
     <a href="#update">Aktualisierung</a>
     <a href="#data">Wo die Daten liegen</a>
     <a href="#trouble">Wenn etwas nicht klappt</a>
@@ -85,6 +86,7 @@
     <p>Die App öffnet sich in der Sprache deines Computers. Möchtest du eine andere, wähle sie im ersten Schritt oder später in den Einstellungen.</p>
     <p>Wähle im ersten Schritt bis zu vier Berufe oder schreib deinen eigenen. Ergänze Erfahrung, Land, Arbeitsform und Gehalt: Außer dem Beruf darf alles leer bleiben.</p>
     <p>Nach dem Klick auf „Stellen anzeigen“ liest die App die passenden Kanäle der letzten drei Tage. Solange kein Modell angeschlossen ist, werden Stellen nur nach Stichwörtern ausgewählt, ohne Bewertung.</p>
+    <p>Später änderst du Suche, Bewertungsschwelle und Wünsche auf dem Bildschirm „Profil“, Reiter „Suche und Wünsche“.</p>
 
     <h2 id="model">Modell mit Schlüssel</h2>
     <p>Das Modell liest jede Stelle, vergleicht sie mit deiner Suche und deinem Lebenslauf, bewertet sie und schreibt die Bewerbung. Den Schlüssel holst du dir selbst beim Dienst und zahlst direkt dort.</p>
@@ -120,6 +122,7 @@
     <h2 id="resume">Lebenslauf</h2>
     <p>Zieh eine PDF-, DOCX- oder TXT-Datei ins Fenster. Das Modell verteilt sie auf Felder, du prüfst und speicherst. Steht in der Antwort eine Zahl, Firma oder Fähigkeit, die in der Datei fehlt, bleibt das Feld leer und du siehst eine Warnung.</p>
     <p>Ohne Modell kannst du den Lebenslauf von Hand ausfüllen. Ein Scan reicht nicht: Der Text in der Datei muss sich markieren lassen.</p>
+    <p>Den Lebenslauf bearbeitest du auf dem Bildschirm „Profil“, Reiter „Lebenslauf“. Oben führen Links zu den Abschnitten, jede Stelle öffnet sich per Klick. Ungespeicherte Änderungen bleiben erhalten, wenn du zu einem anderen Bildschirm wechselst, und „Änderungen verwerfen“ holt den gespeicherten Stand zurück.</p>
 
     <h2 id="apply">So bewirbst du dich</h2>
     <ol>
@@ -143,6 +146,15 @@
     <p>Die Kanäle werden zu deinem Beruf ausgewählt. Unter „Quellen“ kannst du jeden abschalten. Für eigene klick auf „Eigene Kanäle hinzufügen“ und füge Namen oder Links ein, bis zu 50 auf einmal. Die App prüft jeden: ob er öffentlich ist, wann der letzte Beitrag kam und wie viele Beiträge zu deinem Beruf passen. Gruppen, private Kanäle und Einladungslinks lassen sich ohne Anmeldung bei Telegram nicht öffnen.</p>
     <p>Solange die App offen ist, werden die Kanäle jede halbe Stunde geprüft.</p>
 
+    <h2 id="profiles">Mehrere Profile</h2>
+    <p>Wenn du in zwei Richtungen suchst oder einen anderen Lebenslauf ausprobieren willst, lege ein weiteres Profil an. Jedes hat seinen eigenen Lebenslauf, seine Suche und Wünsche, eigene Stellen, Bewertungen und Bewerbungen. Modell, Sprache und LinkedIn-Anmeldung sind gemeinsam.</p>
+    <ol>
+      <li>Klicke links unter dem App-Namen auf den Profilnamen und wähle „Alle Profile und ein neues“.</li>
+      <li>Gib einen Namen ein und klicke auf „Kopie dieses Profils“ oder „Leeres Profil“. Eine Kopie übernimmt Lebenslauf, Suche, Wünsche und deine Kanäle, sammelt die Stellen aber neu. Ein leeres beginnt beim ersten Schritt.</li>
+      <li>Zwischen Profilen wechselst du im selben Menü. Umbenennen oder löschen kannst du ein Profil im Reiter „Alle Profile“.</li>
+    </ol>
+    <p>Kanäle werden nur für das geöffnete Profil gelesen. Öffnest du ein anderes, holt die App dessen Kanäle der letzten drei Tage nach. Das Easy-Apply-Limit bei LinkedIn gilt für alle Profile zusammen.</p>
+
     <h2 id="update">Aktualisierung</h2>
     <p>Wenn eine neue Version erscheint, taucht unten links der Knopf „Aktualisieren“ auf. Die App lädt die Datei, prüft ihre Signatur, installiert sie und öffnet sich wieder. Deine Daten bleiben. Von Hand prüfen kannst du in den Einstellungen unter „Über die App“.</p>
     <p>Den Knopf gibt es ab Version 0.5.0. Ist deine älter, lade die neue von der Website und installiere sie darüber: Danach kommen Updates von selbst.</p>
@@ -153,7 +165,7 @@
       <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
       <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
     </ul>
-    <p>Dort liegen die Stellendatenbank, dein Lebenslauf, die fertigen CVs, gemerkte Antworten und das Chrome-Profil mit deinen Anmeldungen auf Websites. Um alles zu entfernen, lösche den Schlüssel in den Einstellungen, schließe die App und lösche diesen Ordner und die App selbst.</p>
+    <p>Dort liegen die Stellendatenbank, dein Lebenslauf, die fertigen CVs, gemerkte Antworten und das Chrome-Profil mit deinen Anmeldungen auf Websites. Weitere Profile liegen am selben Ort, im Ordner <code>profiles</code>. Um alles zu entfernen, lösche den Schlüssel in den Einstellungen, schließe die App und lösche diesen Ordner und die App selbst.</p>
 
     <h2 id="trouble">Wenn etwas nicht klappt</h2>
     <h3>Keine Stellen</h3>

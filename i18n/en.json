@@ -238,7 +238,6 @@
  "Страна": "Country",
  "Считает, какие навыки чаще всего просят в подходящих вакансиях, а в твоём резюме их нет.": "Counts which skills matching jobs ask for most often and your resume doesn’t have.",
  "Так нужно сделать один раз после установки и после каждого обновления. Причина: бета ещё не подписана сертификатом Apple. Если сомневаешься, сравни контрольную сумму файла с той, что указана на <a>странице версии</a>:": "You do this once after installing and after every update, because the beta isn’t signed with an Apple certificate yet. If in doubt, compare the file’s checksum with the one on the <a>release page</a>:",
- "Там база вакансий, резюме, готовые CV, запомненные ответы и профиль Chrome, в котором сохранены твои входы на сайты. Чтобы удалить всё, удали ключ в настройках, закрой приложение, сотри эту папку и само приложение.": "It holds the job database, your resume, finished CVs, remembered answers and the Chrome profile with your site sign-ins. To remove everything, delete the key in Settings, close the app, then delete this folder and the app itself.",
  "Текст": "Text",
  "Тестировщик, удалённо из Грузии": "QA engineer, remote from Ireland",
  "У самого сервиса": "From the service itself",
@@ -270,5 +269,16 @@
  "просят опыт в финтехе": "fintech experience required",
  "удалённо": "remote",
  "черновик": "draft",
- "это не продукт": "not a product role"
+ "это не продукт": "not a product role",
+ "Несколько профилей": "Several profiles",
+ "Позже запрос, порог оценки и пожелания меняются на экране «Профиль», вкладка «Запрос и пожелания».": "Later you can change the search, the score threshold and your wishes on the “Profile” screen, “Search and wishes” tab.",
+ "Править резюме можно на экране «Профиль», вкладка «Резюме». Наверху ссылки на разделы, места работы раскрываются по нажатию. Несохранённые правки не пропадают, если уйти на другой экран, а кнопка «Отменить изменения» вернёт сохранённое.": "You can edit the resume on the “Profile” screen, “Resume” tab. Links at the top jump to sections, and each job opens with a click. Unsaved edits stay if you go to another screen, and “Discard changes” brings back what was saved.",
+ "Если ищешь работу в двух направлениях или хочешь попробовать другое резюме, заведи ещё один профиль. У каждого своё резюме, запрос и пожелания, свои вакансии, оценки и отклики. Модель, язык и вход в LinkedIn общие.": "If you’re looking for work in two directions or want to try a different resume, create another profile. Each one has its own resume, search and wishes, its own jobs, scores and applications. The model, the language and the LinkedIn sign-in are shared.",
+ "Нажми на название профиля слева под названием приложения и выбери «Все профили и новый».": "Click the profile name on the left, under the app name, and choose “All profiles and a new one”.",
+ "Впиши название и нажми «Копия этого профиля» или «Пустой профиль». Копия берёт резюме, запрос, пожелания и твои каналы, но вакансии в ней собираются заново. Пустой начинается с первого шага.": "Enter a name and click “Copy of this profile” or “Empty profile”. A copy takes the resume, search, wishes and your channels, but collects jobs anew. An empty one starts from the first step.",
+ "Переключаться между профилями можно в том же меню. Переименовать или удалить профиль можно на вкладке «Все профили».": "You switch between profiles in the same menu. You can rename or delete a profile on the “All profiles” tab.",
+ "Каналы читаются только для открытого профиля. Когда откроешь другой, приложение догонит его каналы за последние три дня. Лимит Easy Apply на LinkedIn общий для всех профилей.": "Channels are read only for the open profile. When you open another one, the app catches up on its channels for the last three days. The LinkedIn Easy Apply limit is shared by all profiles.",
+ "Там база вакансий, резюме, готовые CV, запомненные ответы и профиль Chrome, в котором сохранены твои входы на сайты. Дополнительные профили лежат там же, в папке <code>profiles</code>. Чтобы удалить всё, удали ключ в настройках, закрой приложение, сотри эту папку и само приложение.": "It holds the job database, your resume, finished CVs, remembered answers and the Chrome profile with your site sign-ins. Additional profiles are in the same place, in the <code>profiles</code> folder. To remove everything, delete the key in Settings, close the app, then delete this folder and the app itself.",
+ "Можно ли искать работу в двух направлениях сразу?": "Can I look for work in two directions at once?",
+ "Да. Заведи второй профиль: у него будут своё резюме, запрос, вакансии и отклики. Переключаются профили слева под названием приложения. <a>Как это сделать</a>.": "Yes. Create a second profile: it gets its own resume, search, jobs and applications. You switch profiles on the left, under the app name. <a>How to do it</a>."
 }

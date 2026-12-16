@@ -43,6 +43,7 @@
     <a href="#apply">How to apply</a>
     <a href="#forms">Forms on websites</a>
     <a href="#channels">Channels</a>
+    <a href="#profiles">Several profiles</a>
     <a href="#update">Updates</a>
     <a href="#data">Where your data is</a>
     <a href="#trouble">If something doesn’t work</a>
@@ -85,6 +86,7 @@
     <p>The app opens in your computer’s language. If you want another, choose it at the first step or later in Settings.</p>
     <p>At the first step choose up to four professions or type your own. Add your level, country, work format and salary: everything except the profession can stay empty.</p>
     <p>After you click “Show jobs”, the app reads the matching channels for the last three days. Until a model is connected, jobs are picked by keywords only, without scores.</p>
+    <p>Later you can change the search, the score threshold and your wishes on the “Profile” screen, “Search and wishes” tab.</p>
 
     <h2 id="model">A model with a key</h2>
     <p>The model reads every job, compares it with your search and resume, gives a score and writes the application. You get the key from the service yourself and pay it directly.</p>
@@ -120,6 +122,7 @@
     <h2 id="resume">Resume</h2>
     <p>Drag a PDF, DOCX or TXT file into the window. The model sorts it into fields, and you check and save them. If its answer contains a number, company or skill that isn’t in the file, the field stays empty and you see a warning.</p>
     <p>Without a model you can fill in the resume by hand. A scan won’t work: the file needs text you can select.</p>
+    <p>You can edit the resume on the “Profile” screen, “Resume” tab. Links at the top jump to sections, and each job opens with a click. Unsaved edits stay if you go to another screen, and “Discard changes” brings back what was saved.</p>
 
     <h2 id="apply">How to apply</h2>
     <ol>
@@ -143,6 +146,15 @@
     <p>Channels are picked for your profession. On the “Sources” screen you can switch any of them off. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when the last post was and how many posts match your profession. Groups, private channels and invite links can’t be opened without signing in to Telegram.</p>
     <p>While the app is open, channels are checked every half hour.</p>
 
+    <h2 id="profiles">Several profiles</h2>
+    <p>If you’re looking for work in two directions or want to try a different resume, create another profile. Each one has its own resume, search and wishes, its own jobs, scores and applications. The model, the language and the LinkedIn sign-in are shared.</p>
+    <ol>
+      <li>Click the profile name on the left, under the app name, and choose “All profiles and a new one”.</li>
+      <li>Enter a name and click “Copy of this profile” or “Empty profile”. A copy takes the resume, search, wishes and your channels, but collects jobs anew. An empty one starts from the first step.</li>
+      <li>You switch between profiles in the same menu. You can rename or delete a profile on the “All profiles” tab.</li>
+    </ol>
+    <p>Channels are read only for the open profile. When you open another one, the app catches up on its channels for the last three days. The LinkedIn Easy Apply limit is shared by all profiles.</p>
+
     <h2 id="update">Updates</h2>
     <p>When a new version comes out, an “Update” button appears at the bottom left. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About”.</p>
     <p>The button is there from version 0.5.0. If yours is older, download the new one from the site and install it over the old one: after that updates come by themselves.</p>
@@ -153,7 +165,7 @@
       <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
       <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
     </ul>
-    <p>It holds the job database, your resume, finished CVs, remembered answers and the Chrome profile with your site sign-ins. To remove everything, delete the key in Settings, close the app, then delete this folder and the app itself.</p>
+    <p>It holds the job database, your resume, finished CVs, remembered answers and the Chrome profile with your site sign-ins. Additional profiles are in the same place, in the <code>profiles</code> folder. To remove everything, delete the key in Settings, close the app, then delete this folder and the app itself.</p>
 
     <h2 id="trouble">If something doesn’t work</h2>
     <h3>No jobs</h3>
