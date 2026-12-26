@@ -1,21 +1,23 @@
-"""Картинки для ссылок в мессенджерах, media/og*.png: заголовок и последний кадр сцены с собранных страниц.
+"""Картинки для ссылок в мессенджерах, media/og*.png: первый экран собранных страниц: заголовок, три тихих дня и ответ.
 
     uv run --with playwright python i18n/og.py     после build.py, нужен установленный Chrome
 
-Рисуем из самих страниц, поэтому слова и вид окна на картинке всегда те же, что на сайте.
+Рисуем из самих страниц, поэтому слова на картинке всегда те же, что на сайте.
 """
 from playwright.sync_api import sync_playwright
 
 from build import LANGS, ROOT
 
 CSS = """
-body > :not(.top, main), main > :not(.hero), .top nav, .top .langs, .top .btn, .pitch, .under, .desk .menubar, .desk .day, .desk .note { display: none !important; }
+body > :not(.top, main), main > :not(.hero), .top nav, .top .langs, .top .btn, .lead, .act, .quiet > :nth-child(-n+3) { display: none !important; }
 html, body { height: 630px; overflow: hidden; }
 .wrap { width: 1056px; }
-.top { position: static; } .top .wrap { height: 112px; } .top .brand { gap: 14px; } .top .brand img { width: 40px; height: 40px; } .top .brand b { font-size: 27px; }
-.hero { padding: 0; } .hero h1 { max-width: none; font-size: 68px; }
-.desk { margin-top: 36px; } .desk-in { height: 700px; overflow: visible; background: none; }
-.win { top: 0; width: 748px; margin-left: -374px; transform: scale(1.412); transform-origin: top; }
+.top { position: static; border: 0; } .top .wrap { height: 124px; } .top .brand { gap: 16px; } .top .brand b { font-size: 30px; }
+.logo { width: 46px; height: 46px; border-radius: 12px; } .logo svg { width: 30px; height: 30px; }
+.hero .wrap { grid-template-columns: 1fr 520px; gap: 48px; min-height: 0; height: 440px; padding: 0; } .hero h1 { font-size: 62px; }
+.story { font-size: 20px; } .quiet > div { grid-template-columns: 104px 1fr; padding: 14px 0; } .quiet .t { font-size: 16px; }
+.ping { padding: 24px 26px; } .ping .note-mark { width: 68px; height: 68px; border-radius: 17px; } .ping svg { width: 44px; height: 44px; }
+.ping b { font-size: 26px; } .ping span { font-size: 17px; } .ping .ping-top + p { font-size: 20px; }
 """
 
 with sync_playwright() as p:
