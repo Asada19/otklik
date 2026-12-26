@@ -1,0 +1,45 @@
+# Прогнать одни и те же тесты много раз на выбранной системе: найти сбой, который случается изредка.
+# Запуск: gh workflow run repeat.yml -f system=macos-latest -f args="tests/test_ui_e2e.py -k имя" -f times=10
+name: repeat
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: Ветка или коммит приложения, default: main }
+      system: { type: choice, options: [macos-latest, windows-latest, ubuntu-22.04], default: macos-latest }
+      args: { description: Что запускать, required: true }
+      times: { description: Сколько раз на каждой из трёх машин, default: "10" }
+permissions:
+  contents: write
+env:
+  PYTHONUTF8: "1"
+  UV_PYTHON_PREFERENCE: only-managed
+defaults:
+  run: { shell: bash }
+jobs:
+  repeat:
+    strategy:
+      fail-fast: false
+      matrix: { machine: [1, 2, 3] }
+    runs-on: ${{ inputs.system }}
+    timeout-minutes: 30
+    steps:
+      - run: mkdir logs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { repository: Asada19/job-hunt-desktop, ref: "${{ inputs.ref }}", ssh-key: "${{ secrets.SRC_KEY }}", persist-credentials: false, path: src }
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with: { enable-cache: false }
+      - run: cd src && uv sync > ../logs/repeat-${{ matrix.machine }}.log 2>&1
+      - name: Тесты
+        env: { ARGS: "${{ inputs.args }}", TIMES: "${{ inputs.times }}" }
+        run: |
+          cd src
+          bad=0
+          for i in $(seq "$TIMES"); do
+            eval "uv run pytest -q $ARGS" > run.txt 2>&1 || bad=1
+            tail -n 1 run.txt
+            cat run.txt >> ../logs/repeat-${{ matrix.machine }}.log
+          done
+          exit $bad
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload ci-logs logs/* -R "$GITHUB_REPOSITORY" --clobber
