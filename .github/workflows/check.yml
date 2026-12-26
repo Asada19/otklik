@@ -19,7 +19,7 @@ jobs:
       - run: |
           curl -sSLO "$FILES/Otklik-mac-arm64.dmg"
           curl -sSLO "$FILES/SHA256SUMS.txt"
-          grep mac-arm64 SHA256SUMS.txt | shasum -a 256 -c
+          grep mac-arm64.dmg SHA256SUMS.txt | shasum -a 256 -c
           hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg Otklik-mac-arm64.dmg
           cp -R /tmp/dmg/Otklik.app /Applications/
           codesign --verify --deep --strict /Applications/Otklik.app
