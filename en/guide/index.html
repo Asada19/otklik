@@ -82,10 +82,9 @@
     <p>You need a Mac with Apple Silicon (M1 or later) and macOS 12 or later.</p>
     <ol>
       <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Download the DMG file</a>, open it and drag Otklik into the Applications folder.</li>
-      <li>Open the app. macOS will say it can’t verify the developer. Click “Done”, not “Move to Trash”.</li>
-      <li>Open System Settings, then Privacy & Security. At the bottom there is a line about Otklik: click “Open Anyway” and confirm with your password or Touch ID.</li>
+      <li>Open the app. The first time, macOS asks whether to open an app from the internet. Click “Open”.</li>
     </ol>
-    <p>The reason is that the beta isn’t signed with an Apple certificate yet. If in doubt, compare the file’s checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>:</p>
+    <p>The app is signed with an Apple certificate and has passed Apple’s check for malicious code. If in doubt, compare the file’s checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>:</p>
     <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
 
     <h2 id="windows">Install on Windows</h2>
