@@ -27,8 +27,9 @@
 <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script src="../site.js" defer></script>
+<script src="../stats.js" type="module"></script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -258,7 +259,7 @@
     <header><h2>Data and&nbsp;risks</h2>
       <p>The app asks for access to your Telegram or email. Here’s what matters before you install it.</p></header>
     <dl class="flows" id="limits">
-      <div><dt>Data</dt><dd>Your resume, jobs and messages are stored on your computer; we don’t have a server. The model you chose gets job posts, your resume and recruiters’ replies. <a href="guide/#privacy">What goes where</a></dd></div>
+      <div><dt>Data</dt><dd>Your resume, jobs and messages are stored on your computer; we don’t have a server. The model you chose gets job posts, your resume and recruiters’ replies. The app sends us only statistics without your name, and only if you agree. <a href="guide/#privacy">What goes where</a></dd></div>
       <div><dt>Telegram</dt><dd>It sometimes stops people from writing first if they message strangers, and blocks accounts for mass mailing. That’s why the limits are low. The risk is smaller, but not zero. Email is calmer.</dd></div>
       <div><dt>Model mistakes</dt><dd>On autopilot you see the message after it’s sent. Want to read it first? Turn autopilot off: the message and the CV will be ready, and you send them with one click.</dd></div>
       <div><dt>Computer</dt><dd>Close the laptop and the search waits. Open it, and the app catches up on the channels from where it stopped.</dd></div>
@@ -271,12 +272,12 @@
     <header><h2>Questions</h2>
       <p>The other answers are <a href="guide/#faq">in the guide</a>.</p></header>
     <div class="faq">
-      <details><summary>Does the app send applications by itself?</summary><p>Yes, if autopilot is on. It writes when the job has the recruiter’s Telegram or email, the score is at or above your threshold and the daily limit isn’t used up. Without autopilot the app prepares the message and the CV, and you send them with one click. Replies to recruiters are only suggested: you always send those yourself.</p></details>
-      <details><summary>What will the recruiter see?</summary><p>An ordinary message from you and a PDF with your CV. It isn’t signed by the app. The text usually has a link to the job post, so it’s clear what you’re applying for.</p></details>
-      <details id="price"><summary>How much does it cost?</summary><p>The app itself is free. The model is separate: with a Claude or ChatGPT subscription you pay nothing extra, and requests count towards its limits. With a key, you pay the service at its own rates; Gemini has a free tier. A model on your own computer is free, but it’s slower and makes more mistakes.</p></details>
-      <details><summary>Where do the jobs come from?</summary><p>From public Telegram channels. The catalogue has 97 of them: 76 in Russian and 21 in English. Each one was checked: it’s active and more than half of its posts are jobs. Only the ones that fit your profession are switched on; for backend that’s 11 in English. You can add your own channels.</p></details>
-      <details><summary>Which professions does it cover?</summary><p>The catalogue has 31 professions: development, testing, infrastructure, data and AI, analytics, product, design, marketing, writing, sales, hiring and support. If yours isn’t there, type it in your own words. Tech jobs are covered best. There are 56 countries to choose from, and the app marks whether a job is open to people from yours.</p></details>
-      <details><summary>Why does Windows show a warning during installation?</summary><p>The Windows version isn’t signed with a certificate yet. What to click is shown <a href="guide/#windows">step by step</a>. There is no such warning on Mac: the app is signed and checked by Apple.</p></details>
+      <details data-ask="autopilot"><summary>Does the app send applications by itself?</summary><p>Yes, if autopilot is on. It writes when the job has the recruiter’s Telegram or email, the score is at or above your threshold and the daily limit isn’t used up. Without autopilot the app prepares the message and the CV, and you send them with one click. Replies to recruiters are only suggested: you always send those yourself.</p></details>
+      <details data-ask="recruiter"><summary>What will the recruiter see?</summary><p>An ordinary message from you and a PDF with your CV. It isn’t signed by the app. The text usually has a link to the job post, so it’s clear what you’re applying for.</p></details>
+      <details id="price" data-ask="price"><summary>How much does it cost?</summary><p>The app itself is free. The model is separate: with a Claude or ChatGPT subscription you pay nothing extra, and requests count towards its limits. With a key, you pay the service at its own rates; Gemini has a free tier. A model on your own computer is free, but it’s slower and makes more mistakes.</p></details>
+      <details data-ask="sources"><summary>Where do the jobs come from?</summary><p>From public Telegram channels. The catalogue has 97 of them: 76 in Russian and 21 in English. Each one was checked: it’s active and more than half of its posts are jobs. Only the ones that fit your profession are switched on; for backend that’s 11 in English. You can add your own channels.</p></details>
+      <details data-ask="roles"><summary>Which professions does it cover?</summary><p>The catalogue has 31 professions: development, testing, infrastructure, data and AI, analytics, product, design, marketing, writing, sales, hiring and support. If yours isn’t there, type it in your own words. Tech jobs are covered best. There are 56 countries to choose from, and the app marks whether a job is open to people from yours.</p></details>
+      <details data-ask="windows"><summary>Why does Windows show a warning during installation?</summary><p>The Windows version isn’t signed with a certificate yet. What to click is shown <a href="guide/#windows">step by step</a>. There is no such warning on Mac: the app is signed and checked by Apple.</p></details>
     </div>
   </div>
 </section>
@@ -301,9 +302,9 @@
   <div class="wrap">
     <div><a class="brand" href="./"><span class="logo"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Otklik</b></a>
       <p>Hunts for jobs in the background while you get on with your day. For Mac, Windows and Linux.</p></div>
-    <nav aria-label="App"><h2>App</h2><a href="#how">How it works</a><a href="#privacy">Data and risks</a><a href="#faq">Questions</a><a href="guide/">Guide</a></nav>
+    <nav aria-label="App"><h2>App</h2><a href="#how">How it works</a><a href="#privacy">Data and risks</a><a href="#faq">Questions</a><a href="guide/">Guide</a><a href="privacy/">Privacy</a></nav>
     <nav aria-label="Contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Report a bug</a><a href="https://github.com/Asada19/otklik/releases">All versions</a></nav>
-    <p class="legal">© 2026 Otklik. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect.</p>
+    <p class="legal">© 2026 Otklik. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect. The site counts visits without cookies: <a href="privacy/#site">what exactly</a>.</p>
   </div>
 </footer>
 </body>

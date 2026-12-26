@@ -28,8 +28,9 @@
 <link rel="preload" href="../../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
 <script src="../../site.js" defer></script>
+<script src="../../stats.js" type="module"></script>
 </head>
-<body>
+<body data-page="guide">
 <a class="skip" href="#main">До змісту</a>
 <header class="top">
   <div class="wrap">
@@ -274,6 +275,7 @@
       <li><b>Telegram і поштовому сервісу.</b> Те саме, що під час звичайного листування. Відкриваються лише чати з тими, кому пішов твій відгук. У пошті відповіді шукаються за адресою рекрутера, доменом або назвою компанії, тому модель може прочитати й сторонній лист від цієї компанії чи з її назвою. Вимикається в налаштуваннях: «Автовідправка», «Докладніше», «Стежити за відповідями».</li>
       <li><b>Іншим програмам.</b> Лише якщо підключиш до них Otklik. Тоді Claude, Cursor чи інша програма бачитиме вакансії, чернетки, запит і резюме разом із телефоном і поштою.</li>
       <li><b>GitHub.</b> Запит, чи не вийшла нова версія. Про тебе там видно лише IP-адресу.</li>
+      <li><b>Нам, якщо погодишся.</b> Статистика без імені: чим користуєшся і що ламається. Зберігається в сервісі PostHog, на серверах у США. Без згоди не надсилається нічого. <a href="../privacy/#app">Повний список</a>.</li>
     </ul>
 
     <h2 id="faq">Питання</h2>
@@ -313,9 +315,9 @@
   <div class="wrap">
     <div><a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
       <p>Шукає роботу у фоні, поки ти живеш своїм життям. Для Mac, Windows і Linux.</p></div>
-    <nav aria-label="Застосунок"><h2>Застосунок</h2><a href="../#how">Як це працює</a><a href="../#privacy">Дані та ризики</a><a href="../#faq">Питання</a><a href="./">Інструкція</a></nav>
+    <nav aria-label="Застосунок"><h2>Застосунок</h2><a href="../#how">Як це працює</a><a href="../#privacy">Дані та ризики</a><a href="../#faq">Питання</a><a href="./">Інструкція</a><a href="../privacy/">Приватність</a></nav>
     <nav aria-label="Зв’язок"><h2>Зв’язок</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Повідомити про помилку</a><a href="https://github.com/Asada19/otklik/releases">Усі версії</a></nav>
-    <p class="legal">© 2026 Otklik. Не пов’язано з Telegram, LinkedIn і сервісами, чиї моделі можна підключити.</p>
+    <p class="legal">© 2026 Otklik. Не пов’язано з Telegram, LinkedIn і сервісами, чиї моделі можна підключити. Сайт рахує відвідування без cookie: <a href="../privacy/#site">що саме</a>.</p>
   </div>
 </footer>
 </body>

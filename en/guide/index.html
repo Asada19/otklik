@@ -27,8 +27,9 @@
 <link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
 <script src="../../site.js" defer></script>
+<script src="../../stats.js" type="module"></script>
 </head>
-<body>
+<body data-page="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
@@ -273,6 +274,7 @@
       <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings: “Auto-send”, “Details”, “Watch for replies”.</li>
       <li><b>To other programs.</b> Only if you connect Otklik to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
       <li><b>To GitHub.</b> A check for a new version. All it says about you is your IP address.</li>
+      <li><b>Us, if you agree.</b> Statistics without your name: what you use and what breaks. They are stored in PostHog, on servers in the USA. Without your consent nothing is sent. <a href="../privacy/#app">Full list</a>.</li>
     </ul>
 
     <h2 id="faq">Questions</h2>
@@ -312,9 +314,9 @@
   <div class="wrap">
     <div><a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
       <p>Hunts for jobs in the background while you get on with your day. For Mac, Windows and Linux.</p></div>
-    <nav aria-label="App"><h2>App</h2><a href="../#how">How it works</a><a href="../#privacy">Data and risks</a><a href="../#faq">Questions</a><a href="./">Guide</a></nav>
+    <nav aria-label="App"><h2>App</h2><a href="../#how">How it works</a><a href="../#privacy">Data and risks</a><a href="../#faq">Questions</a><a href="./">Guide</a><a href="../privacy/">Privacy</a></nav>
     <nav aria-label="Contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Report a bug</a><a href="https://github.com/Asada19/otklik/releases">All versions</a></nav>
-    <p class="legal">© 2026 Otklik. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect.</p>
+    <p class="legal">© 2026 Otklik. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect. The site counts visits without cookies: <a href="../privacy/#site">what exactly</a>.</p>
   </div>
 </footer>
 </body>

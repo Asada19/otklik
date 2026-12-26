@@ -27,8 +27,9 @@
 <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script src="../site.js" defer></script>
+<script src="../stats.js" type="module"></script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main">Zum Inhalt</a>
 
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -258,7 +259,7 @@
     <header><h2>Daten und&nbsp;Risiken</h2>
       <p>Die App bittet um Zugriff auf dein Telegram oder dein Postfach. Das solltest du vor der Installation wissen.</p></header>
     <dl class="flows" id="limits">
-      <div><dt>Daten</dt><dd>Lebenslauf, Stellen und Nachrichten liegen auf deinem Computer, einen eigenen Server haben wir nicht. Das Modell deiner Wahl bekommt Texte der Stellen, den Lebenslauf und Antworten von Recruitern. <a href="guide/#privacy">Was an wen geht</a></dd></div>
+      <div><dt>Daten</dt><dd>Lebenslauf, Stellen und Nachrichten liegen auf deinem Computer, einen eigenen Server haben wir nicht. Das Modell deiner Wahl bekommt Texte der Stellen, den Lebenslauf und Antworten von Recruitern. Uns sendet die App nur Statistik ohne deinen Namen, und nur wenn du zustimmst. <a href="guide/#privacy">Was an wen geht</a></dd></div>
       <div><dt>Telegram</dt><dd>Wer Unbekannten schreibt, darf manchmal eine Zeit lang niemanden mehr zuerst anschreiben, bei Massenversand wird gesperrt. Darum sind die Limits klein. Das Risiko ist damit geringer, aber nicht null. Mit E-⁠Mail ist es entspannter.</dd></div>
       <div><dt>Fehler des Modells</dt><dd>Mit dem Autopiloten siehst du die Nachricht erst, wenn sie weg ist. Willst du vorher lesen, schalte ihn aus: Nachricht und CV liegen bereit, du schickst sie mit einem Klick ab.</dd></div>
       <div><dt>Computer</dt><dd>Laptop zu, und die Suche wartet. Laptop auf, und die App liest die Kanäle dort weiter, wo sie stehen geblieben ist.</dd></div>
@@ -271,12 +272,12 @@
     <header><h2>Fragen</h2>
       <p>Die übrigen Antworten stehen <a href="guide/#faq">in der Anleitung</a>.</p></header>
     <div class="faq">
-      <details><summary>Verschickt die App Bewerbungen von selbst?</summary><p>Ja, wenn der Autopilot an ist. Er schreibt, wenn bei der Stelle ein Telegram-Kontakt oder eine E-⁠Mail-Adresse steht, die Bewertung deine Schwelle erreicht und das Tageslimit nicht aufgebraucht ist. Ohne Autopilot bereitet die App Nachricht und CV vor, und du schickst sie mit einem Klick ab. Antworten an Recruiter schlägt die App nur vor: Abschicken musst immer du.</p></details>
-      <details><summary>Was sieht der Recruiter?</summary><p>Eine normale Nachricht von dir und ein PDF mit deinem CV. Von der App steht nichts darunter. Meist ist der Link zur Anzeige dabei, damit klar ist, worum es geht.</p></details>
-      <details id="price"><summary>Was kostet das?</summary><p>Die App selbst ist kostenlos. Beim Modell kommt es darauf an: Mit einem Abo von Claude oder ChatGPT zahlst du nichts dazu, es werden nur dessen Limits verbraucht. Mit einem Schlüssel zahlst du an den Dienst nach seinem Tarif, bei Gemini gibt es ein kostenloses Kontingent. Ein Modell auf deinem Computer ist kostenlos, aber langsamer und macht mehr Fehler.</p></details>
-      <details><summary>Woher kommen die Stellen?</summary><p>Aus öffentlichen Telegram-Kanälen. Im Katalog stehen 97: 76 auf Russisch und 21 auf Englisch. Jeder ist geprüft: Er ist aktiv und besteht zu mehr als der Hälfte aus Stellen. Eingeschaltet werden nur die passenden zu deinem Beruf, für Backend sind das 11 auf Englisch. Eigene Kanäle kannst du hinzufügen.</p></details>
-      <details><summary>Für welche Berufe eignet sich die App?</summary><p>Im Katalog stehen 31 Berufe: Entwicklung, Testen, Infrastruktur, Daten und KI, Analyse, Produkt, Design, Marketing, Texte, Vertrieb, Recruiting und Support. Fehlt deiner, beschreib ihn mit eigenen Worten. Am besten abgedeckt sind IT-Berufe. In den Einstellungen gibt es 56 Länder: Die App zeigt, ob eine Firma aus deinem einstellt.</p></details>
-      <details><summary>Warum warnt Windows bei der Installation?</summary><p>Die Windows-Version ist noch nicht mit einem Zertifikat signiert. Was du anklicken musst, steht <a href="guide/#windows">Schritt für Schritt</a> in der Anleitung. Auf dem Mac gibt es diese Warnung nicht: Die App ist signiert und von Apple geprüft.</p></details>
+      <details data-ask="autopilot"><summary>Verschickt die App Bewerbungen von selbst?</summary><p>Ja, wenn der Autopilot an ist. Er schreibt, wenn bei der Stelle ein Telegram-Kontakt oder eine E-⁠Mail-Adresse steht, die Bewertung deine Schwelle erreicht und das Tageslimit nicht aufgebraucht ist. Ohne Autopilot bereitet die App Nachricht und CV vor, und du schickst sie mit einem Klick ab. Antworten an Recruiter schlägt die App nur vor: Abschicken musst immer du.</p></details>
+      <details data-ask="recruiter"><summary>Was sieht der Recruiter?</summary><p>Eine normale Nachricht von dir und ein PDF mit deinem CV. Von der App steht nichts darunter. Meist ist der Link zur Anzeige dabei, damit klar ist, worum es geht.</p></details>
+      <details id="price" data-ask="price"><summary>Was kostet das?</summary><p>Die App selbst ist kostenlos. Beim Modell kommt es darauf an: Mit einem Abo von Claude oder ChatGPT zahlst du nichts dazu, es werden nur dessen Limits verbraucht. Mit einem Schlüssel zahlst du an den Dienst nach seinem Tarif, bei Gemini gibt es ein kostenloses Kontingent. Ein Modell auf deinem Computer ist kostenlos, aber langsamer und macht mehr Fehler.</p></details>
+      <details data-ask="sources"><summary>Woher kommen die Stellen?</summary><p>Aus öffentlichen Telegram-Kanälen. Im Katalog stehen 97: 76 auf Russisch und 21 auf Englisch. Jeder ist geprüft: Er ist aktiv und besteht zu mehr als der Hälfte aus Stellen. Eingeschaltet werden nur die passenden zu deinem Beruf, für Backend sind das 11 auf Englisch. Eigene Kanäle kannst du hinzufügen.</p></details>
+      <details data-ask="roles"><summary>Für welche Berufe eignet sich die App?</summary><p>Im Katalog stehen 31 Berufe: Entwicklung, Testen, Infrastruktur, Daten und KI, Analyse, Produkt, Design, Marketing, Texte, Vertrieb, Recruiting und Support. Fehlt deiner, beschreib ihn mit eigenen Worten. Am besten abgedeckt sind IT-Berufe. In den Einstellungen gibt es 56 Länder: Die App zeigt, ob eine Firma aus deinem einstellt.</p></details>
+      <details data-ask="windows"><summary>Warum warnt Windows bei der Installation?</summary><p>Die Windows-Version ist noch nicht mit einem Zertifikat signiert. Was du anklicken musst, steht <a href="guide/#windows">Schritt für Schritt</a> in der Anleitung. Auf dem Mac gibt es diese Warnung nicht: Die App ist signiert und von Apple geprüft.</p></details>
     </div>
   </div>
 </section>
@@ -301,9 +302,9 @@
   <div class="wrap">
     <div><a class="brand" href="./"><span class="logo"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Otklik</b></a>
       <p>Sucht im Hintergrund nach Jobs, während du dein Ding machst. Für Mac, Windows und Linux.</p></div>
-    <nav aria-label="App"><h2>App</h2><a href="#how">So geht’s</a><a href="#privacy">Daten und Risiken</a><a href="#faq">Fragen</a><a href="guide/">Anleitung</a></nav>
+    <nav aria-label="App"><h2>App</h2><a href="#how">So geht’s</a><a href="#privacy">Daten und Risiken</a><a href="#faq">Fragen</a><a href="guide/">Anleitung</a><a href="privacy/">Datenschutz</a></nav>
     <nav aria-label="Kontakt"><h2>Kontakt</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Fehler melden</a><a href="https://github.com/Asada19/otklik/releases">Alle Versionen</a></nav>
-    <p class="legal">© 2026 Otklik. Nicht verbunden mit Telegram, LinkedIn oder den Diensten, deren Modelle du anschließen kannst.</p>
+    <p class="legal">© 2026 Otklik. Nicht verbunden mit Telegram, LinkedIn oder den Diensten, deren Modelle du anschließen kannst. Die Website zählt Besuche ohne Cookies: <a href="privacy/#site">was genau</a>.</p>
   </div>
 </footer>
 </body>

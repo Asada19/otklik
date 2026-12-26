@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz: was wir erfahren und wie du es ausschaltest</title>
+<meta name="description" content="Was die Website zählt, was die App mit deiner Zustimmung an den Entwickler sendet, wo es liegt und wie du es ausschaltest.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://asada19.github.io/otklik/de/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datenschutz: was wir erfahren und wie du es ausschaltest">
+<meta property="og:description" content="Was die Website zählt, was die App mit deiner Zustimmung an den Entwickler sendet, wo es liegt und wie du es ausschaltest.">
+<meta property="og:url" content="https://asada19.github.io/otklik/de/privacy/">
+<meta property="og:image" content="https://asada19.github.io/otklik/media/og-de.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--langs-head-->
+<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/privacy/">
+<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/en/privacy/">
+<link rel="alternate" hreflang="uk" href="https://asada19.github.io/otklik/uk/privacy/">
+<link rel="alternate" hreflang="es" href="https://asada19.github.io/otklik/es/privacy/">
+<link rel="alternate" hreflang="de" href="https://asada19.github.io/otklik/de/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/privacy/">
+<!--/langs-head-->
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+<script src="../../stats.js" type="module"></script>
+</head>
+<body data-page="privacy">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
+    <nav aria-label="Bereiche">
+      <a href="../#how">So geht’s</a>
+      <a href="../#privacy">Daten und Risiken</a>
+      <a href="../#faq">Fragen</a>
+      <a href="../guide/">Anleitung</a>
+    </nav>
+    <!--langs--><details class="langs"><summary aria-label="Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>DE</summary><div><a href="../../privacy/" hreflang="ru" lang="ru">Русский</a><a href="../../en/privacy/" hreflang="en" lang="en">English</a><a href="../../uk/privacy/" hreflang="uk" lang="uk">Українська</a><a href="../../es/privacy/" hreflang="es" lang="es">Español</a><a href="../../de/privacy/" hreflang="de" lang="de" aria-current=true>Deutsch</a></div></details><!--/langs-->
+    <a class="btn small" href="../#download">Download</a>
+  </div>
+</header>
+<main id="main" class="wrap guide">
+  <header>
+    <h1>Datenschutz</h1>
+    <p>Was wir erfahren, wenn du die Website öffnest oder die App nutzt. Was die App an das Modell, an Recruiter und an Stellenseiten sendet, steht <a href="../guide/#privacy">in der Anleitung</a>.</p>
+  </header>
+  <nav class="toc" aria-label="Inhalt">
+    <p>Website</p>
+    <a href="#site">Was wir zählen</a>
+    <a href="#site-off">Mich nicht zählen</a>
+    <p>App</p>
+    <a href="#app">Nur mit Zustimmung</a>
+    <a href="#app-list">Was gesendet wird</a>
+    <a href="#app-never">Was nie gesendet wird</a>
+    <a href="#app-off">So schaltest du sie aus</a>
+    <p>Daten</p>
+    <a href="#where">Wo sie liegen</a>
+    <a href="#ask">Löschen oder fragen</a>
+  </nav>
+  <div class="text">
+    <h2 id="short">Kurz gesagt</h2>
+    <ul>
+      <li>Die Website zählt Besuche und Klicks. Ohne Cookies, Namen und Werbung.</li>
+      <li>Die App sendet uns nichts, solange du nicht zustimmst. Lehnst du ab, läuft alles genauso weiter.</li>
+      <li>Lebensläufe, Anschreiben, Stellen und Unterhaltungen erreichen uns nicht.</li>
+      <li>Die Statistik liegt beim Dienst PostHog, auf Servern in den USA.</li>
+    </ul>
+
+    <h2 id="site">Was die Website zählt</h2>
+    <p>An diesen Zahlen sieht man, woher Leute kommen und welche Stelle der Seite unklar ist. Gesendet wird Folgendes:</p>
+    <ul>
+      <li><b>Seite.</b> Welche offen ist und in welcher Sprache, von welcher Website du kommst, utm-Kennzeichen aus dem Link, falls er welche hatte.</li>
+      <li><b>Aktionen.</b> Ein Download und für welches System, „Am Computer öffnen“, „Link kopieren“, der Wechsel zur Anleitung, eine geöffnete Frage, ein Sprachwechsel, bis zu welchem Abschnitt du gescrollt hast.</li>
+      <li><b>Browser.</b> Name, Version und die Zeile, mit der er sich bei Websites meldet, System, Handy oder Computer, Sprache und Zeitzone.</li>
+    </ul>
+    <p>Wir zeichnen weder Bildschirm noch Mausbewegungen auf und setzen keine Cookies. Damit niemand doppelt gezählt wird, mischt PostHog die Netzwerkadresse und Browserdaten mit einem Zufallswert und erhält eine Nummer. Der Wert ist jeden Tag neu, der alte wird gelöscht, deshalb bist du morgen für uns ein neuer Besucher. Die Adresse selbst wird nicht gespeichert.</p>
+    <h3 id="site-off">Mich nicht zählen</h3>
+    <p>Wenn in deinem Browser Global Privacy Control oder Do Not Track an ist, zählen wir dich ohnehin nicht. Für alle anderen gibt es einen Knopf. Die Website merkt sich im Browser nur zwei Entscheidungen: diesen Knopf und dass du die Sprache schon gewählt hast.</p>
+    <div class="stats" data-stats="on" hidden>
+      <button type="button" class="btn line small"><span data-when="on">Mich auf dieser Website nicht zählen</span><span data-when="off">Wieder zählen</span></button>
+      <p role="status"><span data-when="off">Wir zählen dich nicht mehr. Das hat sich nur dein Browser gemerkt.</span><span data-when="quiet">Dein Browser bittet, dich nicht zu verfolgen, also zählen wir dich nicht.</span></p>
+    </div>
+
+    <h2 id="app">Die App: nur mit Zustimmung</h2>
+    <p>Die App fragt einmal, beim ersten Start. War sie schon installiert, erscheint die Frage auf der Startseite. Solange du nicht zustimmst, erhalten wir nichts, nicht einmal die Ablehnung. Vor Version 1.1 gab es in der App gar keine Statistik.</p>
+    <p>Nach deiner Zustimmung denkt sich die App eine zufällige Nummer aus. Mit Name, E-⁠Mail und Konten ist sie nicht verknüpft. An der Nummer sieht man, dass dieselbe Installation erst ein Modell verbunden und dann die erste Bewerbung gesendet hat, aber nicht, wem sie gehört.</p>
+    <h3 id="app-list">Was gesendet wird</h3>
+    <ul>
+      <li><b>Einrichtung.</b> Bis zu welchem Schritt du gekommen bist, welchen Modelldienst du verbunden hast, was du zum Senden gewählt hast (Telegram, E-⁠Mail oder nichts), ob Autopilot und LinkedIn-Suche an sind, wann du der Statistik zugestimmt hast.</li>
+      <li><b>Erste Ergebnisse.</b> Dass die erste passende Stelle gefunden wurde, die erste Bewerbung rausging, der erste Recruiter geantwortet hat, das erste Gespräch angeboten wurde. Bei der Bewerbung auch der Weg (Telegram, E-⁠Mail, Formular auf einer Website, LinkedIn oder von Hand) und wer sie gesendet hat, du oder der Autopilot.</li>
+      <li><b>Wie du sie nutzt.</b> An welchen Tagen die App lief und ob du das Fenster geöffnet hast. Welche Funktionen du ausprobiert hast: CV für eine Stelle, Formulare, LinkedIn, Profile, Regeln, Statistik der Bewerbungen, Erinnerungen, Antworten an Recruiter, Vorbereitung aufs Gespräch.</li>
+      <li><b>Einmal pro Woche.</b> Wie viele passende Stellen, Bewerbungen, Antworten und Einladungen es gab, wie viele Profile und Regeln du hast, welches Modell und welcher Sendeweg verbunden sind. Statt Zahlen Bereiche: 0, 1–5, 6–20, 21–50, 51–100, über 100.</li>
+      <li><b>Fehler.</b> Wo es gehakt hat (Modell, Telegram, E-⁠Mail, Kanäle oder die App selbst) und die Art des Fehlers, zum Beispiel „Schlüssel abgelehnt“ oder „Limit aufgebraucht“.</li>
+      <li><b>Antworten auf drei Fragen.</b> Woher du die App kennst, was dir am meisten fehlen würde und welcher Preis in Ordnung wäre. Die Antworten sind vorgegeben, du musst keine geben. Schließt du die Frage zum Preis, erfahren wir nur, dass sie gezeigt und geschlossen wurde.</li>
+      <li><b>Mit jedem Ereignis.</b> Zeit, die zufällige Nummer, App-Version, System und Sprache.</li>
+    </ul>
+    <h3 id="app-never">Was nie gesendet wird</h3>
+    <p>Texte von Stellen, Anschreiben, Lebensläufen und Regeln, Namen, Firmen, Adressen, Nutzernamen, Kanäle, Links, Schlüssel, Dateipfade und Fehlertexte. Die App kann nur senden, was oben steht, alles andere verwirft sie selbst. Ein echtes Beispiel steht neben der Frage und in den Einstellungen, du kannst es vor der Zustimmung ansehen.</p>
+    <h3 id="app-off">So schaltest du sie aus</h3>
+    <p>Öffne in den Einstellungen den Tab „Allgemein“ und schalte „Statistik ohne meinen Namen senden“ aus. Das Senden endet sofort, die zufällige Nummer und alles noch nicht Gesendete werden gelöscht. Schaltest du es wieder ein, ist die Nummer eine andere.</p>
+
+    <h2 id="where">Wo die Daten liegen</h2>
+    <p>Beim Dienst PostHog, auf Servern in den USA. Sehen können sie der Entwickler der App und PostHog selbst, das sie in unserem Auftrag speichert. Wir verkaufen sie nicht und nutzen sie nicht für Werbung. Deine Netzwerkadresse speichert PostHog nicht. Ereignisse bleiben bis zu einem Jahr und werden dann gelöscht. Mehr in der <a href="https://posthog.com/privacy">Datenschutzerklärung von PostHog</a>.</p>
+
+    <h2 id="ask">Löschen oder fragen</h2>
+    <p>Auch was die App schon gesendet hat, lässt sich löschen. Kopiere vor dem Ausschalten die zufällige Nummer aus dem Beispiel in den Einstellungen, das ist die Zeile <code>distinct_id</code>, und <a href="https://github.com/Asada19/otklik/issues/new">schreib uns</a>. Die Seite ist öffentlich, aber die Nummer verrät nichts über dich. Besuche der Website sind nicht mit dir verknüpft, deshalb können wir deine darunter nicht finden.</p>
+    <p>Hier steht immer die aktuelle Liste. Wie sie sich geändert hat, siehst du <a href="https://github.com/Asada19/otklik/commits/main/privacy/index.html">auf GitHub</a>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
+      <p>Sucht im Hintergrund nach Jobs, während du dein Ding machst. Für Mac, Windows und Linux.</p></div>
+    <nav aria-label="App"><h2>App</h2><a href="../#how">So geht’s</a><a href="../#privacy">Daten und Risiken</a><a href="../#faq">Fragen</a><a href="../guide/">Anleitung</a><a href="./" aria-current="page">Datenschutz</a></nav>
+    <nav aria-label="Kontakt"><h2>Kontakt</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Fehler melden</a><a href="https://github.com/Asada19/otklik/releases">Alle Versionen</a></nav>
+    <p class="legal">© 2026 Otklik. Nicht verbunden mit Telegram, LinkedIn oder den Diensten, deren Modelle du anschließen kannst. Die Website zählt Besuche ohne Cookies: <a href="#site">was genau</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

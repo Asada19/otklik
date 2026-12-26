@@ -1,0 +1,247 @@
+"""Статистика сайта в настоящем Chrome. Страницы и заглушку PostHog отдаёт этот же файл с 127.0.0.1, любые другие адреса
+браузеру не открываются вовсе, поэтому в настоящий проект отсюда ничего не уходит.
+
+Перехватывать запросы самим браузером нельзя: то, что страница отправляет, закрываясь, проходит мимо перехвата.
+
+    uv run --with playwright --with pytest python -m pytest tests -q
+"""
+import contextlib
+import gzip
+import json
+import mimetypes
+import re
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGS = ("", "en/", "uk/", "es/", "de/")
+# что может быть в событии: общий список, у каждого события ещё свои поля
+WIRE = {"token", "distinct_id", "$cookieless_mode", "$process_person_profile", "$raw_user_agent", "$host", "$lib", "$lib_version", "$insert_id", "$time"}
+ALWAYS = {"page", "lang", "$current_url", "$pathname", "$referring_domain", "$browser", "$browser_version", "$os", "$device_type", "$browser_language", "$timezone"}
+UTM = {"utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"}
+OWN = {"$pageview": set(), "download": {"os", "file", "place"}, "open_on_computer": {"place"}, "copy_link": {"place"}, "guide": {"place"},
+       "question": {"id"}, "language": {"to", "via"}, "section": {"id"}}
+
+
+class Visit:
+    def __init__(self, page, site, sent, other):
+        self.page, self.site, self.sent, self.other = page, site, sent, other
+
+    def open(self, path="", **kw):
+        self.page.goto(self.site + path, **kw)
+        self.page.wait_for_load_state("networkidle")
+        return self
+
+    def events(self, wait=3400):  # библиотека копит события три секунды
+        self.page.wait_for_timeout(wait)
+        return [e for r in self.sent for e in r["events"]]
+
+    def said(self, *names):
+        return [(e["event"], {k: e["properties"][k] for k in sorted(OWN[e["event"]])}) for e in self.events() if not names or e["event"] in names]
+
+
+def unpack(raw):
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    body = json.loads(parse_qs(raw.decode())["data"][0] if raw[:5] == b"data=" else raw)
+    return body if isinstance(body, list) else body.get("batch", [body])
+
+
+class Stub(BaseHTTPRequestHandler):
+    """Сайт и PostHog на разных портах: для браузера это чужие друг другу адреса, как и в жизни."""
+    protocol_version = "HTTP/1.1"
+
+    def answer(self, body=b"", kind="application/json"):
+        self.send_response(200)
+        for name, value in (("Content-Type", kind), ("Content-Length", str(len(body))), ("Access-Control-Allow-Origin", self.headers.get("Origin", "*")),
+                            ("Access-Control-Allow-Credentials", "true"), ("Access-Control-Allow-Headers", "content-type")):
+            self.send_header(name, value)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if not self.server.config:
+            self.server.sent.append({"url": self.path, "headers": dict(self.headers), "events": []})
+            return self.answer(b"{}")
+        if not path.startswith("/otklik/"):
+            return self.answer()  # значок сайта в корне
+        file = ROOT / path.removeprefix("/otklik/")
+        file = file / "index.html" if file.is_dir() else file
+        self.answer(self.server.config.encode() if file.name == "config.js" else file.read_bytes(), mimetypes.guess_type(file.name)[0] or "application/octet-stream")
+
+    def do_OPTIONS(self):
+        self.answer()
+
+    def do_POST(self):
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        self.server.sent.append({"url": self.path, "headers": dict(self.headers), "events": unpack(raw)})
+        self.answer(b'{"status": 1}')
+
+    def log_message(self, *_):
+        pass
+
+
+@pytest.fixture(scope="module")
+def chrome():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", args=["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])
+        agent = browser.new_page().evaluate("navigator.userAgent").replace("Headless", "")  # иначе библиотека сочтёт нас роботом
+        yield browser, agent
+        browser.close()
+
+
+@contextlib.contextmanager
+def listening(config=""):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Stub)
+    server.sent, server.config, server.address = [], config, f"http://127.0.0.1:{server.server_port}"
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        yield server
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@contextlib.contextmanager
+def visit(chrome, key="phc_test", site="", script="", **look):
+    browser, agent = chrome
+    with listening() as hog, listening((ROOT / "config.js").read_text(encoding="utf-8")) as web:
+        for name, value in (("SITE = ", site or f"{web.address}/otklik/"), ("key: ", key), ("host: ", hog.address)):
+            web.config = re.sub(rf'{name}"[^"]*"', f'{name}"{value}"', web.config)
+        context = browser.new_context(**({"viewport": {"width": 1280, "height": 800}, "user_agent": agent} | look))
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => false});" + script)
+        other = []
+        context.route(re.compile("^https://"), lambda route: (other.append(route.request.url), route.fulfill(status=204)))  # ссылки «Скачать»
+        try:
+            yield Visit(context.new_page(), f"{web.address}/otklik/", hog.sent, other)
+        finally:
+            context.close()
+
+
+def stored(page):
+    return page.evaluate("async () => [document.cookie, {...localStorage}, {...sessionStorage}, (await indexedDB.databases()).map(d => d.name)]")
+
+
+def test_a_visit_from_start_to_finish(chrome):
+    with visit(chrome, locale="ru-RU") as v:
+        v.open("?utm_source=habr&utm_campaign=launch&gclid=SECRET1&email=me%40mail.ru#how", referer="https://www.google.com/search?q=SECRET2")
+        p = v.page
+        for block in ("models", "how", "control", "privacy", "faq", "download"):
+            p.locator(f"#{block}").evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})")
+            p.wait_for_timeout(120)
+        p.locator(".faq summary").nth(2).click()
+        p.locator(".faq summary").nth(2).click()  # закрыл: второй раз не считаем
+        p.locator("#download [data-get] a").first.click()
+        p.locator("#download .needs a").click()
+        p.locator("#download a[href='guide/']").click()
+        p.wait_for_url("**/guide/")
+        p.wait_for_load_state("networkidle")
+        p.locator(".langs summary").click()
+        p.locator(".langs a[hreflang=de]").click()
+        p.wait_for_url("**/de/guide/")
+        p.wait_for_load_state("networkidle")
+        got = v.said()
+        assert [x for x in got if x[0] != "section"] == [
+            ("$pageview", {}), ("question", {"id": "price"}), ("download", {"file": "dmg", "os": "mac", "place": "download"}),
+            ("download", {"file": "AppImage", "os": "linux", "place": "download"}), ("guide", {"place": "download"}),
+            ("$pageview", {}), ("language", {"to": "de", "via": "menu"}), ("$pageview", {})]
+        assert [x[1]["id"] for x in got if x[0] == "section"] == ["models", "how", "control", "privacy", "faq", "download"]
+        assert [(e["properties"]["page"], e["properties"]["lang"]) for e in v.events(0) if e["event"] == "$pageview"] == [("home", "ru"), ("guide", "ru"), ("guide", "de")]
+        first = v.events(0)[0]["properties"]
+        assert (first["utm_source"], first["utm_campaign"], first["$referring_domain"], first["$current_url"]) == ("habr", "launch", "www.google.com", v.site)
+        for e in v.events(0):
+            assert set(e) <= {"uuid", "event", "timestamp", "properties", "offset"}, e
+            assert set(e["properties"]) <= WIRE | ALWAYS | UTM | OWN[e["event"]], set(e["properties"]) - WIRE - ALWAYS - UTM - OWN[e["event"]]
+            assert e["properties"]["$cookieless_mode"] is True and e["properties"]["distinct_id"] == "$posthog_cookieless"
+        everything = json.dumps(v.sent)
+        assert not [x for x in ("SECRET", "gclid", "mail.ru", "email") if x in everything]
+        assert {urlsplit(r["url"]).path for r in v.sent} == {"/e/"} and all("releases/latest/download" in x for x in v.other)
+        assert stored(p) == ["", {"lang-offer": "no"}, {}, []]  # это выбор языка из меню, статистика не пишет ничего
+
+
+def test_phone(chrome):
+    phone = {"viewport": {"width": 390, "height": 844}, "is_mobile": True, "has_touch": True, "locale": "en-GB",
+             "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"}
+    with visit(chrome, script="navigator.share = async () => {};", **phone) as v:
+        v.open("en/").page.locator(".hero [data-share]").tap()
+        assert v.said("open_on_computer", "copy_link") == [("open_on_computer", {"place": "hero"})]
+        assert v.events(0)[0]["properties"]["$device_type"] == "Mobile" and stored(v.page) == ["", {}, {}, []]
+    with visit(chrome, script="Object.defineProperty(navigator, 'share', {value: undefined});", **phone) as v:
+        v.open().page.locator(".hero [data-copy]").tap()
+        assert v.said("open_on_computer", "copy_link") == [("copy_link", {"place": "hero"})]
+        v.page.locator(".offer a").tap()
+        v.page.wait_for_url("**/en/")
+        assert v.said("language") == [("language", {"to": "en", "via": "offer"})]
+
+
+SILENT = {
+    "ключ пустой": {"key": ""},
+    "другой адрес": {"site": "https://example.com/"},
+    "Global Privacy Control": {"script": "Object.defineProperty(navigator, 'globalPrivacyControl', {get: () => true});"},
+    "Do Not Track": {"script": "Object.defineProperty(navigator, 'doNotTrack', {get: () => '1'});"},
+    "отказался": {"script": "localStorage.setItem('no-stats', '1');"},
+}
+
+
+@pytest.mark.parametrize("why", SILENT)
+def test_nothing_leaves(chrome, why):
+    with visit(chrome, **SILENT[why]) as v:
+        loaded = []
+        v.page.on("request", lambda r: loaded.append(r.url))
+        v.open().page.locator(".faq summary").first.click()
+        v.page.locator(".hero [data-get] a").first.click()
+        v.page.wait_for_timeout(3400)
+        assert v.sent == [] and not [x for x in loaded if "posthog" in x]  # библиотека даже не загружается
+
+
+def test_opt_out_button(chrome):
+    with visit(chrome, locale="ru-RU") as v:
+        p = v.open("privacy/").page
+        box = p.locator("[data-stats]")
+        assert box.inner_text().strip() == "Не считать меня на этом сайте"
+        assert [e["event"] for e in v.events()] == ["$pageview"]
+        box.locator("button").click()
+        assert "Снова считать" in box.inner_text() and "Больше не считаем" in box.inner_text()
+        v.open("privacy/").open().page.locator(".faq summary").first.click()
+        assert len(v.events()) == 1 and stored(p)[1] == {"no-stats": "1"}
+        v.open("privacy/").page.locator("[data-stats] button").click()
+        assert stored(p)[1] == {}
+        v.open()
+        assert len(v.events()) == 2
+
+
+def test_quiet_browser_sees_why(chrome):
+    with visit(chrome, script=SILENT["Do Not Track"]["script"], locale="ru-RU") as v:
+        box = v.open("privacy/").page.locator("[data-stats]")
+        assert box.inner_text().strip() == "Браузер просит не следить, поэтому мы тебя не считаем."
+
+
+@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("width", [360, 1280])
+def test_pages_fit_and_links_work(chrome, lang, width):
+    """Ничего не вылезает за край, внутренние ссылки и якоря настоящие, ошибок в консоли нет."""
+    with visit(chrome, viewport={"width": width, "height": 800}) as v:
+        errors = []
+        v.page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+        v.page.on("pageerror", lambda e: errors.append(str(e)))
+        for path in ("", "guide/", "privacy/"):
+            p = v.open(lang + path).page
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+            for href in p.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)"):
+                if href.startswith(v.site):
+                    file, _, anchor = href[len(v.site):].partition("#")
+                    html = (ROOT / file / "index.html").read_text(encoding="utf-8")
+                    assert not anchor or f'id="{anchor}"' in html, href
+        assert errors == []
+
+
+def test_privacy_page_names_every_event():
+    """Новое событие в stats.js — повод дописать страницу о приватности и этот список."""
+    listed = re.search(r"const EVENTS = \{(.*?)\n\};", (ROOT / "stats.js").read_text(encoding="utf-8"), re.S)[1]
+    assert {n: set(re.findall(r'"([^"]+)"', f)) for n, f in re.findall(r"([$\w]+): \[(.*?)\]", listed)} == OWN

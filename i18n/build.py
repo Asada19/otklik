@@ -1,4 +1,4 @@
-"""Собрать страницы на других языках из русских: index.html и guide/index.html.
+"""Собрать страницы на других языках из русских: index.html, guide/index.html и privacy/index.html.
 
     python3 i18n/build.py          собрать; чего не хватает в переводе — напечатать и остановиться
     python3 i18n/build.py keys     напечатать все русские фразы
@@ -12,10 +12,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = "https://asada19.github.io/otklik/"
+URL = re.search(r'SITE = "([^"]+)"', (ROOT / "config.js").read_text(encoding="utf-8"))[1]  # адрес сайта записан один раз, там
 LANGS = {"ru": ("Русский", "RU", "ru_RU"), "en": ("English", "EN", "en_GB"), "uk": ("Українська", "UA", "uk_UA"),
          "es": ("Español", "ES", "es_ES"), "de": ("Deutsch", "DE", "de_DE")}
-PAGES = ("", "guide/")
+PAGES = ("", "guide/", "privacy/")
 INLINE = ("a", "b", "code", "span", "i")
 RU = re.compile(r"[А-Яа-яЁё]")
 TOKEN = re.compile(r"<!--.*?-->|<svg\b.*?</svg>|<[^>]+>", re.S)
@@ -99,10 +99,16 @@ def switch(html: str, lang: str, path: str) -> str:
     return re.sub(r"<!--langs-head-->.*?<!--/langs-head-->", lambda _: f"<!--langs-head-->\n{links}\n<!--/langs-head-->", html, flags=re.S)
 
 
+def settle(html: str, path: str) -> str:
+    """Адрес сайта в шапке русской страницы, как в config.js."""
+    html = re.sub(r'((?:rel="canonical" href|property="og:url" content)=")[^"]*', rf"\g<1>{address('ru', path)}", html)
+    return re.sub(r'(property="og:image" content=")[^"]*', rf"\g<1>{URL}media/og.png", html)
+
+
 def rebase(html: str, lang: str, path: str) -> str:
     """Общие файлы остаются в корне; свои у языка — страница и картинка для соцсетей."""
     up = "../" * path.count("/")
-    html = re.sub(rf'((?:href|src)="){re.escape(up)}(mark\.svg|style\.css|site\.js|fonts/)', rf"\g<1>{up}../\2", html)
+    html = re.sub(rf'((?:href|src)="){re.escape(up)}(mark\.svg|style\.css|site\.js|stats\.js|fonts/)', rf"\g<1>{up}../\2", html)
     html = html.replace(f"{URL}media/og.png", f"{URL}media/og-{lang}.png").replace('<html lang="ru">', f'<html lang="{lang}">')
     html = re.sub(rf'((?:rel="canonical" href|property="og:url" content)="){re.escape(URL)}', rf"\g<1>{URL}{lang}/", html)
     # кириллица этим языкам не нужна: заранее её не грузим
@@ -110,7 +116,7 @@ def rebase(html: str, lang: str, path: str) -> str:
 
 
 def main() -> None:
-    sources = {path: (ROOT / path / "index.html").read_text(encoding="utf-8") for path in PAGES}
+    sources = {path: settle((ROOT / path / "index.html").read_text(encoding="utf-8"), path) for path in PAGES}
     if sys.argv[1:] == ["keys"]:
         for html in sources.values():
             page(re.sub(r"<!--langs-->.*?<!--/langs-->", "", html, flags=re.S), {}, "keys")
