@@ -1,0 +1,158 @@
+# Собрать установщики для трёх систем и положить их в черновик релиза.
+# Код приложения закрыт: он читается ключом SRC_KEY (только чтение), а весь вывод сборки уходит в черновик ci-logs, который
+# видит только владелец. Здесь, в открытом журнале, остаются названия шагов и итоги. Кеш и артефакты не используем:
+# в открытом репозитории их может прочитать кто угодно.
+# Запуск: gh workflow run build.yml -f ref=main
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: Ветка или коммит приложения, default: main }
+permissions:
+  contents: write
+env:
+  PYTHONUTF8: "1"
+  UV_PYTHON_PREFERENCE: only-managed  # Python с машины GitHub ищет сертификаты в папке, которой у людей нет
+  SOURCE: Asada19/job-hunt-desktop
+defaults:
+  run: { shell: bash }
+jobs:
+  tests:
+    name: tests ${{ matrix.system }} ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-22.04, windows-latest, macos-latest]
+        part: [main, ui, forms]
+        include:
+          - { system: windows-latest, part: telegram }
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 30
+    env: { LOG: "logs/tests-${{ matrix.system }}-${{ matrix.part }}.log" }
+    steps:
+      - run: mkdir logs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { repository: "${{ env.SOURCE }}", ref: "${{ inputs.ref }}", ssh-key: "${{ secrets.SRC_KEY }}", persist-credentials: false, path: src }
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with: { enable-cache: false }
+      - name: Подготовка
+        run: cd src && uv sync > "../$LOG" 2>&1
+      - name: Тесты
+        run: |
+          cd src
+          case ${{ matrix.part }} in
+            main) args="--ignore=tests/test_ui_e2e.py --ignore=tests/test_webapply.py" ;;
+            ui) args=tests/test_ui_e2e.py ;;
+            forms) args=tests/test_webapply.py ;;
+            telegram) args=tests/test_telegram.py ;;
+          esac
+          bad=0
+          for i in $(seq ${{ matrix.part == 'telegram' && 10 || 1 }}); do
+            uv run pytest -q $args > "../logs/run.txt" 2>&1 || bad=1
+            grep -oE '^(FAILED|ERROR) [^ ]+' ../logs/run.txt || true
+            tail -n 1 ../logs/run.txt
+            cat ../logs/run.txt >> "../$LOG"
+          done
+          rm ../logs/run.txt
+          exit $bad
+      - if: always()
+        name: Журнал в закрытый черновик
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload ci-logs logs/* -R "$GITHUB_REPOSITORY" --clobber
+
+  build:
+    name: build ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 60
+    steps:
+      - run: mkdir logs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { repository: "${{ env.SOURCE }}", ref: "${{ inputs.ref }}", ssh-key: "${{ secrets.SRC_KEY }}", persist-credentials: false, path: src }
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with: { enable-cache: false }
+      - name: Подготовка
+        run: |
+          cd src
+          exec > ../logs/build-$RUNNER_OS-1-setup.log 2>&1
+          rustup update stable --no-self-update && rustup default stable
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update
+            sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xvfb imagemagick gnome-keyring dbus-x11 xdg-utils tesseract-ocr tesseract-ocr-rus
+          fi
+          uv sync
+      - name: Ядро
+        run: |
+          cd src
+          exec > ../logs/build-$RUNNER_OS-2-core.log 2>&1
+          uv run python scripts/build_core.py
+          uv run python scripts/smoke_core.py
+      - name: Форма заполняется и отправляется в настоящем Chrome
+        run: |
+          cd src
+          exec > ../logs/build-$RUNNER_OS-3-forms.log 2>&1
+          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} uv run python scripts/smoke_forms.py shell/core/jobhunt-core${{ runner.os == 'Windows' && '.exe' || '' }}
+      - if: runner.os != 'macOS'
+        name: Ключ модели сохраняется в хранилище паролей
+        run: |
+          cd src
+          exec > ../logs/build-$RUNNER_OS-4-keys.log 2>&1
+          if [ "$RUNNER_OS" = Linux ]; then
+            dbus-run-session -- bash -c 'echo test | gnome-keyring-daemon --unlock --components=secrets && uv run python scripts/smoke_keys.py'
+          else
+            uv run python scripts/smoke_keys.py
+          fi
+      - name: Установщик
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          cd src/shell
+          exec > ../../logs/build-$RUNNER_OS-5-installer.log 2>&1
+          npx --yes @tauri-apps/cli@2 build --bundles ${{ runner.os == 'Linux' && 'deb,appimage' || runner.os == 'Windows' && 'nsis' || 'app,dmg' }}
+      - if: runner.os != 'macOS'
+        name: Поставить, открыть окно, собрать вакансии
+        run: |
+          cd src
+          exec > ../logs/build-$RUNNER_OS-6-window.log 2>&1
+          if [ "$RUNNER_OS" = Linux ]; then
+            bash scripts/smoke_linux.sh
+          else
+            uv run --with pywinauto --with pillow python scripts/smoke_windows.py shell/target/release/bundle/nsis/*.exe
+          fi
+      - name: Старая версия находит новую, ставит её и запускается
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          cd src
+          exec > ../logs/build-$RUNNER_OS-7-update.log 2>&1
+          uv run python scripts/release.py collect
+          ${{ runner.os == 'Linux' && 'xvfb-run -a dbus-run-session --' || '' }} uv run python scripts/smoke_update.py
+      - name: Установщики в черновик релиза
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v="v$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' src/shell/tauri.conf.json | head -1)"
+          test "$(gh release view "$v" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true  # вышедший релиз не трогаем
+          gh release upload "$v" src/build/release/* -R "$GITHUB_REPOSITORY" --clobber
+      - if: always()
+        name: Журнал и снимки окна в закрытый черновик
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload ci-logs logs/* $(ls src/build/window/*.png 2>/dev/null) -R "$GITHUB_REPOSITORY" --clobber
+
+  sums:  # latest.json, по которому приложения узнают о новой версии, и контрольные суммы
+    needs: [tests, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { repository: "${{ env.SOURCE }}", ref: "${{ inputs.ref }}", ssh-key: "${{ secrets.SRC_KEY }}", persist-credentials: false, path: src }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v="v$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' src/shell/tauri.conf.json | head -1)"
+          gh release download "$v" -R "$GITHUB_REPOSITORY" -D files
+          python3 src/scripts/release.py manifest files
+          gh release upload "$v" files/latest.json files/SHA256SUMS.txt -R "$GITHUB_REPOSITORY" --clobber
