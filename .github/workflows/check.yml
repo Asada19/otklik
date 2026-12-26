@@ -23,6 +23,18 @@ jobs:
           hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg Otklik-mac-arm64.dmg
           cp -R /tmp/dmg/Otklik.app /Applications/
           codesign --verify --deep --strict /Applications/Otklik.app
+          # С подписью Developer ID Gatekeeper должен принять оба файла с пометкой, какую ставит браузер. У версий без неё не спрашиваем
+          about=$(codesign -dvv /Applications/Otklik.app 2>&1)
+          if [[ $about == *"Authority=Developer ID Application"* ]]; then
+            set -o pipefail
+            mkdir marked
+            cp -R /tmp/dmg/Otklik.app Otklik-mac-arm64.dmg marked/
+            xattr -rw com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" marked/*
+            for f in marked/*; do xcrun stapler validate "$f"; done
+            spctl --assess --verbose --type execute marked/Otklik.app 2>&1 | tee /dev/stderr | grep "source=Notarized Developer ID"
+            spctl --assess --verbose --type open --context context:primary-signature marked/*.dmg 2>&1 | tee /dev/stderr | grep "source=Notarized Developer ID"
+            syspolicy_check distribution marked/Otklik.app
+          fi
           sudo rm -rf /Library/Frameworks/Python.framework  # у людей его нет, а приложение могло бы на него опереться
           mkdir shots
           open /Applications/Otklik.app

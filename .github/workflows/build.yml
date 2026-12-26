@@ -2,6 +2,7 @@
 # Код приложения закрыт: он читается ключом SRC_KEY (только чтение), а весь вывод сборки уходит в черновик ci-logs, который
 # видит только владелец. Здесь, в открытом журнале, остаются названия шагов и итоги. Кеш и артефакты не используем:
 # в открытом репозитории их может прочитать кто угодно.
+# Подпись Apple включается сама, когда в окружении apple есть секреты: какие и как их положить — в README приложения.
 # Запуск: gh workflow run build.yml -f ref=main
 name: build
 on:
@@ -68,6 +69,7 @@ jobs:
         system: [ubuntu-22.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.system }}
     timeout-minutes: 60
+    environment: ${{ matrix.system == 'macos-latest' && 'apple' || '' }}  # его секреты видит только сборка для Mac из ветки main
     steps:
       - run: mkdir logs
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -84,11 +86,43 @@ jobs:
             sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xvfb imagemagick gnome-keyring dbus-x11 xdg-utils tesseract-ocr tesseract-ocr-rus
           fi
           uv sync
+      # Дальше шаги смотрят, задана ли APPLE_SIGNING_IDENTITY. Пустой её оставлять нельзя: Tauri примет и пустую
+      - if: runner.os == 'macOS'
+        name: Сертификат Apple, если он есть
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          all="APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_API_ISSUER APPLE_API_KEY APPLE_API_KEY_P8"
+          lost=""
+          for name in $all; do [ -n "${!name}" ] || lost="$lost $name"; done
+          if [ "$lost" = " $all" ]; then echo "Секретов Apple нет: подпись-пустышка, как раньше"; exit 0; fi
+          if [ -n "$lost" ]; then echo "Не хватает секретов:$lost"; exit 1; fi
+          exec > logs/build-$RUNNER_OS-1-apple.log 2>&1
+          umask 077
+          mkdir "$RUNNER_TEMP/apple" && cd "$RUNNER_TEMP/apple"
+          chain="$PWD/otklik.keychain-db" pass=$(uuidgen)
+          printf %s "$APPLE_CERTIFICATE" | base64 --decode > cert.p12
+          printf '%s\n' "$APPLE_API_KEY_P8" > api.p8
+          security create-keychain -p "$pass" "$chain"
+          security set-keychain-settings -lut 7200 "$chain"
+          security unlock-keychain -p "$pass" "$chain"
+          security import cert.p12 -k "$chain" -f pkcs12 -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm cert.p12
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$pass" "$chain" > /dev/null
+          security list-keychains -d user -s "$chain" $(security list-keychains -d user | tr -d '"')
+          who=$(security find-identity -v -p codesigning "$chain" | sed -n 's/^ *[0-9]*) \([0-9A-F]\{40\}\) "Developer ID Application: .*/\1/p')
+          if [ ${#who} != 40 ]; then echo "Нужен ровно один действующий сертификат Developer ID Application"; exit 1; fi
+          printf '%s\n' "APPLE_SIGNING_IDENTITY=$who" "APPLE_API_ISSUER=$APPLE_API_ISSUER" "APPLE_API_KEY=$APPLE_API_KEY" "APPLE_API_KEY_PATH=$PWD/api.p8" >> "$GITHUB_ENV"
       - name: Ядро
         run: |
           cd src
           exec > ../logs/build-$RUNNER_OS-2-core.log 2>&1
           uv run python scripts/build_core.py
+          uv run python scripts/sign_mac.py core
           uv run python scripts/smoke_core.py
       - name: Форма заполняется и отправляется в настоящем Chrome
         run: |
@@ -113,6 +147,18 @@ jobs:
           cd src/shell
           exec > ../../logs/build-$RUNNER_OS-5-installer.log 2>&1
           npx --yes @tauri-apps/cli@2 build --bundles ${{ runner.os == 'Linux' && 'deb,appimage' || runner.os == 'Windows' && 'nsis' || 'app,dmg' }}
+      - if: env.APPLE_SIGNING_IDENTITY != ''
+        name: Apple заверяет установщик, Gatekeeper принимает готовое
+        run: |
+          cd src
+          exec > ../logs/build-$RUNNER_OS-6-gatekeeper.log 2>&1
+          uv run python scripts/sign_mac.py notarize shell/target/release/bundle/dmg/*.dmg
+          uv run python scripts/sign_mac.py check shell/target/release/bundle/macos/Otklik.app shell/target/release/bundle/dmg/*.dmg
+      - if: always() && runner.os == 'macOS'
+        name: Убрать сертификат и ключ Apple
+        run: |
+          security delete-keychain "$RUNNER_TEMP/apple/otklik.keychain-db" > /dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/apple"
       - if: runner.os != 'macOS'
         name: Поставить, открыть окно, собрать вакансии
         run: |
