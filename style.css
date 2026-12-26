@@ -108,7 +108,6 @@ section { padding-block: var(--gap) 0; }
 
 /* Три дня без тебя: тихие строки и одно уведомление. Высота у блока сразу полная, строки только проступают */
 .story { font-size: 16px; line-height: 1.4; user-select: none; }
-.quiet { -webkit-mask-image: linear-gradient(to top, #000 34%, transparent 104%); mask-image: linear-gradient(to top, #000 34%, transparent 104%); }
 .quiet > div { display: grid; grid-template-columns: 82px 1fr; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--muted); animation: tick .5s var(--ease) both; }
 .quiet b { color: var(--ink); font-weight: 500; }
 .quiet .t { font: 400 13px/1.4 var(--mono); }
