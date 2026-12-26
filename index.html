@@ -44,12 +44,13 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.970 5.700a1.940 1.940 0 0 1-2.060 0L2 7"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.900 20A9 9 0 1 0 4 16.100L2 22Z"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 16H4a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 4 4ZM8.500 20.500h7M12 16v4.500"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="mark.svg" width="26" height="26" alt=""><b>Отклик</b></a>
+    <a class="brand" href="./"><span class="logo"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Отклик</b></a>
     <nav aria-label="Разделы">
       <a href="#how">Как работает</a>
       <a href="#privacy">Данные и риски</a>
@@ -73,8 +74,8 @@
           <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg aria-hidden="true"><use href="#i-windows"/></svg>Скачать для Windows</a>
           <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Скачать для Linux</a>
         </div>
-        <div class="phone" hidden><p>Отклик ставится на компьютер.</p><button type="button" class="btn" data-share>Отправить себе ссылку</button><button type="button" class="btn" data-copy><span>Скопировать ссылку</span><span role="status">Ссылка скопирована</span></button><p class="fine" data-here></p></div>
-        <p class="fine">Бесплатно, пока идёт бета. Без карты и регистрации.</p>
+        <div class="phone" hidden><button type="button" class="btn" data-share><svg aria-hidden="true"><use href="#i-screen"/></svg>Открыть на компьютере</button><button type="button" class="btn" data-copy><span>Скопировать ссылку</span><span role="status">Ссылка скопирована</span></button><p class="fine">Для Mac, Windows и&nbsp;Linux. Пока бесплатно.</p><p class="fine" data-here></p></div>
+        <p class="fine free">Бесплатно, пока идёт бета. Без карты и регистрации.</p>
         <p class="fine needs">macOS 12 и новее на Apple Silicon, Windows&nbsp;10&nbsp;и&nbsp;11, Linux</p>
       </div>
     </div>
@@ -284,13 +285,13 @@
 <section class="last" id="download">
   <div class="wrap">
     <h2>Настрой один раз и закрой окно</h2>
-    <p>Бесплатно, пока идёт бета. Без карты и регистрации.</p>
+    <p class="free">Бесплатно, пока идёт бета. Без карты и регистрации.</p>
     <div class="get" data-get>
       <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Скачать для Mac</a>
       <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg aria-hidden="true"><use href="#i-windows"/></svg>Скачать для Windows</a>
       <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Скачать для Linux</a>
     </div>
-    <div class="phone" hidden><p>Отклик ставится на компьютер.</p><button type="button" class="btn" data-share>Отправить себе ссылку</button><button type="button" class="btn" data-copy><span>Скопировать ссылку</span><span role="status">Ссылка скопирована</span></button><p class="fine" data-here></p></div>
+    <div class="phone" hidden><button type="button" class="btn" data-share><svg aria-hidden="true"><use href="#i-screen"/></svg>Открыть на компьютере</button><button type="button" class="btn" data-copy><span>Скопировать ссылку</span><span role="status">Ссылка скопирована</span></button><p class="fine">Для Mac, Windows и&nbsp;Linux. Пока бесплатно.</p><p class="fine" data-here></p></div>
     <p class="fine needs"><span>macOS 12 и новее, Apple Silicon</span> <span>Windows 10 и 11, x64</span> <span>Linux x86-64: deb или <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
     <p class="fine"><a href="guide/">Как установить и настроить</a></p>
   </div>
@@ -299,7 +300,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div><a class="brand" href="./"><img src="mark.svg" width="26" height="26" alt=""><b>Отклик</b></a>
+    <div><a class="brand" href="./"><span class="logo"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Отклик</b></a>
       <p>Ищет работу в фоне, пока ты занят своим. Для Mac, Windows и Linux.</p></div>
     <nav aria-label="Приложение"><h2>Приложение</h2><a href="#how">Как работает</a><a href="#privacy">Данные и риски</a><a href="#faq">Вопросы</a><a href="guide/">Инструкция</a></nav>
     <nav aria-label="Связь"><h2>Связь</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>

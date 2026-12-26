@@ -11,6 +11,7 @@
   --seg-bg: #212121; --seg-active: #2f2f2f; --track-on: #ececec; --knob: #171717;
   --scan-a: rgb(255 255 255 / .52); --scan-b: rgb(255 255 255 / .08);
   --shadow-sm: 0 2px 8px rgb(0 0 0 / .34); --shadow-md: 0 10px 26px rgb(0 0 0 / .44); --shadow-win: 0 30px 70px -18px rgb(0 0 0 / .62);
+  --brand: #ff5a1f; --brand-fg: #fff; /* один цвет и одно значение: тебе ответили */
   --sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -39,7 +40,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
-::selection { background: var(--ink); color: var(--bg); }
+::selection { background: var(--brand); color: var(--brand-fg); }
 .defs { position: absolute; }
 .wrap { width: min(1160px, 100% - 64px); margin-inline: auto; }
 .narrow { max-width: 780px; }
@@ -57,6 +58,7 @@ section { padding-block: var(--gap) 0; }
 .top { border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; text-decoration: none; }
+.logo { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--brand); color: var(--brand-fg); } .logo svg { width: 18px; height: 18px; }
 .brand b { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .top nav { display: flex; gap: 28px; font-size: 15px; }
 .top nav a { padding: 8px 0; color: var(--muted); text-decoration: none; transition: color .15s; }
@@ -129,7 +131,8 @@ section { padding-block: var(--gap) 0; }
 .models b { display: block; color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
 .models span { color: var(--muted); font-size: 14px; line-height: 1.4; }
 
-.phone { margin-bottom: 14px; color: var(--ink); font-size: 16px; } .phone .btn { width: fit-content; margin-top: 14px; } .phone .btn + .fine { margin-top: 10px; user-select: all; }
+.phone .btn { width: fit-content; } .act .phone .fine, .last .phone .fine { margin-top: 14px; } .phone [data-here] { user-select: all; }
+.on-phone .get, .on-phone .needs, .on-phone .free, .on-phone .top .btn { display: none; }
 [data-copy] span + span, [data-copy].done span { display: none; } [data-copy].done span + span { display: inline; } .last .phone { margin-top: 28px; } .last .phone .btn { margin-inline: auto; } .last .phone + .get { margin-top: 0; }
 
 /* ---------- сцена: рабочий стол, на котором окно делает своё и уходит ---------- */
@@ -252,7 +255,7 @@ section { padding-block: var(--gap) 0; }
 .desk .note { position: absolute; z-index: 4; right: 16px; top: 44px; transform: translateX(40px); }
 .desk .note.on { transform: none; }
 .desk .note.past { transform: scale(.96); }
-.note-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--cta-bg); color: var(--cta-fg); flex: none; }
+.note-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--brand); color: var(--brand-fg); flex: none; }
 .note-mark svg { width: 21px; height: 21px; }
 .under { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 34px; margin-top: 14px; }
 .under .textual { color: var(--muted); font-size: 14.5px; }
@@ -278,7 +281,7 @@ section { padding-block: var(--gap) 0; }
 .menu .off { color: var(--muted); } .menu .hot { background: var(--cta-bg); color: var(--cta-fg); }
 .menu hr { height: 1px; margin: 5px 12px; border: 0; background: var(--line); }
 .cmd.big { min-height: 0; margin: 0; padding: 7px 7px 7px 20px; border: 0; border-radius: 99px; background: var(--card-hi); box-shadow: 0 0 0 1px var(--line), var(--shadow-sm); color: var(--ink); font-size: 16.5px; font-weight: 500; letter-spacing: -.015em; }
-.cmd.big p::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 4px; vertical-align: -.16em; background: var(--ink); animation: caret 1.2s steps(1) infinite; }
+.cmd.big p::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 4px; vertical-align: -.16em; background: var(--brand); animation: caret 1.2s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .cmd.big .cmd-go { background: var(--cta-bg); color: var(--cta-fg); }
 .said { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
@@ -378,7 +381,7 @@ section { padding-block: var(--gap) 0; }
   /* кнопка своей строкой, и место под неё есть всегда: появится или сменит надпись, а текст ниже не сдвинется */
   .under { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 58px; } .under .textual { white-space: nowrap; }
   .bit { height: 192px; }
-  .models ul { grid-template-columns: 1fr 1fr; justify-content: stretch; } .quiet > :nth-child(-n+3) { display: none; }
+  .models ul { grid-template-columns: 1fr 1fr; justify-content: stretch; } .quiet > :nth-child(-n+4) { display: none; } .hero .wrap { gap: 34px; padding-top: 34px; }
   .ping { gap: 13px; padding: 15px 16px 15px 14px; } .ping .note-mark { width: 44px; height: 44px; border-radius: 11px; } .ping svg { width: 24px; height: 24px; } .ping b { font-size: 18px; } .ping .ping-top + p { font-size: 15.5px; }
   .flows > div { grid-template-columns: 1fr; gap: 4px; }
   .foot .wrap { grid-template-columns: 1fr 1fr; gap: 36px 24px; } .foot .wrap > div { grid-column: 1 / -1; }

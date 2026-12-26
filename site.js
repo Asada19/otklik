@@ -54,8 +54,8 @@ if (desk && again && !still.matches) {
 }
 
 // ---------- скачивание ----------
-// Кнопка под систему посетителя — первой, остальные становятся ссылками рядом. На телефоне ставить нечего: главной становится
-// кнопка «отправить ссылку себе».
+// Кнопка под систему посетителя — первой, остальные становятся ссылками рядом. На телефоне ставить нечего: вместо них
+// одна кнопка «Открыть на компьютере», она зовёт системное меню «Поделиться».
 const agent = navigator.userAgent;
 const phone = /Android|iPhone|iPad|iPod/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1);
 const os = phone ? "" : /Windows/.test(agent) ? "windows" : /Linux/.test(agent) ? "linux" : /Mac/.test(agent) ? "mac" : "";
@@ -67,8 +67,7 @@ if (os) {
   }
 }
 if (phone) {
-  document.documentElement.classList.add("os");
-  for (const link of document.querySelectorAll("[data-get] .btn")) link.classList.add("line");
+  document.documentElement.classList.add("on-phone");
   for (const row of document.querySelectorAll(".phone")) {
     row.hidden = false;
     row.parentElement.querySelector("[data-get]").before(row);
