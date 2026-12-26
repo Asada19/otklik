@@ -11,7 +11,7 @@
   --seg-bg: #212121; --seg-active: #2f2f2f; --track-on: #ececec; --knob: #171717;
   --scan-a: rgb(255 255 255 / .52); --scan-b: rgb(255 255 255 / .08);
   --shadow-sm: 0 2px 8px rgb(0 0 0 / .34); --shadow-md: 0 10px 26px rgb(0 0 0 / .44); --shadow-win: 0 30px 70px -18px rgb(0 0 0 / .62);
-  --brand: #f7b23b; --brand-fg: #1c1203; /* медовый: логотип и «тебе ответили», больше нигде; для текста на белом слишком бледный */
+  --brand: #f7b23b; --brand-edge: #f7b23b; --brand-fg: #1c1203; /* медовый: логотип и «тебе ответили», больше нигде; для текста на белом слишком бледный */
   --sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -22,7 +22,7 @@
   :root {
     --bg: #fff; --card: #f6f6f6; --card-hi: #fff; --line: rgb(17 17 17 / .08); --line-strong: rgb(17 17 17 / .16);
     --ink: #111; --body: #3d3d3d; --muted: #6a6a6a;
-    --cta-bg: #111; --cta-fg: #fff; --cta-hover: #292929; --live: #15803d; --brand: #f4a51c;
+    --cta-bg: #111; --cta-fg: #fff; --cta-hover: #292929; --live: #15803d; --brand: #f4a51c; --brand-edge: #a86a00;
     --seg-bg: #f0f0f0; --seg-active: #fff; --track-on: #111; --knob: #fff;
     --scan-a: rgb(17 17 17 / .45); --scan-b: rgb(17 17 17 / .08);
     --shadow-sm: 0 2px 6px rgb(17 17 17 / .07); --shadow-md: 0 8px 20px rgb(17 17 17 / .08); --shadow-win: 0 30px 70px -22px rgb(17 17 17 / .26);
@@ -236,7 +236,7 @@ section { padding-block: var(--gap) 0; }
 .label { margin-top: 15px; padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 500; }
 .label[data-n]::after { content: attr(data-n); margin-left: 7px; font: 400 12px/1 var(--mono); }
 .row { display: flex; align-items: center; gap: 12px; min-height: 55px; border-bottom: 1px solid var(--line); }
-.mark { display: flex; width: 24px; flex: none; }
+.mark { display: flex; width: 24px; flex: none; } .mark.ok svg { color: var(--brand-edge); fill: var(--brand); }
 .mono { color: var(--ink); font: 500 14px/1.4 var(--mono); }
 .row-main { flex: 1; min-width: 0; }
 .row-title, .row-sub, .log-to { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
