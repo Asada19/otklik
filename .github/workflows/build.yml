@@ -122,7 +122,7 @@ jobs:
           cd src
           exec > ../logs/build-$RUNNER_OS-2-core.log 2>&1
           uv run python scripts/build_core.py
-          uv run python scripts/sign_mac.py core
+          if [ -n "$APPLE_SIGNING_IDENTITY" ]; then uv run python scripts/sign_mac.py core; fi
           uv run python scripts/smoke_core.py
       - name: Форма заполняется и отправляется в настоящем Chrome
         run: |
@@ -139,6 +139,7 @@ jobs:
           else
             uv run python scripts/smoke_keys.py
           fi
+      # Версия Tauri точная: эта программа видит ключ обновлений и ключ Apple, новую сначала смотрим
       - name: Установщик
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -146,14 +147,15 @@ jobs:
         run: |
           cd src/shell
           exec > ../../logs/build-$RUNNER_OS-5-installer.log 2>&1
-          npx --yes @tauri-apps/cli@2 build --bundles ${{ runner.os == 'Linux' && 'deb,appimage' || runner.os == 'Windows' && 'nsis' || 'app,dmg' }}
+          npx --yes @tauri-apps/cli@2.13.1 build --bundles ${{ runner.os == 'Linux' && 'deb,appimage' || runner.os == 'Windows' && 'nsis' || 'app,dmg' }}
       - if: env.APPLE_SIGNING_IDENTITY != ''
         name: Apple заверяет установщик, Gatekeeper принимает готовое
         run: |
           cd src
           exec > ../logs/build-$RUNNER_OS-6-gatekeeper.log 2>&1
+          uv run python scripts/sign_mac.py check shell/target/release/bundle/macos/Otklik.app
           uv run python scripts/sign_mac.py notarize shell/target/release/bundle/dmg/*.dmg
-          uv run python scripts/sign_mac.py check shell/target/release/bundle/macos/Otklik.app shell/target/release/bundle/dmg/*.dmg
+          uv run python scripts/sign_mac.py check shell/target/release/bundle/dmg/*.dmg
       - if: always() && runner.os == 'macOS'
         name: Убрать сертификат и ключ Apple
         run: |
