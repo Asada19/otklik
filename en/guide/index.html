@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide: installing and opening Otklik for the first time</title>
-<meta name="description" content="How to install Otklik on Mac, Windows and Linux, open it for the first time, connect a model and upload your resume.">
-<meta name="theme-color" content="#080809">
+<title>Guide: how to install and set up Otklik</title>
+<meta name="description" content="Installing on Mac, Windows and Linux, the first launch, connecting Telegram and email, autopilot and rules, notifications and what to do if something doesn’t work.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://asada19.github.io/otklik/en/guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide: how to install and set up Otklik">
+<meta property="og:description" content="Installing on Mac, Windows and Linux, the first launch, connecting Telegram and email, autopilot and rules, notifications and what to do if something doesn’t work.">
+<meta property="og:url" content="https://asada19.github.io/otklik/en/guide/">
+<meta property="og:image" content="https://asada19.github.io/otklik/media/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
 <!--langs-head-->
 <link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/guide/">
 <link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/en/guide/">
@@ -16,42 +24,58 @@
 <link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/guide/">
 <!--/langs-head-->
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
-<script src="../site.js" defer></script>
+<script src="../../site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+    <a class="brand" href="../"><img src="../../mark.svg" width="26" height="26" alt=""><b>Otklik</b></a>
     <nav aria-label="Sections">
-      <a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#price">Price</a><a href="./" aria-current="page">Guide</a>
+      <a href="../#how">How it works</a>
+      <a href="../#privacy">Privacy</a>
+      <a href="../#price">Price</a>
+      <a href="./" aria-current="page">Guide</a>
     </nav>
     <!--langs--><details class="langs"><summary aria-label="English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>EN</summary><div><a href="../../guide/" hreflang="ru" lang="ru">Русский</a><a href="../../en/guide/" hreflang="en" lang="en" aria-current=true>English</a><a href="../../uk/guide/" hreflang="uk" lang="uk">Українська</a><a href="../../es/guide/" hreflang="es" lang="es">Español</a><a href="../../de/guide/" hreflang="de" lang="de">Deutsch</a></div></details><!--/langs-->
     <a class="btn small" href="../#download">Download</a>
   </div>
 </header>
 <main id="main" class="wrap guide">
+  <header>
+    <h1>Install and set up</h1>
+    <p>You set it up once. The Telegram keys take the most time, so you can leave them for later and start with email.</p>
+  </header>
   <nav class="toc" aria-label="Contents">
-    <a href="#mac">Install on Mac</a>
-    <a href="#windows">Install on Windows</a>
-    <a href="#linux">Install on Linux</a>
-    <a href="#search">Your search</a>
-    <a href="#model">A model with a key</a>
-    <a href="#local">A model on your computer</a>
+    <p>Install</p>
+    <a href="#mac">Mac</a>
+    <a href="#windows">Windows</a>
+    <a href="#linux">Linux</a>
+    <p>Setup</p>
+    <a href="#start">First launch</a>
+    <a href="#model">Model</a>
     <a href="#resume">Resume</a>
-    <a href="#apply">How to apply</a>
+    <a href="#telegram">Telegram</a>
+    <a href="#mail">Email</a>
+    <p>Every day</p>
+    <a href="#autopilot">Autopilot</a>
+    <a href="#rules">Rules</a>
+    <a href="#tray">Menu bar and quitting</a>
+    <a href="#notices">Notifications</a>
+    <a href="#autostart">Start with the computer</a>
+    <p>More</p>
+    <a href="#pro">Pro mode</a>
     <a href="#forms">Forms on websites</a>
     <a href="#channels">Channels</a>
     <a href="#profiles">Several profiles</a>
+    <a href="#programs">Other programs</a>
     <a href="#update">Updates</a>
     <a href="#data">Where your data is</a>
     <a href="#trouble">If something doesn’t work</a>
   </nav>
   <div class="text">
-    <h1>Installing and opening the app</h1>
-    <p>It takes a few minutes from the download to your first jobs. You can add a model and your resume later.</p>
-
     <h2 id="mac">Install on Mac</h2>
     <p>You need a Mac with Apple Silicon (M1 or later) and macOS 12 or later.</p>
     <ol>
@@ -59,14 +83,14 @@
       <li>Open the app. macOS will say it can’t verify the developer. Click “Done”, not “Move to Trash”.</li>
       <li>Open System Settings, then Privacy & Security. At the bottom there is a line about Otklik: click “Open Anyway” and confirm with your password or Touch ID.</li>
     </ol>
-    <p>You do this once after installing and after every update, because the beta isn’t signed with an Apple certificate yet. If in doubt, compare the file’s checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>:</p>
+    <p>The reason is that the beta isn’t signed with an Apple certificate yet. If in doubt, compare the file’s checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>:</p>
     <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
 
     <h2 id="windows">Install on Windows</h2>
     <p>You need Windows 10 or 11 on a regular x64 processor. Administrator rights are not required.</p>
     <ol>
       <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe">Download the installer</a> and open it. If the browser warns that the file isn’t commonly downloaded, choose to keep it.</li>
-      <li>Windows shows a blue “Windows protected your PC” screen. Click “More info”, then “Run anyway”.</li>
+      <li>Windows shows a “Windows protected your PC” screen. Click “More info”, then “Run anyway”.</li>
       <li>Go through the installer. Otklik appears in the Start menu.</li>
     </ol>
     <p>The warning is there because the beta isn’t signed with a certificate. If in doubt, compare the checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>. Open PowerShell and run:</p>
@@ -80,84 +104,153 @@
     <pre><code>chmod +x ~/Downloads/Otklik-linux-x86_64.AppImage
 ~/Downloads/Otklik-linux-x86_64.AppImage</code></pre>
     <p>If the AppImage complains about FUSE, add <code>--appimage-extract-and-run</code> to the command or install the <code>libfuse2</code> package (called <code>libfuse2t64</code> in Ubuntu 24.04).</p>
-    <p>The model key is kept in the system’s password store. GNOME and KDE already have one. In other environments install <code>gnome-keyring</code>, or the key won’t be saved.</p>
+    <p>Keys and the email password are kept in the system password store. GNOME and KDE already have one. In other environments install <code>gnome-keyring</code>, or they won’t be saved.</p>
 
-    <h2 id="search">Your search</h2>
-    <p>The app opens in your computer’s language. If you want another, choose it at the first step or later in Settings.</p>
-    <p>At the first step choose up to four professions or type your own. Add your level, country, work format and salary: everything except the profession can stay empty.</p>
-    <p>After you click “Show jobs”, the app reads the matching channels for the last three days. Until a model is connected, jobs are picked by keywords only, without scores.</p>
-    <p>Later you can change the search, the score threshold and your wishes on the “Profile” screen, “Search and wishes” tab.</p>
+    <h2 id="start">First launch</h2>
+    <p>The app opens in your computer’s language and takes you through four steps. You can go back to any of them: what’s done gathers at the top of the window.</p>
+    <ol>
+      <li><b>Model.</b> What scores jobs and writes messages. <a href="#model">What to choose</a>.</li>
+      <li><b>Resume.</b> Drop the file into the window. While it’s being read, tags appear: profession, skills, work format. Click a tag to remove one you don’t need.</li>
+      <li><b>Telegram and email.</b> Where applications are sent from. Connect just one, or skip both: then the app prepares the text and you send it.</li>
+      <li><b>Threshold and limit.</b> The score from which it writes without you, how many applications a day, and whether to start with your computer.</li>
+    </ol>
+    <p>Then Home opens: the main screen, where you see what’s going on. Channels are read right away for the last three days, then checked every half hour.</p>
 
-    <h2 id="model">A model with a key</h2>
-    <p>The model reads every job, compares it with your search and resume, gives a score and writes the application. You get the key from the service yourself and pay it directly.</p>
+    <h2 id="model">Model</h2>
+    <p>The model reads every job, compares it with your search and resume, scores it and writes the message. Without one, jobs are picked only by keywords and autopilot doesn’t work.</p>
+    <h3>With a subscription, no key</h3>
+    <p>If one of these programs is on your computer and you’re logged in to it, the app finds it and offers to connect. Requests go through your subscription and count towards its limits.</p>
+    <table>
+      <thead><tr><th>Program</th><th>What you need</th><th>How to log in</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code</td><td>Claude Pro or Max subscription</td><td>Run <code>claude</code> in a terminal</td></tr>
+        <tr><td>Codex CLI</td><td>ChatGPT Plus or Pro subscription</td><td>Run <code>codex login</code></td></tr>
+      </tbody>
+    </table>
+    <h3>With a key</h3>
+    <p>You get the key from the service yourself and pay it directly. The app checks the key with a short request and turns on an inexpensive model. You can pick another one in Settings.</p>
     <table>
       <thead><tr><th>Service</th><th>Where to get a key</th><th>Good to know</th></tr></thead>
       <tbody>
         <tr><td>Gemini</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com</a></td><td>There is a free tier, no card needed. On the free tier Google may use your requests to improve its products.</td></tr>
         <tr><td>DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys">platform.deepseek.com</a></td><td>Cheap, but you need to top up the balance first.</td></tr>
-        <tr><td>Claude</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td>A Claude Pro subscription doesn’t cover it: the key is billed separately.</td></tr>
-        <tr><td>ChatGPT</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td>A ChatGPT Plus subscription doesn’t cover it: the key is billed separately.</td></tr>
+        <tr><td>Claude</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td>The key has a separate balance. To use your subscription, connect Claude Code.</td></tr>
+        <tr><td>ChatGPT</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td>The key has a separate balance. To use your subscription, connect Codex CLI.</td></tr>
         <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/settings/keys">openrouter.ai</a></td><td>One key for hundreds of models. Requests go through it to the company whose model you chose.</td></tr>
         <tr><td>Another service</td><td>From the service itself</td><td>Anything compatible with the OpenAI API works: Mistral, Groq, Grok or your own server. You need the address and the model name.</td></tr>
       </tbody>
     </table>
-    <p>Gemini, Claude and ChatGPT are not available in every country. Each service lists the countries it supports.</p>
-    <ol>
-      <li>Create a key in the service and copy it. It is usually shown only once.</li>
-      <li>In the app, at the “Model” step or in Settings, choose the service and paste the key. The app checks it with a short request.</li>
-      <li>An inexpensive model is selected at first, and it’s enough for scoring jobs. You can choose another in Settings.</li>
-    </ol>
-    <p>The key is kept in your system’s password store. You can delete it in Settings at any time.</p>
-
-    <h2 id="local">A model on your own computer</h2>
-    <p>Free, with no key and no internet: jobs and your resume never leave the computer. You need at least 8 GB of memory, better 16, so the browser and other programs fit next to the model.</p>
+    <p>Gemini, Claude and ChatGPT keys don’t work in every country. Each service lists the countries it supports.</p>
+    <h3 id="local">On your own computer</h3>
+    <p>Free and with no key; jobs and your resume don’t go anywhere. You need at least 8 GB of memory, 16 is better.</p>
     <ol>
       <li>Install <a href="https://ollama.com/download">Ollama</a>, a free program for running models, and open it.</li>
-      <li>In the app choose “On this computer”. The list of models appears by itself, and one is marked as a good fit for your computer.</li>
-      <li>Click “Download”. The lightest, <code>gemma4:e2b</code>, is 4.6 GB, and it’s our pick for a laptop. You can use the app while it downloads.</li>
+      <li>In the app, choose a model on this computer. The list appears by itself, with a suitable one marked.</li>
+      <li>Click “Download”. The lightest one, <code>gemma4:e2b</code>, is 4.6 GB. You can carry on while it downloads.</li>
     </ol>
-    <p>We tested it on ten channel posts. It filtered out the ads and gave the best match the highest score, but some poor matches got a middling score instead of a low one. So check the score against the job text, and reread the message. On two cores with no graphics card it took about 40 seconds per job. After three idle minutes the model frees the memory.</p>
+    <p>A small model makes more mistakes than the big ones and is slower: on two cores with no graphics card it took about 40 seconds per job. With it, start by sending applications yourself and turn autopilot on once you’ve seen how it scores.</p>
     <p>If you use LM Studio, turn on its local server and its models will appear in the same list.</p>
 
     <h2 id="resume">Resume</h2>
-    <p>Drag a PDF, DOCX or TXT file into the window. The model sorts it into fields, and you check and save them. If its answer contains a number, company or skill that isn’t in the file, the field stays empty and you see a warning.</p>
-    <p>Without a model you can fill in the resume by hand. A scan won’t work: the file needs text you can select.</p>
-    <p>You can edit the resume on the “Profile” screen, “Resume” tab. Links at the top jump to sections, and each job opens with a click. Unsaved edits stay if you go to another screen, and “Discard changes” brings back what was saved.</p>
+    <p>A PDF, DOCX or text file up to 10 MB will do. The model sorts it into fields and you check them. If its answer contains a number, a company or a skill that isn’t in the file, the field stays empty and you see a warning. A scan without text won’t work.</p>
+    <p>No file? Fill in the fields by hand or ask ChatGPT, Claude or another chat that already knows a lot about you: the app gives you the text for the chat and reads its answer. No key needed for this.</p>
+    <p>Every CV is then built from this resume, so every recruiter would see a mistake in it. You can fix it under “Profile”.</p>
 
-    <h2 id="apply">How to apply</h2>
+    <h2 id="telegram">Telegram</h2>
+    <p>To write to recruiters from your account, the app needs keys that Telegram gives to the owner of the number. It’s free.</p>
     <ol>
-      <li>Open a job and click “Prepare the application”. In a minute you get a message and a CV for it.</li>
-      <li>Read and edit the text. The model can be wrong, and you are the one who will answer the recruiter.</li>
-      <li>Copy the text, open the PDF and send them to the recruiter from your own account. The contact is in the job card.</li>
-      <li>Click “I applied”: the job moves to Applications, where you also see how many days you’ve been waiting.</li>
+      <li>Open <a href="https://my.telegram.org/apps">my.telegram.org</a> and log in with your phone number. The code arrives as a message in Telegram itself, not by SMS.</li>
+      <li>Open “API development tools”. Two fields are enough, App title and Short name: type any word in Latin letters, for example <code>myjobs</code>. Leave the rest as is and click “Create application”.</li>
+      <li>The page now shows App api_id, a number, and App api_hash, 32 letters and digits. Select the whole page, copy it and paste it into the “Keys” field in the app: it finds what it needs.</li>
+      <li>Enter your phone number with the country code and click “Get code”. The code arrives in Telegram again.</li>
+      <li>If two-step verification is on, the app asks for your cloud password. It’s needed once and isn’t stored.</li>
     </ol>
-    <p>The keyboard is handy in the list: <code>X</code> removes a job, <code>L</code> saves it for later.</p>
+    <p>Don’t send the keys to anyone: there is one pair per number. If the form at my.telegram.org just says “ERROR”, turn off your VPN and ad blocker or try another browser.</p>
+    <p>A new session appears in your Telegram device list. You can end it there or with the “Disconnect” button in the app.</p>
+    <p>Telegram keeps an eye on accounts that log in through third-party programs and dislikes messages to strangers. So the app writes to no more than 10 new people a day and stops when Telegram asks it to wait. Better not to connect a brand-new account: the limits for those are stricter.</p>
+
+    <h2 id="mail">Email</h2>
+    <p>Your usual email password won’t work. You need an app password: a separate one you can revoke without changing the main one.</p>
+    <table>
+      <thead><tr><th>Email</th><th>Where to create one</th><th>Good to know</th></tr></thead>
+      <tbody>
+        <tr><td>Gmail</td><td><a href="https://myaccount.google.com/apppasswords">myaccount.google.com</a></td><td>Turn on 2-Step Verification first. Google shows the 16 letters only once. If you change your account password, you’ll need a new one.</td></tr>
+        <tr><td>Yandex</td><td><a href="https://id.yandex.ru/security/app-passwords">id.yandex.ru</a></td><td>Choose the “Mail” type. In your mailbox settings, under email clients, allow access over IMAP and check that “App passwords and OAuth tokens” is on. The password is shown only once, so save it: it may take 2–3 hours to start working.</td></tr>
+        <tr><td>Outlook</td><td>Not possible</td><td>Since 2024, Microsoft has only let mail apps into personal Outlook and Hotmail mailboxes through its own sign-in page, and the app can’t do that. Use Gmail instead.</td></tr>
+        <tr><td>Other</td><td>In your mailbox settings</td><td>You need the SMTP and IMAP server addresses. For many mailboxes the app fills them in.</td></tr>
+      </tbody>
+    </table>
+    <p>Enter your address, the name for your emails and the app password, then click “Connect email”. The app checks that it can log in but sends nothing.</p>
+    <p>It looks for replies to emails by the address you wrote to or across the company’s whole domain, and for replies to Telegram and form applications by the company’s name. The model reads what it finds to tell whether it’s a reply, so unrelated emails from that company or with its name can reach it too. Emails aren’t marked as read. To turn this off, open Settings, the “Auto-send” tab, expand “Details” and switch off “Watch for replies”.</p>
+
+    <h2 id="autopilot">Autopilot</h2>
+    <p>Every half hour the app reads new posts, scores them, puts together a message and a CV and sends them if all of this is true:</p>
+    <ul>
+      <li>the score is at or above your threshold, 8 out of 10 at first;</li>
+      <li>the job has the recruiter’s Telegram or email, and you’ve connected that channel;</li>
+      <li>nothing is missing from the message: no question in the post is left unanswered;</li>
+      <li>the daily limit isn’t used up, 6 applications at first.</li>
+    </ul>
+    <p>Other strong jobs wait for you on Home, with the reason next to them. Autopilot also leaves the decision to you when it could write but isn’t sure. For example, you’ve already written to this recruiter or company, the post has several jobs in it, the contact may be someone else’s, you edited the message yourself, or sending failed twice.</p>
+    <p>You change the threshold and limits in Settings, on the “Auto-send” tab. Stop autopilot with the switch on Home or in the icon’s menu. While it’s paused, jobs keep coming in, and an application goes out only when you click “Send”.</p>
+    <p>When a recruiter replies, the app drafts an answer. You’re always the one who sends it.</p>
+
+    <h2 id="rules">Rules</h2>
+    <p>There is a field at the bottom of Home. Type a rule in plain words: “no crypto”, “remote only”, “no night shifts”. A job that breaks even one gets no more than 3 out of 10. If the post doesn’t mention it, the rule isn’t considered broken.</p>
+    <p>A new rule works at once: anything autopilot was about to send is scored again first.</p>
+    <p>Active rules are shown above the field and in Settings, on the “Auto-send” tab. The cross removes a rule. You can also paste a link to a job into the same field: the app reads and scores it.</p>
+
+    <h2 id="tray">Menu bar and quitting</h2>
+    <p>Closing the window doesn’t stop the work: the app stays as an icon in the menu bar on a Mac and next to the clock on Windows. On a Mac, the number beside the icon shows how many recruiters are waiting for your answer.</p>
+    <p>On a Mac, click the icon; on Windows, right-click it. The menu lets you open the window, pause autopilot or check the channels now. On Windows a left click opens the window straight away. To close the app completely, choose “Quit” in the menu or “Quit Otklik” at the bottom of Settings: after that nothing is searched or sent.</p>
+    <p>If you want closing the window to quit the app, turn off “Keep running after the window is closed” in Settings. On Linux not every desktop shows the icon: GNOME needs the AppIndicator extension. Without the icon, closing the window quits the app too.</p>
+
+    <h2 id="notices">Notifications</h2>
+    <p>They arrive in three cases:</p>
+    <ul>
+      <li>a recruiter replied with something real: a question, an interview, an offer;</li>
+      <li>there’s a job scored 9 or 10 out of 10 that autopilot won’t send by itself, twice a day at most;</li>
+      <li>autopilot stopped: Telegram asks you to log in again, the mailbox rejected the password or the model doesn’t respond, once a day at most.</li>
+    </ul>
+    <p>One more arrives the first time you close the window, to remind you where the icon is. Clicking a notification opens the right place. You can turn them all off in Settings, under “Running in the background”.</p>
+    <p>While you’re in the app window there are no notifications: it’s all on Home anyway. If they don’t arrive with the window closed either, check that they’re allowed for Otklik in your system settings. On a Mac, permission is requested before the first one.</p>
+
+    <h2 id="autostart">Start with the computer</h2>
+    <p>At the last step of the first launch it’s already on, and you can turn it off there. Later you change it in Settings, under “Running in the background”. The app starts with your computer and lives in its icon, with no window. On a Mac, drag it to Applications first: it can’t start by itself from the DMG.</p>
+
+    <h2 id="pro">Pro mode</h2>
+    <p>The switch is at the top of the window. In Simple mode Home is all you need. Pro adds two sections: “Jobs”, the full list with scores and reasons, and “Forms”.</p>
+    <p>The list of jobs is handy from the keyboard: arrows move through it, <code>X</code> dismisses a job, <code>L</code> puts it off.</p>
 
     <h2 id="forms">Forms on websites</h2>
-    <p>If applications go through a form, the app fills it in. You need a connected model, a resume and Chrome on your computer; on Windows, Edge works too.</p>
+    <p>If a company takes applications through a form, the app fills it in and you submit it. You need a connected model, a resume and Chrome on your computer; on Windows, Edge works too.</p>
     <ol>
       <li>Prepare the application and click “Fill in the form”. A separate Chrome window with its own profile opens: signing in to a site or passing a captcha there is up to you.</li>
-      <li>If the form has a question your resume doesn’t answer, it appears on the “Forms” screen. The answer is remembered for the next forms, and you can delete it there too.</li>
+      <li>If a form asks something your resume doesn’t answer, the question shows up under “Forms”. The answer is remembered for the next forms, and you can delete it there.</li>
       <li>Check the answers and click “Send the application”. The model can be wrong, so look carefully.</li>
     </ol>
-    <p>At the bottom of the “Forms” screen there are two switches, both off at first: sending without review and Easy Apply on LinkedIn. LinkedIn’s rules forbid such programs, and your account may be restricted or closed. Decide whether you accept that risk.</p>
+    <p>At the bottom of “Forms” there are two switches, both off at first: sending without review and Easy Apply on LinkedIn. LinkedIn’s rules forbid such programs, and your account may be restricted or closed. Decide whether you accept that risk. The app doesn’t fill in forms on hh.ru and Habr Career.</p>
 
     <h2 id="channels">Channels</h2>
-    <p>Channels are picked for your profession. On the “Sources” screen you can switch any of them off. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when the last post was and how many posts match your profession. Groups, private channels and invite links can’t be opened without signing in to Telegram.</p>
-    <p>While the app is open, channels are checked every half hour.</p>
+    <p>Channels are matched to your profession. You’ll find them in Settings, on the “Sources” tab, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
 
     <h2 id="profiles">Several profiles</h2>
-    <p>If you’re looking for work in two directions or want to try a different resume, create another profile. Each one has its own resume, search and wishes, its own jobs, scores and applications. The model, the language and the LinkedIn sign-in are shared.</p>
+    <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, daily limits and LinkedIn login are shared.</p>
     <ol>
-      <li>Click the profile name on the left, under the app name, and choose “All profiles and a new one”.</li>
-      <li>Enter a name and click “Copy of this profile” or “Empty profile”. A copy takes the resume, search, wishes and your channels, but collects jobs anew. An empty one starts from the first step.</li>
-      <li>You switch between profiles in the same menu. You can rename or delete a profile on the “All profiles” tab.</li>
+      <li>Open “Profile”, the “All profiles” tab.</li>
+      <li>Type a name and click “Copy of this profile” or “Empty profile”. A copy takes the resume, search, rules and your channels, but collects jobs from scratch.</li>
+      <li>With a second profile, the name of the open one appears in the top bar: click it to switch. You can rename or delete a profile on the “All profiles” tab.</li>
     </ol>
-    <p>Channels are read only for the open profile. When you open another one, the app catches up on its channels for the last three days. The LinkedIn Easy Apply limit is shared by all profiles.</p>
+    <p>Channels are read and applications are sent only for the open profile. When you open another one, the app catches up on its channels for the last three days.</p>
+
+    <h2 id="programs">Other programs</h2>
+    <p>Claude Desktop, Claude Code and Cursor can look through your jobs and prepare messages right from the chat. Switch to “Pro” mode, open “Otklik in other programs” in Settings and click “Connect”, then restart the program. For anything else there’s “Copy the configuration” in the same place: any program that supports MCP will do.</p>
+    <p>A connected program sees jobs, drafts, your search and your resume, including phone and email, and can change everything except the jobs. It doesn’t send anything itself, and autopilot leaves its messages alone too: you send them.</p>
 
     <h2 id="update">Updates</h2>
-    <p>When a new version comes out, an “Update” button appears at the bottom left. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About”.</p>
-    <p>The button is there from version 0.5.0. If yours is older, download the new one from the site and install it over the old one: after that updates come by themselves.</p>
+    <p>When a new version is out, an “Update to…” button with its number appears in the top bar. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About the app”.</p>
+    <p>After an update your Mac may ask for the keychain password: to the system this is a new program that wants to read your key. Enter your computer password and click “Always Allow”.</p>
+    <p>The button has been there since version 0.5.0. If yours is older, download the latest version from the site and install it over the old one.</p>
 
     <h2 id="data">Where your data is</h2>
     <ul>
@@ -165,22 +258,32 @@
       <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
       <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
     </ul>
-    <p>It holds the job database, your resume, finished CVs, remembered answers and the Chrome profile with your site sign-ins. Additional profiles are in the same place, in the <code>profiles</code> folder. To remove everything, delete the key in Settings, close the app, then delete this folder and the app itself.</p>
+    <p>It holds the database of jobs and applications, your resume, finished CVs, remembered answers, the Telegram login and the Chrome profile with your logins to websites. Extra profiles are in the same place, in the <code>profiles</code> folder. Don’t give this folder to anyone: the login file can open your Telegram.</p>
+    <p>Keys and the email password are kept by the system: Keychain on a Mac, Credential Manager on Windows.</p>
+    <p>To delete everything, disconnect Telegram and email in Settings, delete the model key, quit from the icon, then delete this folder and the app itself.</p>
 
     <h2 id="trouble">If something doesn’t work</h2>
-    <h3>No jobs</h3>
-    <p>Look at the “Sources” screen: it shows when each channel was read and what went wrong. If the channels are fine, add another profession or remove extra skills from your search. In English there are fewer channels outside IT.</p>
+    <h3>Autopilot is on, but nothing goes out</h3>
+    <p>Look at the bar at the top of Home: it says what’s missing. If everything is fine, there may have been no strong jobs with a direct contact today. Try a threshold of 7 or add another profession.</p>
+    <h3>Few jobs or none</h3>
+    <p>In Settings, on the “Sources” tab, each channel shows when it was last read and what went wrong. If the channels are fine, remove a few skills from your search.</p>
+    <h3>Telegram asks you to log in again</h3>
+    <p>The session was ended on another device or closed by Telegram itself. Connect it again in Settings, on the “Auto-send” tab: the keys are already saved, you only need a code.</p>
+    <h3>Telegram won’t let you write first</h3>
+    <p>Write to <a href="https://t.me/SpamBot">@SpamBot</a>: it tells you whether there is a restriction and until when. Meanwhile switch to email or send by hand.</p>
+    <h3>Email doesn’t accept the password</h3>
+    <p>Make sure it’s an app password, not your usual one. In Gmail it stops working when you change the account password: create a new one. In Yandex a new password may take 2–3 hours to start working: wait and enter the same one, don’t create another.</p>
     <h3>The model doesn’t respond</h3>
-    <p>Most often the service balance is empty or the key was copied only in part. The app will say exactly what happened. If the model is on your computer, check that Ollama is open.</p>
+    <p>The app tells you what happened. Most often the balance or the subscription limit has run out, or the key wasn’t copied in full. Check Claude Code and Codex in a terminal: you may have been logged out. If the model is on your computer, check that Ollama is open.</p>
     <h3>Something else</h3>
     <p><a href="https://github.com/Asada19/otklik/issues/new">Report a bug</a>: what you did, what you saw and which system you use. Don’t attach your resume or key, the page is public.</p>
   </div>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div><a class="brand" href="../"><img src="../../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
-      <p>Jobs from Telegram, scored against your resume. For Mac, Windows and Linux.</p></div>
-    <nav aria-label="App"><h2>App</h2><a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#price">Price</a><a href="./">Guide</a></nav>
+    <div><a class="brand" href="../"><img src="../../mark.svg" width="26" height="26" alt=""><b>Otklik</b></a>
+      <p>Hunts for jobs in the background while you get on with your day. For Mac, Windows and Linux.</p></div>
+    <nav aria-label="App"><h2>App</h2><a href="../#how">How it works</a><a href="../#privacy">Privacy</a><a href="../#price">Price</a><a href="./">Guide</a></nav>
     <nav aria-label="Contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Report a bug</a><a href="https://github.com/Asada19/otklik/releases">All versions</a></nav>
     <p class="legal">© 2026 Otklik. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect.</p>
   </div>

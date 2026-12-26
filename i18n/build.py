@@ -1,4 +1,4 @@
-"""Собрать страницы на других языках из русских: index.html, guide/index.html, site.js, 404.html.
+"""Собрать страницы на других языках из русских: index.html и guide/index.html.
 
     python3 i18n/build.py          собрать; чего не хватает в переводе — напечатать и остановиться
     python3 i18n/build.py keys     напечатать все русские фразы
@@ -60,7 +60,7 @@ def phrase(html: str, table: dict, lang: str) -> str:
     for name, rest in re.findall(r"<(\w+)\b([^>]*)>", body):
         attrs.setdefault(name, []).append(rest)
     key = re.sub(r"<(\w+)\b[^>]*>", r"<\1>", body)
-    out = translate(key, table, lang)
+    out = translate(key, table, lang).replace("E-Mail", "E-\u2060Mail")  # иначе слово рвётся на строки по дефису
     if [len(re.findall(rf"<{n}>", out)) for n in attrs] != [len(v) for v in attrs.values()]:
         sys.exit(f"{lang}: в переводе другие теги: {key}")
     return html[:start] + re.sub(r"<(\w+)>", lambda m: f"<{m[1]}{attrs[m[1]].pop(0)}>", out) + html[start + len(body):]
@@ -100,29 +100,20 @@ def switch(html: str, lang: str, path: str) -> str:
 
 
 def rebase(html: str, lang: str, path: str) -> str:
-    """Общие файлы остаются в корне; свои у языка — страница, журнал, ролик и картинка для соцсетей."""
+    """Общие файлы остаются в корне; свои у языка — страница и картинка для соцсетей."""
     up = "../" * path.count("/")
-    html = re.sub(rf'((?:href|src)="){re.escape(up)}(mark\.svg|style\.css|fonts/)', rf"\g<1>{up}../\2", html)
-    html = re.sub(r'((?:src|poster)=")media/demo\.', rf"\g<1>../media/demo-{lang}.", html)
+    html = re.sub(rf'((?:href|src)="){re.escape(up)}(mark\.svg|style\.css|site\.js|fonts/)', rf"\g<1>{up}../\2", html)
     html = html.replace(f"{URL}media/og.png", f"{URL}media/og-{lang}.png").replace('<html lang="ru">', f'<html lang="{lang}">')
     html = re.sub(rf'((?:rel="canonical" href|property="og:url" content)="){re.escape(URL)}', rf"\g<1>{URL}{lang}/", html)
-    return html if lang == "uk" else html.replace("martian-mono-cyrillic", "martian-mono-latin")
-
-
-def script(js: str, table: dict, lang: str) -> str:
-    """Строки журнала на первом экране. Предложения сменить язык уже написаны на всех языках."""
-    head, mark, tail = js.partition("// --- дальше без перевода ---")
-    swap = lambda m: json.dumps(translate(m[1], table, lang), ensure_ascii=False) if RU.search(m[1]) else m[0]
-    return re.sub(r'"([^"\n]*)"', swap, head) + mark + tail
+    # кириллица этим языкам не нужна: заранее её не грузим
+    return html if lang == "uk" else re.sub(r'<link rel="preload"[^>]*-cyrillic\.woff2[^>]*>\n', "", html)
 
 
 def main() -> None:
     sources = {path: (ROOT / path / "index.html").read_text(encoding="utf-8") for path in PAGES}
-    js = (ROOT / "site.js").read_text(encoding="utf-8")
     if sys.argv[1:] == ["keys"]:
         for html in sources.values():
             page(re.sub(r"<!--langs-->.*?<!--/langs-->", "", html, flags=re.S), {}, "keys")
-        script(js, {}, "keys")
         print(json.dumps(sorted(used), ensure_ascii=False, indent=1))
         return
     made = {}
@@ -135,11 +126,12 @@ def main() -> None:
         for path, html in sources.items():
             bare = re.sub(r"<!--langs-->.*?<!--/langs-->", "<!--langs--><!--/langs-->", html, flags=re.S)
             made[f"{lang}/{path}index.html"] = switch(rebase(page(bare, table, lang), lang, path), lang, path)
-        made[f"{lang}/site.js"] = script(js, table, lang)
         if extra := table.keys() - used:
             sys.exit(f"{lang}: лишние переводы: {sorted(extra)}")
     if missing:
         sys.exit("\n".join(f"{lang}: нет перевода: {x}" for lang, keys in missing.items() for x in sorted(keys)))
+    made["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                           + "".join(f"<url><loc>{address(lang, path)}</loc></url>\n" for path in PAGES for lang in LANGS) + "</urlset>\n")
     for name, text in made.items():
         (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / name).write_text(text, encoding="utf-8")

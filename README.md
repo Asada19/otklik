@@ -1,6 +1,6 @@
 # Otklik
 
-A desktop app for Mac, Windows and Linux. It reads public Telegram channels with jobs, scores every job against your resume, and prepares a message to the recruiter and a CV. It also fills in application forms on websites in a Chrome window and waits for your review before sending.
+A desktop app for Mac, Windows and Linux that hunts for jobs while you get on with your day. You set it up once: a model, a resume, your Telegram or email, a score threshold and a daily limit. Then it lives in the menu bar, reads public Telegram channels with jobs, scores each one against your resume and your rules, writes to recruiters with a tailored CV, and lets you know when they reply. Turn autopilot off and it only prepares the message; you send it.
 
 - Site: [English](https://asada19.github.io/otklik/en/), [Русский](https://asada19.github.io/otklik/), [Українська](https://asada19.github.io/otklik/uk/), [Español](https://asada19.github.io/otklik/es/), [Deutsch](https://asada19.github.io/otklik/de/)
 - Download: https://github.com/Asada19/otklik/releases/latest
@@ -10,16 +10,24 @@ Found a bug? [Tell us](https://github.com/Asada19/otklik/issues/new), in any lan
 
 ## По-русски
 
-«Отклик» читает открытые Telegram-каналы с вакансиями, оценивает каждую вакансию под твоё резюме, готовит сообщение рекрутеру и CV. Формы на сайтах заполняет в окне Chrome и перед отправкой ждёт твоей проверки. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/guide/).
+«Отклик» ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, читает открытые Telegram-каналы с вакансиями, оценивает каждую по резюме и твоим правилам, пишет рекрутерам с CV под вакансию и зовёт тебя, когда ответили. Без автопилота только готовит письмо, отправляешь ты. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/guide/).
 
 ## Сайт
 
 Посмотреть у себя: `python3 -m http.server` в этой папке.
 
-Руками правим только русские страницы: `index.html`, `guide/index.html`, `site.js`. Перевод лежит в `i18n/<язык>.json`, ключ там — русская фраза. Папки `en`, `uk`, `es`, `de` пишет скрипт:
+Руками правим только русские страницы, `index.html` и `guide/index.html`. Стили, шрифты и `site.js` общие для всех языков, слов в них нет. Перевод лежит в `i18n/<язык>.json`, ключ там — русская фраза. Папки `en`, `uk`, `es`, `de` пишет скрипт:
 
 ```
 python3 i18n/build.py
 ```
 
-Если фразе не хватает перевода, он скажет какой. Новый язык: файл `i18n/<язык>.json`, строка в `LANGS` в начале скрипта, ролик `media/demo-<язык>.mp4` с заставкой `.jpg` и картинка `media/og-<язык>.png`.
+Если фразе не хватает перевода, он скажет какой. Он же пишет `sitemap.xml`. Новый язык: файл `i18n/<язык>.json` и строка в `LANGS` в начале скрипта.
+
+Картинки для ссылок в мессенджерах, `media/og*.png`, снимаются с готовых страниц. Поменялся заголовок или сцена, обнови и их: `uv run --with playwright python i18n/og.py`.
+
+Сайт рассказывает о последней версии, а кнопки ведут на `releases/latest`. Поэтому сначала выходит версия приложения, потом выкладывается сайт.
+
+Живая сцена на первом экране собрана из разметки: в каких кадрах виден элемент, записано у него в `data-on`, длительность кадров лежит в `site.js`. Класс `on` в разметке отмечает последний кадр, его видят без скрипта и при выключенной анимации.
+
+Число каналов в сцене и в вопросах своё у языков: русскоязычным включаются и русские, и английские каналы, остальным только английские. Когда меняется каталог в приложении, эти числа пересчитываем.

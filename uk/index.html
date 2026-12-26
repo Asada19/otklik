@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otklik: вакансії з Telegram з оцінкою під твоє резюме</title>
-<meta name="description" content="Застосунок для Mac, Windows і Linux. Читає канали з вакансіями в Telegram, оцінює кожну під твоє резюме, готує повідомлення рекрутеру та CV.">
-<meta name="theme-color" content="#080809">
+<title>Otklik: шукає роботу у фоні, поки ти живеш своїм життям</title>
+<meta name="description" content="Застосунок для Mac, Windows і Linux. Читає канали з вакансіями, вибирає під твоє резюме, збирає CV і пише рекрутерам із твого Telegram або пошти.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://asada19.github.io/otklik/uk/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Otklik: вакансії знайдуться самі">
-<meta property="og:description" content="Читає канали з вакансіями в Telegram, оцінює кожну під твоє резюме, готує повідомлення рекрутеру та CV.">
+<meta property="og:title" content="Otklik: шукає роботу у фоні, поки ти живеш своїм життям">
+<meta property="og:description" content="Читає канали з вакансіями, вибирає під твоє резюме, збирає CV, пише рекрутерам і кличе тебе, коли відповіли.">
 <meta property="og:url" content="https://asada19.github.io/otklik/uk/">
 <meta property="og:image" content="https://asada19.github.io/otklik/media/og-uk.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,35 +24,34 @@
 <link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/">
 <!--/langs-head-->
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script src="site.js" defer></script>
+<script src="../site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">До змісту</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="defs" aria-hidden="true">
   <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8c-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2-.1 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.8-1.1-2.8-3.8ZM14.3 5.5c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z"/></symbol>
-  <symbol id="i-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></g></symbol>
-    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.3"/></symbol>
-    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.500 10.500 4.500v7H3Zm9-1.200L21 3v8.500h-9ZM3 13h7.500v7L3 19Zm9 0h9v8.500l-9-1.200Z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-score" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14.5" r="1.2"/></symbol>
-    <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0v5h5M9 13h6M9 17h4"/></symbol>
-    <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12ZM9 10.5h7M9 14h4"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
-    <symbol id="i-gap" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-6"/><path d="M16.5 8.5 19 6l2.5 2.5" /></symbol>
-    <symbol id="i-form" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h3.5m2 3 1.5 1.5L19 14"/></symbol>
-    <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/></symbol>
-    <symbol id="i-seek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.500 10.500 4.500v7H3Zm9-1.200L21 3v8.500h-9ZM3 13h7.500v7L3 19Zm9 0h9v8.500l-9-1.200Z" fill="currentColor"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2c-2.700 0-4.300 1.900-4.300 4.700 0 2.500-.3 3.700-1.500 5.500-1.200 1.900-1.900 3.500-1.900 5.300 0 .5.100 1 .2 1.400l-1.600 1.500c-.6.6-.4 1.300.4 1.500l3.800.9c.9.200 1.700-.2 1.900-.9.900.3 1.900.4 3 .4s2.100-.1 3-.4c.2.700 1 1.100 1.900.9l3.800-.9c.8-.2 1-.9.400-1.500l-1.600-1.500c.1-.4.200-.9.200-1.400 0-1.800-.7-3.400-1.900-5.300-1.200-1.800-1.500-3-1.500-5.500C16.300 3.900 14.700 2 12 2Zm-1.700 4a1 1 0 1 1 0 2.100 1 1 0 0 1 0-2.100Zm3.400 0a1 1 0 1 1 0 2.100 1 1 0 0 1 0-2.100ZM12 8.700l1.900 1.100-1.900 1.300-1.900-1.300L12 8.700Zm0 3.700c2.300 0 3.900 2.200 3.900 5 0 1.900-1.700 3-3.900 3s-3.900-1.100-3.900-3c0-2.800 1.600-5 3.900-5Z"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.970 5.700a1.940 1.940 0 0 1-2.060 0L2 7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.900 20A9 9 0 1 0 4 16.100L2 22Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+    <a class="brand" href="./"><img src="../mark.svg" width="26" height="26" alt=""><b>Otklik</b></a>
     <nav aria-label="Розділи">
-      <a href="#features">Можливості</a>
       <a href="#how">Як це працює</a>
+      <a href="#privacy">Приватність</a>
       <a href="#price">Ціна</a>
       <a href="guide/">Інструкція</a>
     </nav>
@@ -62,162 +63,333 @@
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="pill"><i></i>Резюме та відгуки зберігаються на твоєму комп’ютері</p>
-    <h1><span>Досить гортати канали.</span> <span class="t-key">Вакансії знайдуться самі.</span></h1>
-    <p class="lead">Otklik читає канали з вакансіями в Telegram, відбирає твою професію, ставить кожній вакансії оцінку та пояснює її. Потім готує повідомлення рекрутеру і CV під цю вакансію.</p>
-    <div class="get" data-get>
-      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Завантажити для Mac</a>
-      <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg><use href="#i-windows"/></svg>Завантажити для Windows</a>
-      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Завантажити для Linux</a>
-    </div>
-    <p class="fine">Безкоштовно, поки триває бета. Реєстрація та вхід у Telegram не потрібні. Канали в каталозі англійською та російською.</p>
-    <p class="fine"><span>macOS 12 і новіші, Apple Silicon</span> <span>Windows 10 і 11, x64</span> <span>Linux x86-64: deb або <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
-
-    <div class="window run" id="run" role="img" aria-label="Приклад роботи: застосунок читає 6 каналів, відбирає вакансії з тестування, оцінює їх, готує CV і пише рекрутеру.">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Otklik, перевірка каналів</span></div>
-      <div class="log" aria-hidden="true">
-        <p class="state"><b class="t-good">Готово</b> <span>Тестування, віддалено з України</span></p>
-        <ol></ol>
+    <h1>Шукає роботу, поки&nbsp;ти живеш своїм життям</h1>
+    <div class="pitch">
+      <p class="lead">Otklik читає канали з вакансіями, вибирає під твоє резюме, збирає CV, пише рекрутерам із твого Telegram або пошти й кличе тебе, коли відповіли.</p>
+      <div class="act">
+        <div class="get" data-get>
+          <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Завантажити для Mac</a>
+          <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg aria-hidden="true"><use href="#i-windows"/></svg>Завантажити для Windows</a>
+          <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Завантажити для Linux</a>
+        </div>
+        <div class="phone" hidden><p>Otklik встановлюють на комп’ютер.</p><button type="button" class="btn" data-share>Надіслати собі посилання</button><button type="button" class="btn" data-copy><span>Скопіювати посилання</span><span role="status">Посилання скопійовано</span></button><p class="fine" data-here></p></div>
+        <p class="fine">Безкоштовно, поки триває бета. Без картки та реєстрації.</p>
+        <p class="fine needs"><span>macOS 12 і новіші, Apple Silicon</span> <span>Windows 10 і 11, x64</span> <span>Linux x86-64: deb або <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
       </div>
     </div>
-    <p class="fine">Приклад із вигаданими компаніями.</p>
-  </div>
-</section>
 
-<section id="features">
-  <div class="wrap">
-    <header class="title"><span class="badge">Можливості</span><h2>Від стрічки каналів до готового відгуку</h2>
-      <p>Застосунок бере на себе читання, відбір і чернетки. Вирішуєш і надсилаєш ти.</p></header>
-    <div class="cards">
-      <article class="card t-sent"><svg><use href="#i-feed"/></svg><h3>Читає канали за тебе</h3><p>Щопівгодини перевіряє відкриті канали під твою професію. Та сама вакансія з трьох каналів прийде один раз.</p><small>97 перевірених каналів, можна додати свої</small></article>
-      <article class="card t-key"><svg><use href="#i-score"/></svg><h3>Оцінює з поясненням</h3><p>Модель порівнює вакансію з твоїм запитом і резюме та пише, що збіглося, а за що знизила бал.</p><small>Від 0 до 10 у кожної вакансії</small></article>
-      <article class="card t-tech"><svg><use href="#i-cv"/></svg><h3>Готує CV під вакансію</h3><p>Ставить наперед досвід, який просять, і зберігає PDF. Цифри та технології звіряє з твоїм резюме: чого там немає, у CV не потрапить.</p><small>Окремий PDF під кожну вакансію</small></article>
-      <article class="card t-sent"><svg><use href="#i-text"/></svg><h3>Пише рекрутеру</h3><p>Коротке повідомлення про те, чому ти підходиш саме сюди. Виправ, скопіюй і надішли зі свого акаунта.</p><small>Повідомлення завжди надсилаєш ти</small></article>
-      <article class="card t-good"><svg><use href="#i-globe"/></svg><h3>Зважає на твою країну</h3><p>Показує, чи візьмуть на роботу з твоєї країни, скільки платять і де працює команда: віддалено чи в офісі.</p><small>56 країн у налаштуваннях</small></article>
-      <article class="card t-bad"><svg><use href="#i-gap"/></svg><h3>Показує прогалини</h3><p>Рахує, які навички найчастіше просять у придатних вакансіях, а у твоєму резюме їх немає.</p><small>За вакансіями останніх 30 днів</small></article>
-      <article class="card wide t-key"><svg><use href="#i-form"/></svg><h3>Заповнює форми на сайтах</h3><p>Відкриває анкету в окремому вікні Chrome, відповідає на запитання за твоїм резюме і прикріплює CV. Чого не знає, запитає в тебе і запам’ятає відповідь.</p><small>Перед надсиланням чекає на твою перевірку</small></article>
-    </div>
-  </div>
-</section>
+    <!-- Сцена. data-on — в каких кадрах элемент виден; class="on" стоит у того, что видно в последнем: его и показываем без скрипта -->
+    <div class="desk" id="desk">
+      <div class="desk-in" role="img" aria-label="Приклад роботи: вікно збирає модель, резюме і Telegram, запускає автопілот і закривається в рядок меню. За два дні приходить сповіщення, що рекрутер відповів, і вікно відкривається на Пульті.">
+        <div class="menubar">
+          <div class="tray"><svg><use href="#i-mark"/></svg><b class="on" data-on="14-">1</b></div>
+          <div class="clock">
+            <p data-on="0-8">Пн 10:38</p><p data-on="9-9">Пн 10:41</p><p data-on="10-10">Пн 10:43</p><p data-on="11-11">Пн 19:20</p><p data-on="12-12">Вт 13:05</p><p data-on="13-13">Ср 11:20</p><p class="on" data-on="14-">Ср 18:40</p>
+          </div>
+        </div>
+        <div class="day">
+          <div><p data-on="11-11">Понеділок</p><p data-on="12-12">Вівторок</p><p data-on="13-14">Середа</p></div>
+          <p class="busy" data-on="11-13">Ти займаєшся своїм</p>
+        </div>
+        <div class="note" data-on="14-14">
+          <div class="note-mark"><svg><use href="#i-mark"/></svg></div>
+          <div><b>PayFlow відповіли</b><p>Питають, коли зручно зідзвонитися</p></div>
+        </div>
 
-<section class="ruled">
-  <div class="wrap">
-    <header class="title"><span class="badge">У дії</span><h2>Видно, чому вакансія тобі підходить</h2>
-      <p>Оцінку можна перевірити: поруч пояснення, вимоги та умови. CV і текст готуються однією кнопкою.</p></header>
-    <div class="pair">
-      <div class="window">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Вакансії</span></div>
-        <div class="jobs">
-          <article class="job open">
-            <b class="grade t-key">8</b>
-            <div><h3>Senior QA Engineer</h3><p><b>Acme</b>, віддалено, Європа <span class="t-good">$3000–4000</span></p>
-              <p class="tags"><span>Playwright</span><span>Python</span><span>Allure</span></p>
-              <p class="why">Playwright і перевірка API є у двох останніх місцях роботи. Мінус бал: просять навантажувальне тестування, у резюме його немає.</p>
-              <p class="marks"><span class="t-good">Можна працювати: Україна</span> <span class="t-good">Повністю віддалено</span></p></div>
-          </article>
-          <article class="job"><b class="grade">7</b><div><h3>Mobile QA Engineer</h3><p><b>Umbrella</b>, Львів, гібрид</p></div></article>
-          <article class="job dim"><b class="grade">3</b><div><h3>QA Automation (Java)</h3><p><b>Initech</b>, віддалено. <span class="t-bad">Потрібна Java, у резюме Python</span></p></div></article>
+        <div class="win on" data-on="0-10,15-">
+          <div class="win-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="win-name">Otklik</div>
+            <div class="nav on" data-on="9-"><p>Пульт</p><p>Відгуки</p><p>Профіль</p><p>Налаштування</p></div>
+            <div class="pile" data-on="0-7">
+              <div class="pill" data-on="1-"><svg><use href="#i-check"/></svg>Claude Code</div>
+              <div class="pill" data-on="4-"><svg><use href="#i-check"/></svg>Senior Backend</div>
+              <div class="pill" data-on="6-"><svg><use href="#i-check"/></svg>Telegram</div>
+            </div>
+            <div class="ticker" data-on="3-8"><i class="live"></i><p>Читаю 11 каналів</p></div>
+            <div class="mode on" data-on="9-"><p>Простий</p><p>Профі</p></div>
+          </div>
+          <div class="stage">
+            <div class="panel" data-on="0-1">
+              <p class="step">01 / 04</p>
+              <p class="ask">Який ШІ читатиме вакансії?</p>
+              <p class="sub">Він же напише листи. Перевірив комп’ютер: можна підключитися в один клік, без ключа.</p>
+              <div class="pick">
+                <div class="ico"><svg><use href="#i-terminal"/></svg></div>
+                <div class="pick-text"><b>Claude Code знайдено на цьому Mac</b><p>За твоєю підпискою, окремо платити не треба</p></div>
+                <div class="cta sm">Підключити</div>
+              </div>
+              <div class="alts"><p>Codex CLI</p><p>Вставити API-ключ</p><p>Модель на цьому комп’ютері</p></div>
+            </div>
+            <div class="panel" data-on="2-4">
+              <p class="step">02 / 04</p>
+              <p class="ask">Кинь резюме, решту заповню сам</p>
+              <p class="sub">Витягну стек, рівень і формат, щоб не клацати двадцять галочок.</p>
+              <div class="drop">
+                <div class="drop-row" data-on="2-2">
+                  <div class="ico"><svg><use href="#i-upload"/></svg></div>
+                  <div class="pick-text"><b>Кинь резюме сюди</b><p>PDF, DOCX або текст, до 10 МБ</p></div>
+                  <div class="cta sm">Вибрати</div>
+                </div>
+                <div class="drop-row scan" data-on="3-3"><p>Читаю backend_cv.pdf</p><div class="bar"></div></div>
+                <div class="chips" data-on="4-4"><p>Senior</p><p>Python</p><p>FastAPI</p><p>Go</p><p>Kafka</p><p>PostgreSQL</p><p>Віддалено</p><p>від $5 000</p></div>
+              </div>
+            </div>
+            <div class="panel" data-on="5-6">
+              <p class="step">03 / 04</p>
+              <p class="ask">Звідки надсилати відгуки за тебе?</p>
+              <p class="sub">Підключи Telegram або пошту: додаватиму CV і стежитиму за відповідями.</p>
+              <div class="pick slim">
+                <div class="ico"><svg><use href="#i-send"/></svg></div>
+                <div class="pick-text"><b>Telegram</b><p>Повідомлення рекрутерам і читання їхніх відповідей</p></div>
+                <div class="swap"><p data-on="0-5">Підключити</p><p class="ok" data-on="6-">Підключено</p></div>
+              </div>
+              <div class="pick slim">
+                <div class="ico"><svg><use href="#i-mail"/></svg></div>
+                <div class="pick-text"><b>Пошта</b><p>Gmail, Yandex або свій сервер</p></div>
+                <div class="swap"><p class="ok" data-on="0-">Підключено</p></div>
+              </div>
+            </div>
+            <div class="panel" data-on="7-8">
+              <p class="step">04 / 04</p>
+              <p class="ask">Останні штрихи перед запуском</p>
+              <p class="group">Надсилати без тебе</p>
+              <div class="opts"><p>оцінка від 7</p><p class="sel">оцінка від 8</p><p>оцінка від 9</p></div>
+              <p class="group">Ліміт на день</p>
+              <div class="opts"><p>до 3</p><p class="sel">до 6 відгуків</p><p>до 10</p></div>
+              <div class="cta launch">Запустити автопілот у фоні</div>
+            </div>
+            <div class="panel board" data-on="9-14">
+              <div class="pulse"><div class="pulse-main"><p class="pulse-title"><i class="live"></i>Автопілот працює і живе в рядку меню</p><div class="pulse-sub"><p>оцінка від 8</p><div class="flip"><p data-on="0-9">1 із 6 сьогодні</p><p data-on="10-">2 із 6 сьогодні</p></div><p>відібрано 2 із 14 нових</p><p>перевірка об 11:08</p></div></div><div class="switch"><i></i></div></div>
+              <div class="turn">
+                <div data-on="0-9">
+                  <p class="label" data-n="1">Підуть без тебе</p>
+                  <div class="row"><div class="mark mono">8</div><div class="row-main"><p class="row-title"><b>Northwind</b> — Go Developer</p><p class="row-sub">Віддалено · jobs@northwind.example</p></div><div class="cta plain">Надіслати</div></div>
+                  <p class="label">Надіслано без тебе</p>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>PayFlow</b> — Senior Backend</p><p class="log-to">@payflow_hr</p><p class="time">10:41</p></div>
+                </div>
+                <div data-on="10-">
+                  <div class="calm"><b>Поки все</b><p>Напишу, коли відповідять.</p></div>
+                  <p class="label">Надіслано без тебе</p>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Northwind</b> — Go Developer</p><p class="log-to">jobs@northwind.example</p><p class="time">10:43</p></div>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>PayFlow</b> — Senior Backend</p><p class="log-to">@payflow_hr</p><p class="time">10:41</p></div>
+                </div>
+              </div>
+              <div class="cmd"><p>Кинь посилання на вакансію або правило («не слати в крипту й нижче $5 000»)…</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+            </div>
+            <div class="panel board on" data-on="15-">
+              <div class="pulse"><div class="pulse-main"><p class="pulse-title"><i class="live"></i>Автопілот працює і живе в рядку меню</p><div class="pulse-sub"><p>оцінка від 8</p><p>1 із 6 сьогодні</p><p>відібрано 1 із 9 нових</p><p>перевірка о 19:05</p></div></div><div class="switch"><i></i></div></div>
+              <p class="since">Поки тебе не було: 2 відгуки надіслано, 1 відповідь, 3 сильні вакансії.</p>
+              <p class="label" data-n="2">Чекають на тебе</p>
+              <div class="row"><div class="mark ok"><svg><use href="#i-chat"/></svg></div><div class="row-main"><p class="row-title"><b>PayFlow відповіли</b></p><p class="row-sub">Senior Backend · Коли зручно зідзвонитися?</p></div><p class="time">18:40</p></div>
+              <div class="row"><div class="mark mono">8</div><div class="row-main"><p class="row-title"><b>Vandelay</b> — Staff Python</p><p class="row-sub">$7 000 · Віддалено · форма на сайті</p></div><div class="cta plain">Відкрити</div></div>
+              <p class="label">Надіслано без тебе</p>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Acme</b> — Backend Engineer</p><p class="log-to">hr@acme.example</p><p class="time">11:20</p></div>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Globex</b> — Platform Engineer</p><p class="log-to">@globex_jobs</p><p class="time">учора</p></div>
+              <div class="cmd"><p>Кинь посилання на вакансію або правило («не слати в крипту й нижче $5 000»)…</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="window">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Відгук для Acme</span></div>
-        <div class="draft">
-          <h4>Повідомлення рекрутеру, мовою вакансії</h4>
-          <p class="letter">Hi! I saw your Senior QA Engineer opening. In my current team I wrote 120 automated tests in Playwright and cut regression from two days to three hours. I work remotely from Lviv. My CV is attached, happy to have a call.</p>
-          <h4>Що змінилося в CV</h4>
-          <ul class="diff"><li><b>Вище</b> 120 автотестів на Playwright</li><li><b>Вище</b> Перевірка API в CI</li><li><b>Заголовок</b> Senior QA Engineer, Playwright і Python</li><li class="off"><b>Прибрано</b> Верстка листів, 2019</li></ul>
-          <p class="row" aria-hidden="true"><span class="btn small">Скопіювати текст</span><span class="btn small line">Відкрити PDF</span></p>
-        </div>
-      </div>
     </div>
+    <div class="under"><p class="fine">Приклад із вигаданими компаніями.</p>
+      <button type="button" class="textual" id="again" hidden><span data-when="run">Зупинити</span><span data-when="done">Показати ще раз</span></button></div>
   </div>
 </section>
 
 <section id="how">
-  <div class="wrap">
-    <header class="title"><span class="badge">Як це працює</span><h2>Перші вакансії за кілька хвилин</h2>
-      <p>Без реєстрації та без входу в Telegram. Ключ моделі та резюме можна додати потім.</p></header>
-    <figure class="video">
-      <video src="../media/demo-uk.mp4" poster="../media/demo-uk.jpg" width="1320" height="860" controls muted playsinline preload="none"></video>
-      <figcaption>Запис застосунку. Вакансії та резюме вигадані.</figcaption>
-    </figure>
+  <div class="wrap split">
+    <header><h2>Налаштовуєш один раз</h2>
+      <p>Чотири кроки. Потім вікно можна закрити.</p></header>
     <ol class="steps">
-      <li><svg><use href="#i-get"/></svg><h3>Завантаж і відкрий</h3><p>Один файл для Mac, Windows або Linux. Акаунт створювати не треба.</p></li>
-      <li><svg><use href="#i-seek"/></svg><h3>Скажи, що шукаєш</h3><p>Професія, рівень, країна та зарплата. Канали підберуться самі, і вакансії почнуть з’являтися одразу.</p></li>
-      <li><svg><use href="#i-key"/></svg><h3>Підключи модель</h3><p>Встав ключ DeepSeek, Gemini, Claude або ChatGPT. Або запусти модель у себе: без ключа та без інтернету.</p></li>
-      <li><svg><use href="#i-cv"/></svg><h3>Завантаж резюме</h3><p>PDF, DOCX або текст розкладеться по полях. Перевір їх, і оцінки стануть особистими.</p></li>
+      <li><h3>Модель</h3>
+        <p>Вона читає вакансії та пише листи. Якщо на комп’ютері є Claude Code або Codex, застосунок знайде їх сам: ключ не потрібен, працює твоя підписка. Можна вставити ключ сервісу або запустити модель у себе.</p>
+        <ul class="tags"><li class="sel">Claude Code</li><li>Codex CLI</li><li>Ключ сервісу</li><li>Ollama</li></ul></li>
+      <li><h3>Резюме</h3>
+        <p>Кинь PDF, DOCX або текст. Професія, рівень і навички заповняться з файлу, залишиться перевірити.</p>
+        <ul class="tags"><li>Senior Backend</li><li>Python</li><li>Go</li><li>Віддалено</li><li>від $5 000</li></ul></li>
+      <li><h3>Telegram або пошта</h3>
+        <p>Звідси підуть відгуки. Для Telegram потрібні твої ключі з my.telegram.org, для пошти пароль застосунку. Вистачить чогось одного.</p></li>
+      <li><h3>Поріг і ліміт</h3>
+        <p>З якої оцінки писати без тебе і скільки відгуків на день. Запуск разом із комп’ютером уже ввімкнено, тут же його можна вимкнути.</p>
+        <ul class="tags"><li>від 7</li><li class="sel">від 8 із 10</li><li>від 9</li></ul>
+        <ul class="tags"><li>до 3</li><li class="sel">до 6 на день</li><li>до 10</li></ul></li>
     </ol>
   </div>
 </section>
 
-<section id="price" class="ruled">
-  <div class="wrap narrow">
-    <header class="title"><span class="badge">Ціна</span><h2>Безкоштовно, поки триває бета</h2>
-      <p>Застосунок новий, і нам важливіше дізнатися, де він помиляється.</p></header>
-    <div class="window plan">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Otklik, бета</span></div>
-      <div class="in">
-        <p class="sum"><b>$0</b> <span>без картки та реєстрації</span></p>
-        <ul class="ticks">
-          <li>Скільки завгодно вакансій</li><li>97 каналів і свої</li><li>Оцінка з поясненням</li><li>CV під кожну вакансію</li>
-          <li>Повідомлення рекрутерам</li><li>31 професія і своя</li><li>Імпорт резюме з PDF і DOCX</li><li>Прогалини в навичках</li><li>Форми на сайтах</li><li>Пам’ять відповідей на анкети</li>
-        </ul>
-        <div class="get" data-get>
-          <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Для Mac</a>
-          <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg><use href="#i-windows"/></svg>Для Windows</a>
-          <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Для Linux</a>
-        </div>
-        <p class="fine">Модель оплачується окремо: ключ твій, гроші йдуть напряму сервісу за його тарифом. Gemini має безкоштовний ліміт, а модель на своєму комп’ютері не коштує нічого.</p>
+<section class="band" id="days">
+  <div class="wrap">
+    <header class="title"><h2>Далі само</h2>
+      <p>Так могли б минути три дні без тебе. Компанії вигадані, правила справжні.</p></header>
+    <div class="days">
+      <div class="daycol"><h3>Понеділок</h3>
+        <ol>
+          <li><b class="t">10:38</b><p>Прочитав 11 каналів про бекенд за останні три дні.</p></li>
+          <li class="sent"><b class="t">10:41</b><p><b>PayFlow</b>, Senior Backend, 9 із 10. Зібрав CV і написав рекрутеру в Telegram.</p></li>
+          <li class="sent"><b class="t">10:43</b><p><b>Northwind</b>, Go Developer, 8 із 10. Надіслав лист із CV.</p></li>
+          <li><b class="t">17:40</b><p><b>Umbrella</b>, 3 із 10. Спрацювало правило «не слати в крипту», не писав.</p></li>
+        </ol></div>
+      <div class="daycol"><h3>Вівторок</h3>
+        <ol>
+          <li><b class="t">09:15</b><p>Вакансія Northwind вийшла ще в одному каналі. Удруге писати не став.</p></li>
+          <li class="sent"><b class="t">12:30</b><p><b>Globex</b>, Platform Engineer, 8 із 10. Написав у Telegram.</p></li>
+          <li><b class="t">15:05</b><p><b>Vandelay</b>, 8 із 10. Відгук через форму на сайті, відклав для тебе.</p></li>
+          <li><b class="t">21:08</b><p><b>Northwind</b> відмовили. Позначив, тебе не турбував.</p></li>
+        </ol></div>
+      <div class="daycol"><h3>Середа</h3>
+        <ol>
+          <li class="sent"><b class="t">11:20</b><p><b>Acme</b>, Backend Engineer, 8 із 10. Надіслав лист із CV.</p></li>
+          <li><b class="t">14:50</b><p>Перевірив канали. Нічого відповідного, нікому не писав.</p></li>
+          <li class="call"><b class="t">18:40</b><p><b>PayFlow</b> питають, коли зручно зідзвонитися. Підготував відповідь і покликав тебе.</p></li>
+        </ol></div>
+    </div>
+    <p class="tally">Чотири відгуки, одна відмова, одне сповіщення.</p>
+  </div>
+</section>
+
+<section id="call">
+  <div class="wrap split even">
+    <div class="shelf" role="img" aria-label="Сповіщення «PayFlow відповіли» і меню значка Otklik: стан автопілота, відповідь рекрутера, пауза, перевірка каналів і вихід.">
+      <div class="menubar"><div class="tray"><svg><use href="#i-mark"/></svg><b class="on">1</b></div><div class="clock"><p class="on">Ср 18:40</p></div></div>
+      <div class="menu">
+        <p class="off">Автопілот увімкнено · 1 із 6 сьогодні</p><hr>
+        <p class="hot">PayFlow відповіли</p>
+        <p>Відкрити Otklik</p>
+        <p>Поставити на паузу</p>
+        <p>Перевірити канали зараз</p><hr>
+        <p>Вийти</p>
+      </div>
+      <div class="note">
+        <div class="note-mark"><svg><use href="#i-mark"/></svg></div>
+        <div><b>PayFlow відповіли</b><p>Питають, коли зручно зідзвонитися</p></div>
       </div>
     </div>
-    <dl class="facts">
-      <div><dt class="t-key">Без входу</dt><dd>Канали читаються через їхні відкриті сторінки, твій акаунт Telegram не бере участі</dd></div>
-      <div><dt class="t-good">Усе в тебе</dt><dd>Вакансії, резюме та відгуки лежать на комп’ютері, свого сервера ми не маємо</dd></div>
-      <div><dt class="t-sent">Вирішуєш ти</dt><dd>Повідомлення надсилаєш ти, а форми йдуть після твоєї перевірки, якщо не ввімкнути надсилання без неї</dd></div>
+    <div>
+      <h2>Коли потрібен ти</h2>
+      <p class="intro">Закрите вікно залишається значком у рядку меню, на Windows біля годинника. Сповіщення приходить, лише коли є привід.</p>
+      <h3>Прийде</h3>
+      <ul class="yes">
+        <li>Рекрутер поставив питання, запросив на співбесіду або надіслав офер.</li>
+        <li>Знайшлася вакансія на 9 або 10, яку автопілот не може надіслати сам. Не більше двох на день.</li>
+        <li>Щось зламалося: Telegram просить увійти знову, пошта не приймає пароль, модель не відповідає.</li>
+      </ul>
+      <h3>Не прийде</h3>
+      <ul class="no">
+        <li>Відмови та автовідповіді.</li>
+        <li>Звіти про те, що надіслано.</li>
+        <li>Нагадування зазирнути.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="control">
+  <div class="wrap">
+    <header class="title mid"><h2>Керуєш ти</h2>
+      <p>Правила пишуться словами. Вакансія, яка порушує хоча б одне, отримує не більш ніж 3 із 10 і залишається без відгуку.</p></header>
+    <div class="rules" role="img" aria-label="Поле для правила і приклади: не слати в крипту, лише віддалено, нижче $5 000 не пропонувати, без нічних чергувань.">
+      <div class="cmd big"><p>без нічних чергувань</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+      <div class="said"><p>не слати в крипту</p><p>лише віддалено</p><p>нижче $5 000 не пропонувати</p></div>
+    </div>
+    <dl class="knobs">
+      <div><dt>Поріг</dt><dd>Без тебе йде лише те, що отримало твою оцінку або вищу. Ставиш від 7 до 10, спочатку стоїть 8.</dd></div>
+      <div><dt>Ліміт на день</dt><dd>Спочатку 6 відгуків, більше 20 автопілот не надішле. Незнайомим у Telegram не більше 10.</dd></div>
+      <div><dt>Пауза</dt><dd>Один перемикач на Пульті або в рядку меню. Вакансії збираються далі, надсилання стоїть.</dd></div>
+      <div><dt>CV з твого резюме</dt><dd>Змінюються порядок і акценти. Цифри й назви технологій звіряються з резюме. Формулювання пише модель, тому перші CV краще переглянути.</dd></div>
     </dl>
+    <p class="aside">Не хочеш, щоб писало само? Вимкни автопілот: лист і CV будуть готові, а надсилання залишиться за тобою, однією кнопкою.</p>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap split">
+    <header><h2>Що залишається в&nbsp;тебе і&nbsp;що йде назовні</h2>
+      <p>Резюме, вакансії, листи, CV і вхід у Telegram лежать на твоєму комп’ютері. Ключ моделі, ключ Telegram і пароль пошти зберігає система там само, де й інші паролі.</p>
+      <p>Свого сервера в нас немає. Ми не бачимо, хто ти й кому пишеш.</p></header>
+    <dl class="flows">
+      <div><dt>Моделі, яку ти вибираєш</dt><dd>Тексти вакансій, резюме без телефону й пошти, відповіді рекрутерів. Під час імпорту вона читає файл резюме повністю. Якщо модель на твоєму комп’ютері, не йде нічого.</dd></div>
+      <div><dt>Рекрутеру</dt><dd>Повідомлення і CV з твого акаунта Telegram або твоєї пошти.</dd></div>
+      <div><dt>Сайту роботодавця</dt><dd>Відповіді у формі, якщо заповнюєш її через застосунок. Для цього модель отримує і телефон з поштою.</dd></div>
+      <div><dt>Telegram і поштовому сервісу</dt><dd>Те саме, що під час звичайного листування. Відкриваються лише чати з тими, кому пішов твій відгук. У пошті відповіді шукаються за адресою рекрутера, доменом або назвою компанії, тому модель може прочитати й сторонній лист від цієї компанії чи з її назвою. Вимикається в налаштуваннях: «Автовідправка», «Докладніше», «Стежити за відповідями».</dd></div>
+      <div><dt>Іншим програмам</dt><dd>Лише якщо підключиш до них Otklik. Тоді Claude, Cursor чи інша програма бачитиме вакансії, чернетки, запит і резюме разом із телефоном і поштою.</dd></div>
+      <div><dt>GitHub</dt><dd>Запитання, чи не вийшла нова версія. Про тебе там лише адреса в мережі.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <header class="title"><h2>Що краще знати одразу</h2></header>
+    <div class="truths">
+      <div><h3>Комп’ютер має бути увімкнений</h3><p>Закриєш ноутбук, і пошук чекає. Відкриєш, і застосунок дочитає канали з того місця, де зупинився.</p></div>
+      <div><h3>Для Telegram потрібні свої ключі</h3><p>Їх безкоштовно видають на my.telegram.org, одну пару на номер. Кроки є в застосунку і в <a href="guide/#telegram">інструкції</a>.</p></div>
+      <div><h3>Telegram може обмежити акаунт</h3><p>За повідомлення незнайомим він іноді забороняє писати першим, за розсилку блокує. Тому ліміти маленькі. Ризик від цього менший, але не нульовий. З поштою спокійніше.</p></div>
+      <div><h3>Форми на сайтах завершуєш ти</h3><p>Автопілот пише туди, де вказано Telegram або пошту. Форму застосунок може заповнити в окремому вікні Chrome, а ти перевіриш і надішлеш.</p></div>
+      <div><h3>LinkedIn на твою відповідальність</h3><p>Easy Apply спочатку вимкнено. Правила LinkedIn забороняють програми, які діють за людину, і акаунт можуть закрити.</p></div>
+      <div><h3>Модель помиляється</h3><p>На автопілоті ти бачиш лист уже після надсилання. Якщо хочеш читати заздалегідь, залиш надсилання однією кнопкою.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap price">
+    <p class="zero">$0</p>
+    <div>
+      <h2>Безкоштовно, поки триває бета</h2>
+      <p>Без картки та реєстрації. Застосунок новий, і нам важливіше дізнатися, де він помиляється.</p>
+      <h3>Модель окремо, на вибір</h3>
+      <dl class="pay">
+        <div><dt>Підписка Claude або ChatGPT</dt><dd>Через Claude Code або Codex. Витрачаються ліміти підписки, зверху платити не треба.</dd></div>
+        <div><dt>Ключ сервісу</dt><dd>Платиш йому напряму за його тарифом. Gemini має безкоштовний ліміт.</dd></div>
+        <div><dt>Модель на комп’ютері</dt><dd>Безкоштовно й без інтернету, але повільніше, і помилок більше.</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap narrow">
-    <header class="title"><span class="badge">Питання</span><h2>Що зазвичай питають</h2></header>
+    <h2>Питання</h2>
     <div class="faq">
-      <details><summary>Звідки беруться вакансії?</summary><p>З відкритих Telegram-каналів. У каталозі 97 каналів: 21 англійською та 76 російською, українською поки немає. Кожен перевірений: живий і більш ніж наполовину складається з вакансій. Під твою професію вмикаються лише придатні. Будь-який інший відкритий канал можна додати за іменем.</p></details>
-      <details><summary>Чи треба входити в Telegram?</summary><p>Ні. Застосунок читає сторінки на кшталт t.me/s/канал, відкриті всім у браузері. Закритих каналів і чатів він не бачить.</p></details>
-      <details><summary>Якими мовами працює застосунок?</summary><p>Українською, англійською, російською, іспанською та німецькою. Спочатку береться мова комп’ютера, змінити її можна в налаштуваннях. Цією мовою модель пояснює оцінку, а рекрутеру пише мовою вакансії. Резюме можна зібрати будь-якою з п’яти мов.</p></details>
-      <details><summary>Чи надсилає застосунок відгуки сам?</summary><p>Повідомлення рекрутерам — ні: копіюєш текст, відкриваєш чат, прикріплюєш PDF і натискаєш «Відгук надіслано». Форми на сайтах застосунок заповнює у вікні Chrome і зупиняється: ти перевіряєш відповіді й натискаєш «Надіслати відгук». На екрані «Форми» можна ввімкнути надсилання без перегляду, спочатку воно вимкнене. Навіть із ним незнайомий сайт, капча або запитання без відповіді зупинять форму, і вона зачекає на тебе.</p></details>
-      <details><summary>Чи заповнює застосунок Easy Apply на LinkedIn?</summary><p>Так, якщо дозволити це на екрані «Форми»: спочатку вимкнено. Зваж на ризик: правила LinkedIn забороняють програми, які діють за людину, і акаунт можуть обмежити або закрити. Застосунок від цього не захистить. У LinkedIn ти входиш без його участі, поля заповнюються не поспіхом, між відгуками перерва в кілька хвилин, на день не більш ніж 15. На hh.ru і Хабр Кар’єрі застосунок форми не заповнює.</p></details>
-      <details><summary>Куди йдуть мої дані?</summary><p>База, резюме та чернетки лежать на твоєму комп’ютері. Коли ти підключаєш модель за ключем, тексти вакансій і твій досвід отримує вибраний сервіс: без цього модель не зможе їх порівняти. Телефон і пошта під час оцінки не передаються. Винятків два. Під час імпорту файлу модель читає резюме цілком, щоб розкласти його по полях. Під час заповнення форми вона отримує профіль і резюме разом із телефоном і поштою, а готовий відгук іде на сайт роботодавця. Якщо модель працює на твоєму комп’ютері, сервісу нічого не передається, і дані отримують лише сайти, куди ти відгукуєшся. Ще кілька разів на день застосунок питає в GitHub, чи не вийшла нова версія: про тебе в цьому запиті немає нічого, крім адреси в мережі.</p></details>
-      <details><summary>Яку модель вибрати?</summary><p>Якщо не знаєш, почни з Gemini: він має безкоштовний ліміт, картка не потрібна. Але на безкоштовному рівні Google може використовувати запити, щоб покращувати свої продукти. Якщо Gemini у твоїй країні не працює, візьми DeepSeek: він недорогий, рахунок треба поповнити заздалегідь. Якщо резюме не має залишати комп’ютер, запусти модель у себе: це безкоштовно, але вона повільніша й помиляється частіше. <a href="guide/#model">Як підключити</a>.</p></details>
-      <details><summary>Чи можна користуватися без моделі?</summary><p>Так. Вакансії відбираються за словами, з посадою, компанією, зарплатою та контактом, якщо їх указано. Оцінок, повідомлень, CV під вакансію та заповнення форм без моделі немає.</p></details>
-      <details><summary>Чи можна шукати роботу у двох напрямах одразу?</summary><p>Так. Створи другий профіль: у нього будуть своє резюме, запит, вакансії та відгуки. Профілі перемикаються ліворуч під назвою застосунку. <a href="guide/#profiles">Як це зробити</a>.</p></details>
-      <details><summary>Для яких професій підходить?</summary><p>У каталозі 31 професія: розробка, тестування, інфраструктура, дані та AI, аналітика, продукт, дизайн, маркетинг, тексти, продажі, найм і підтримка. Якщо твоєї немає, впиши її своїми словами. Найкраще покрито IT, для інших професій вакансій англійською значно менше.</p></details>
-      <details><summary>Чому Mac не дає відкрити застосунок?</summary><p>Бета ще не підписана сертифікатом Apple, тому macOS просить підтвердити запуск. Це робиться один раз: «Системні параметри», розділ «Приватність і безпека», кнопка «Все одно відкрити». <a href="guide/#mac">Покроково</a>.</p></details>
-      <details><summary>Чому Windows попереджає під час встановлення?</summary><p>Бета не підписана сертифікатом, тому SmartScreen показує синє вікно. Натисни «Докладніше», потім кнопку, яка все одно запускає програму. <a href="guide/#windows">Покроково</a>.</p></details>
+      <details><summary>Чи надсилає застосунок відгуки сам?</summary><p>Так, якщо увімкнено автопілот. Він пише, коли у вакансії є Telegram або пошта рекрутера, оцінка не нижча за твій поріг і денний ліміт не вичерпано. Без автопілота застосунок готує лист і CV, а надсилаєш ти, однією кнопкою. Відповіді рекрутерам застосунок лише пропонує: їх завжди надсилаєш ти.</p></details>
+      <details><summary>Чи треба входити в Telegram?</summary><p>Щоб шукати, ні: канали читаються через сторінки t.me, відкриті всім у браузері. Щоб писати рекрутерам із Telegram, так: зі своїми ключами з my.telegram.org. Після входу з твого акаунта читаються й канали, у яких такої сторінки немає. Якщо не хочеш входити, підключи лише пошту. Тоді вакансії з контактом у Telegram залишаться тобі.</p></details>
+      <details><summary>Що побачить рекрутер?</summary><p>Звичайне повідомлення від тебе і PDF із CV. Підпису застосунку там немає. Зазвичай у тексті є посилання на пост із вакансією, щоб було зрозуміло, на що відгук.</p></details>
+      <details><summary>Чи не напише він одній людині двічі?</summary><p>Сам ні. Одну вакансію з кількох каналів застосунок вважає однією. Якщо в того самого рекрутера або тієї самої компанії з’явилася інша, автопілот її не чіпатиме: вона зачекає на тебе на Пульті з позначкою, коли їм уже писали.</p></details>
+      <details><summary>Куди йдуть мої дані?</summary><p>Усе зберігається на твоєму комп’ютері. Тексти вакансій, резюме без телефону й пошти та відповіді рекрутерів отримує модель, яку ти вибираєш: без цього вона не зможе порівнювати й писати. Лист і CV отримує рекрутер. Винятків два: під час імпорту модель читає файл резюме повністю, а для форми на сайті їй потрібні й телефон з поштою. Якщо модель працює на твоєму комп’ютері, сервісу не передається нічого. Докладніше в розділі <a href="#privacy">про приватність</a>.</p></details>
+      <details><summary>Яку модель вибрати?</summary><p>Якщо в тебе є Claude Code або Codex, бери їх: ключ не потрібен, працює підписка Claude Pro, Max або ChatGPT. Немає підписки, почни з Gemini: він має безкоштовний ліміт, картка не потрібна, але на безкоштовному рівні Google може використовувати запити, щоб покращувати свої продукти. Якщо Gemini у твоїй країні не працює, візьми DeepSeek: він недорогий, рахунок поповнюють заздалегідь. Якщо резюме не має залишати комп’ютер, запусти модель у себе. <a href="guide/#model">Як підключити</a>.</p></details>
+      <details><summary>Чи можна без моделі?</summary><p>Шукати можна: вакансії відберуться за словами, із зарплатою і контактом, якщо їх указано. Оцінок, листів, CV під вакансію та автопілота без моделі немає.</p></details>
+      <details><summary>Звідки беруться вакансії?</summary><p>З відкритих Telegram-каналів. У каталозі 97 каналів: 76 російською і 21 англійською. Кожен перевірено: він живий і більш ніж наполовину складається з вакансій. Вмикаються лише відповідні твоїй професії, для бекенда це 11 англійською. Свої канали можна додати.</p></details>
+      <details><summary>Для яких професій підходить?</summary><p>У каталозі 31 професія: розробка, тестування, інфраструктура, дані та AI, аналітика, продукт, дизайн, маркетинг, тексти, продажі, найм і підтримка. Якщо твоєї немає, впиши її своїми словами. Найкраще охоплено IT-професії. Країн у налаштуваннях 56: застосунок позначає, чи візьмуть на роботу з твоєї.</p></details>
+      <details><summary>Якими мовами працює?</summary><p>Застосунок говорить українською, англійською, іспанською, німецькою і російською. Лист рекрутеру пишеться мовою вакансії, а CV залишається мовою твого резюме.</p></details>
+      <details><summary>Чи можна шукати роботу у двох напрямах?</summary><p>Так. Створи другий профіль: у нього будуть свої резюме, правила, вакансії та відгуки. Працює той профіль, який відкрито. <a href="guide/#profiles">Як це зробити</a>.</p></details>
+      <details><summary>Чому Mac не дає відкрити застосунок?</summary><p>Бета ще не підписана сертифікатом Apple, тому macOS просить підтвердити запуск: «Системні параметри», розділ «Приватність і безпека», кнопка «Все одно відкрити». <a href="guide/#mac">Покроково</a>.</p></details>
+      <details><summary>Чому Windows попереджає під час встановлення?</summary><p>Бета не підписана сертифікатом, тому SmartScreen показує попередження. Натисни «Докладніше», потім кнопку, яка все одно запускає програму. <a href="guide/#windows">Покроково</a>.</p></details>
     </div>
   </div>
 </section>
 
 <section class="last" id="download">
   <div class="wrap">
-    <h2>Подивися, що вийшло сьогодні</h2>
-    <p>Завантаж, вибери професію, і за хвилину побачиш свіжі вакансії з каналів.</p>
+    <h2>Налаштуй один раз і закрий вікно</h2>
+    <p>Коли відповідять, Otklik тебе покличе.</p>
     <div class="get" data-get>
-      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Завантажити для Mac</a>
-      <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg><use href="#i-windows"/></svg>Завантажити для Windows</a>
-      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Завантажити для Linux</a>
+      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Завантажити для Mac</a>
+      <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg aria-hidden="true"><use href="#i-windows"/></svg>Завантажити для Windows</a>
+      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Завантажити для Linux</a>
     </div>
-    <p class="fine"><span>macOS 12 і новіші, Apple Silicon</span> <span>Windows 10 і 11, x64</span> <span>Linux x86-64: deb або <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
-    <p class="fine"><a href="guide/">Як установити та відкрити вперше</a></p>
+    <div class="phone" hidden><p>Otklik встановлюють на комп’ютер.</p><button type="button" class="btn" data-share>Надіслати собі посилання</button><button type="button" class="btn" data-copy><span>Скопіювати посилання</span><span role="status">Посилання скопійовано</span></button><p class="fine" data-here></p></div>
+    <p class="fine needs"><span>macOS 12 і новіші, Apple Silicon</span> <span>Windows 10 і 11, x64</span> <span>Linux x86-64: deb або <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
+    <p class="fine"><a href="guide/">Як встановити й налаштувати</a></p>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div><a class="brand" href="./"><img src="../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
-      <p>Вакансії з Telegram з оцінкою під твоє резюме. Для Mac, Windows і Linux.</p></div>
-    <nav aria-label="Застосунок"><h2>Застосунок</h2><a href="#features">Можливості</a><a href="#how">Як це працює</a><a href="#price">Ціна</a><a href="guide/">Інструкція</a></nav>
+    <div><a class="brand" href="./"><img src="../mark.svg" width="26" height="26" alt=""><b>Otklik</b></a>
+      <p>Шукає роботу у фоні, поки ти живеш своїм життям. Для Mac, Windows і Linux.</p></div>
+    <nav aria-label="Застосунок"><h2>Застосунок</h2><a href="#how">Як це працює</a><a href="#privacy">Приватність</a><a href="#price">Ціна</a><a href="guide/">Інструкція</a></nav>
     <nav aria-label="Зв’язок"><h2>Зв’язок</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Повідомити про помилку</a><a href="https://github.com/Asada19/otklik/releases">Усі версії</a></nav>
     <p class="legal">© 2026 Otklik. Не пов’язано з Telegram, LinkedIn і сервісами, чиї моделі можна підключити.</p>
   </div>

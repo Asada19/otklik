@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otklik: ofertas de Telegram valoradas según tu currículum</title>
-<meta name="description" content="App para Mac, Windows y Linux. Lee canales de empleo en Telegram, valora cada oferta según tu currículum y prepara el mensaje al reclutador y el CV.">
-<meta name="theme-color" content="#080809">
+<title>Otklik: busca trabajo mientras tú haces tu vida</title>
+<meta name="description" content="Una app para Mac, Windows y Linux. Lee canales con ofertas, elige las que encajan con tu currículum, prepara el CV y escribe a los reclutadores desde tu Telegram o tu correo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://asada19.github.io/otklik/es/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Otklik: las ofertas vienen a ti">
-<meta property="og:description" content="Lee canales de empleo en Telegram, valora cada oferta según tu currículum y prepara el mensaje al reclutador y el CV.">
+<meta property="og:title" content="Otklik: busca trabajo mientras tú haces tu vida">
+<meta property="og:description" content="Lee canales con ofertas, elige las que encajan con tu currículum, prepara el CV, escribe a los reclutadores y te avisa cuando responden.">
 <meta property="og:url" content="https://asada19.github.io/otklik/es/">
 <meta property="og:image" content="https://asada19.github.io/otklik/media/og-es.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,35 +24,33 @@
 <link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/">
 <!--/langs-head-->
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script src="site.js" defer></script>
+<script src="../site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="defs" aria-hidden="true">
   <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8c-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2-.1 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.8-1.1-2.8-3.8ZM14.3 5.5c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z"/></symbol>
-  <symbol id="i-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></g></symbol>
-    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.3"/></symbol>
-    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.500 10.500 4.500v7H3Zm9-1.200L21 3v8.500h-9ZM3 13h7.500v7L3 19Zm9 0h9v8.500l-9-1.200Z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-score" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14.5" r="1.2"/></symbol>
-    <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0v5h5M9 13h6M9 17h4"/></symbol>
-    <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12ZM9 10.5h7M9 14h4"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
-    <symbol id="i-gap" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-6"/><path d="M16.5 8.5 19 6l2.5 2.5" /></symbol>
-    <symbol id="i-form" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h3.5m2 3 1.5 1.5L19 14"/></symbol>
-    <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/></symbol>
-    <symbol id="i-seek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.500 10.500 4.500v7H3Zm9-1.200L21 3v8.500h-9ZM3 13h7.500v7L3 19Zm9 0h9v8.500l-9-1.200Z" fill="currentColor"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2c-2.700 0-4.300 1.900-4.300 4.700 0 2.500-.3 3.700-1.500 5.500-1.200 1.900-1.900 3.500-1.900 5.300 0 .5.100 1 .2 1.400l-1.600 1.500c-.6.6-.4 1.300.4 1.500l3.800.9c.9.200 1.700-.2 1.900-.9.900.3 1.900.4 3 .4s2.100-.1 3-.4c.2.700 1 1.100 1.900.9l3.800-.9c.8-.2 1-.9.400-1.500l-1.600-1.500c.1-.4.200-.9.200-1.400 0-1.800-.7-3.400-1.900-5.300-1.200-1.800-1.500-3-1.500-5.500C16.300 3.900 14.700 2 12 2Zm-1.700 4a1 1 0 1 1 0 2.100 1 1 0 0 1 0-2.100Zm3.400 0a1 1 0 1 1 0 2.100 1 1 0 0 1 0-2.100ZM12 8.700l1.900 1.100-1.900 1.300-1.900-1.300L12 8.700Zm0 3.700c2.300 0 3.900 2.200 3.900 5 0 1.900-1.700 3-3.900 3s-3.900-1.100-3.900-3c0-2.800 1.600-5 3.900-5Z"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.970 5.700a1.940 1.940 0 0 1-2.060 0L2 7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.900 20A9 9 0 1 0 4 16.100L2 22Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
+    <a class="brand" href="./"><img src="../mark.svg" width="26" height="26" alt=""><b>Otklik</b></a>
     <nav aria-label="Secciones">
-      <a href="#features">Funciones</a>
       <a href="#how">Cómo funciona</a>
+      <a href="#privacy">Privacidad</a>
       <a href="#price">Precio</a>
       <a href="guide/">Guía</a>
     </nav>
@@ -62,162 +62,333 @@
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="pill"><i></i>Tu currículum y tus candidaturas se quedan en tu ordenador</p>
-    <h1><span>Deja de rebuscar en canales.</span> <span class="t-key">Las ofertas vienen a ti.</span></h1>
-    <p class="lead">Otklik lee canales de empleo en Telegram, selecciona tu profesión, pone nota a cada oferta y la explica. Después prepara un mensaje para el reclutador y un CV para esa oferta.</p>
-    <div class="get" data-get>
-      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Descargar para Mac</a>
-      <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg><use href="#i-windows"/></svg>Descargar para Windows</a>
-      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Descargar para Linux</a>
-    </div>
-    <p class="fine">Gratis durante la beta. Sin registro y sin entrar en Telegram. Los canales del catálogo están en inglés y ruso.</p>
-    <p class="fine"><span>macOS 12 o posterior, Apple Silicon</span> <span>Windows 10 y 11, x64</span> <span>Linux x86-64: deb o <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
-
-    <div class="window run" id="run" role="img" aria-label="Ejemplo: la app lee 6 canales, selecciona ofertas de QA, les pone nota, crea un CV y escribe al reclutador.">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Otklik, revisión de canales</span></div>
-      <div class="log" aria-hidden="true">
-        <p class="state"><b class="t-good">Listo</b> <span>QA, en remoto desde España</span></p>
-        <ol></ol>
+    <h1>Busca trabajo mientras tú haces tu vida</h1>
+    <div class="pitch">
+      <p class="lead">Otklik lee canales con ofertas, elige las que encajan con tu currículum, prepara el CV, escribe a los reclutadores desde tu Telegram o tu correo y te avisa cuando responden.</p>
+      <div class="act">
+        <div class="get" data-get>
+          <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Descargar para Mac</a>
+          <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg aria-hidden="true"><use href="#i-windows"/></svg>Descargar para Windows</a>
+          <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Descargar para Linux</a>
+        </div>
+        <div class="phone" hidden><p>Otklik se instala en un ordenador.</p><button type="button" class="btn" data-share>Enviarme el enlace</button><button type="button" class="btn" data-copy><span>Copiar el enlace</span><span role="status">Enlace copiado</span></button><p class="fine" data-here></p></div>
+        <p class="fine">Gratis durante la beta. Sin tarjeta ni registro.</p>
+        <p class="fine needs"><span>macOS 12 o posterior, Apple Silicon</span> <span>Windows 10 y 11, x64</span> <span>Linux x86-64: deb o <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
       </div>
     </div>
-    <p class="fine">Ejemplo con empresas inventadas.</p>
-  </div>
-</section>
 
-<section id="features">
-  <div class="wrap">
-    <header class="title"><span class="badge">Funciones</span><h2>Del canal a la candidatura lista</h2>
-      <p>La app se encarga de leer, filtrar y redactar borradores. Decides y envías tú.</p></header>
-    <div class="cards">
-      <article class="card t-sent"><svg><use href="#i-feed"/></svg><h3>Lee los canales por ti</h3><p>Cada media hora revisa los canales públicos de tu profesión. Una misma oferta publicada en tres canales aparece una sola vez.</p><small>97 canales revisados, y puedes añadir los tuyos</small></article>
-      <article class="card t-key"><svg><use href="#i-score"/></svg><h3>Pone nota y la explica</h3><p>El modelo compara la oferta con tu búsqueda y tu currículum, y explica qué coincide y por qué bajó la nota.</p><small>De 0 a 10 en cada oferta</small></article>
-      <article class="card t-tech"><svg><use href="#i-cv"/></svg><h3>Crea un CV para la oferta</h3><p>Pone delante la experiencia que piden y guarda un PDF. Coteja cifras y tecnologías con tu currículum: lo que no esté ahí no entra en el CV.</p><small>Un PDF distinto para cada oferta</small></article>
-      <article class="card t-sent"><svg><use href="#i-text"/></svg><h3>Escribe al reclutador</h3><p>Un mensaje corto sobre por qué encajas justo en este puesto. Corrígelo, cópialo y envíalo desde tu cuenta.</p><small>El mensaje siempre lo envías tú</small></article>
-      <article class="card t-good"><svg><use href="#i-globe"/></svg><h3>Tiene en cuenta tu país</h3><p>Indica si te pueden contratar desde tu país, cuánto pagan y si se trabaja en remoto o en oficina.</p><small>56 países en los ajustes</small></article>
-      <article class="card t-bad"><svg><use href="#i-gap"/></svg><h3>Muestra lo que te falta</h3><p>Cuenta qué habilidades piden más las ofertas que te encajan y no aparecen en tu currículum.</p><small>Según las ofertas de los últimos 30 días</small></article>
-      <article class="card wide t-key"><svg><use href="#i-form"/></svg><h3>Rellena formularios en webs</h3><p>Abre el formulario en una ventana aparte de Chrome, responde a las preguntas según tu currículum y adjunta el CV. Lo que no sabe te lo pregunta y recuerda la respuesta.</p><small>Espera tu revisión antes de enviar</small></article>
-    </div>
-  </div>
-</section>
+    <!-- Сцена. data-on — в каких кадрах элемент виден; class="on" стоит у того, что видно в последнем: его и показываем без скрипта -->
+    <div class="desk" id="desk">
+      <div class="desk-in" role="img" aria-label="Ejemplo: la ventana reúne un modelo, el currículum y Telegram, activa el piloto automático y se cierra en la barra de menús. Dos días después llega el aviso de que un reclutador ha respondido, y la ventana se abre en Inicio.">
+        <div class="menubar">
+          <div class="tray"><svg><use href="#i-mark"/></svg><b class="on" data-on="14-">1</b></div>
+          <div class="clock">
+            <p data-on="0-8">Lun 10:38</p><p data-on="9-9">Lun 10:41</p><p data-on="10-10">Lun 10:43</p><p data-on="11-11">Lun 19:20</p><p data-on="12-12">Mar 13:05</p><p data-on="13-13">Mié 11:20</p><p class="on" data-on="14-">Mié 18:40</p>
+          </div>
+        </div>
+        <div class="day">
+          <div><p data-on="11-11">Lunes</p><p data-on="12-12">Martes</p><p data-on="13-14">Miércoles</p></div>
+          <p class="busy" data-on="11-13">Tú, a lo tuyo</p>
+        </div>
+        <div class="note" data-on="14-14">
+          <div class="note-mark"><svg><use href="#i-mark"/></svg></div>
+          <div><b>PayFlow ha respondido</b><p>Preguntan cuándo te viene bien hablar</p></div>
+        </div>
 
-<section class="ruled">
-  <div class="wrap">
-    <header class="title"><span class="badge">En acción</span><h2>Ves por qué una oferta encaja contigo</h2>
-      <p>Puedes comprobar la nota: al lado están el motivo, los requisitos y las condiciones. El CV y el texto se crean con un botón.</p></header>
-    <div class="pair">
-      <div class="window">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Ofertas</span></div>
-        <div class="jobs">
-          <article class="job open">
-            <b class="grade t-key">8</b>
-            <div><h3>Senior QA Engineer</h3><p><b>Acme</b>, remoto, Europa <span class="t-good">3000–4000 $</span></p>
-              <p class="tags"><span>Playwright</span><span>Python</span><span>Allure</span></p>
-              <p class="why">Playwright y las pruebas de API están en tus dos últimos trabajos. Un punto menos: piden pruebas de carga y no aparecen en tu currículum.</p>
-              <p class="marks"><span class="t-good">Se puede desde España</span> <span class="t-good">100 % en remoto</span></p></div>
-          </article>
-          <article class="job"><b class="grade">7</b><div><h3>Mobile QA Engineer</h3><p><b>Umbrella</b>, Valencia, híbrido</p></div></article>
-          <article class="job dim"><b class="grade">3</b><div><h3>QA Automation (Java)</h3><p><b>Initech</b>, remoto. <span class="t-bad">Piden Java, en tu currículum hay Python</span></p></div></article>
+        <div class="win on" data-on="0-10,15-">
+          <div class="win-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="win-name">Otklik</div>
+            <div class="nav on" data-on="9-"><p>Inicio</p><p>Candidaturas</p><p>Perfil</p><p>Ajustes</p></div>
+            <div class="pile" data-on="0-7">
+              <div class="pill" data-on="1-"><svg><use href="#i-check"/></svg>Claude Code</div>
+              <div class="pill" data-on="4-"><svg><use href="#i-check"/></svg>Senior Backend</div>
+              <div class="pill" data-on="6-"><svg><use href="#i-check"/></svg>Telegram</div>
+            </div>
+            <div class="ticker" data-on="3-8"><i class="live"></i><p>Leyendo 11 canales</p></div>
+            <div class="mode on" data-on="9-"><p>Simple</p><p>Pro</p></div>
+          </div>
+          <div class="stage">
+            <div class="panel" data-on="0-1">
+              <p class="step">01 / 04</p>
+              <p class="ask">¿Qué IA leerá las ofertas?</p>
+              <p class="sub">También escribirá los mensajes. He mirado el ordenador: se conecta con un clic, sin clave.</p>
+              <div class="pick">
+                <div class="ico"><svg><use href="#i-terminal"/></svg></div>
+                <div class="pick-text"><b>Claude Code está en este Mac</b><p>Con tu suscripción, sin pagar nada más</p></div>
+                <div class="cta sm">Conectar</div>
+              </div>
+              <div class="alts"><p>Codex CLI</p><p>Pegar una clave de API</p><p>Un modelo en este ordenador</p></div>
+            </div>
+            <div class="panel" data-on="2-4">
+              <p class="step">02 / 04</p>
+              <p class="ask">Suelta el currículum, el resto lo relleno yo</p>
+              <p class="sub">Saco de ahí tus tecnologías, tu nivel y el formato, para que no marques veinte casillas.</p>
+              <div class="drop">
+                <div class="drop-row" data-on="2-2">
+                  <div class="ico"><svg><use href="#i-upload"/></svg></div>
+                  <div class="pick-text"><b>Suelta aquí tu currículum</b><p>PDF, DOCX o texto, hasta 10 MB</p></div>
+                  <div class="cta sm">Elegir</div>
+                </div>
+                <div class="drop-row scan" data-on="3-3"><p>Leyendo backend_cv.pdf</p><div class="bar"></div></div>
+                <div class="chips" data-on="4-4"><p>Senior</p><p>Python</p><p>FastAPI</p><p>Go</p><p>Kafka</p><p>PostgreSQL</p><p>Remoto</p><p>desde 5.000 $</p></div>
+              </div>
+            </div>
+            <div class="panel" data-on="5-6">
+              <p class="step">03 / 04</p>
+              <p class="ask">¿Desde dónde envío las candidaturas?</p>
+              <p class="sub">Conecta Telegram o el correo: adjuntaré tu CV y estaré atento a las respuestas.</p>
+              <div class="pick slim">
+                <div class="ico"><svg><use href="#i-send"/></svg></div>
+                <div class="pick-text"><b>Telegram</b><p>Mensajes a reclutadores y lectura de sus respuestas</p></div>
+                <div class="swap"><p data-on="0-5">Conectar</p><p class="ok" data-on="6-">Conectado</p></div>
+              </div>
+              <div class="pick slim">
+                <div class="ico"><svg><use href="#i-mail"/></svg></div>
+                <div class="pick-text"><b>Correo</b><p>Gmail, Yandex o tu servidor</p></div>
+                <div class="swap"><p class="ok" data-on="0-">Conectado</p></div>
+              </div>
+            </div>
+            <div class="panel" data-on="7-8">
+              <p class="step">04 / 04</p>
+              <p class="ask">Últimos detalles antes de empezar</p>
+              <p class="group">Enviar sin ti</p>
+              <div class="opts"><p>nota desde 7</p><p class="sel">nota desde 8</p><p>nota desde 9</p></div>
+              <p class="group">Límite diario</p>
+              <div class="opts"><p>hasta 3</p><p class="sel">hasta 6 candidaturas</p><p>hasta 10</p></div>
+              <div class="cta launch">Activar el piloto automático</div>
+            </div>
+            <div class="panel board" data-on="9-14">
+              <div class="pulse"><div class="pulse-main"><p class="pulse-title"><i class="live"></i>El piloto automático está en marcha en la barra de menús</p><div class="pulse-sub"><p>nota desde 8</p><div class="flip"><p data-on="0-9">1 de 6 hoy</p><p data-on="10-">2 de 6 hoy</p></div><p>2 elegidas de 14 nuevas</p><p>próxima revisión a las 11:08</p></div></div><div class="switch"><i></i></div></div>
+              <div class="turn">
+                <div data-on="0-9">
+                  <p class="label" data-n="1">Saldrán sin ti</p>
+                  <div class="row"><div class="mark mono">8</div><div class="row-main"><p class="row-title"><b>Northwind</b> — Go Developer</p><p class="row-sub">Remoto · jobs@northwind.example</p></div><div class="cta plain">Enviar</div></div>
+                  <p class="label">Enviado sin ti</p>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>PayFlow</b> — Senior Backend</p><p class="log-to">@payflow_hr</p><p class="time">10:41</p></div>
+                </div>
+                <div data-on="10-">
+                  <div class="calm"><b>Por ahora, nada más</b><p>Te aviso cuando respondan.</p></div>
+                  <p class="label">Enviado sin ti</p>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Northwind</b> — Go Developer</p><p class="log-to">jobs@northwind.example</p><p class="time">10:43</p></div>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>PayFlow</b> — Senior Backend</p><p class="log-to">@payflow_hr</p><p class="time">10:41</p></div>
+                </div>
+              </div>
+              <div class="cmd"><p>Suelta el enlace de una oferta o una regla («nada de cripto ni por debajo de 5.000 $»)…</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+            </div>
+            <div class="panel board on" data-on="15-">
+              <div class="pulse"><div class="pulse-main"><p class="pulse-title"><i class="live"></i>El piloto automático está en marcha en la barra de menús</p><div class="pulse-sub"><p>nota desde 8</p><p>1 de 6 hoy</p><p>1 elegida de 9 nuevas</p><p>próxima revisión a las 19:05</p></div></div><div class="switch"><i></i></div></div>
+              <p class="since">Mientras no estabas: 2 candidaturas enviadas, 1 respuesta, 3 ofertas fuertes.</p>
+              <p class="label" data-n="2">Te esperan</p>
+              <div class="row"><div class="mark ok"><svg><use href="#i-chat"/></svg></div><div class="row-main"><p class="row-title"><b>PayFlow ha respondido</b></p><p class="row-sub">Senior Backend · ¿Cuándo te viene bien hablar?</p></div><p class="time">18:40</p></div>
+              <div class="row"><div class="mark mono">8</div><div class="row-main"><p class="row-title"><b>Vandelay</b> — Staff Python</p><p class="row-sub">7.000 $ · Remoto · formulario en la web</p></div><div class="cta plain">Abrir</div></div>
+              <p class="label">Enviado sin ti</p>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Acme</b> — Backend Engineer</p><p class="log-to">hr@acme.example</p><p class="time">11:20</p></div>
+                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Globex</b> — Platform Engineer</p><p class="log-to">@globex_jobs</p><p class="time">ayer</p></div>
+              <div class="cmd"><p>Suelta el enlace de una oferta o una regla («nada de cripto ni por debajo de 5.000 $»)…</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="window">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Candidatura para Acme</span></div>
-        <div class="draft">
-          <h4>Mensaje al reclutador, en el idioma de la oferta</h4>
-          <p class="letter">Hi! I saw your Senior QA Engineer opening. In my current team I wrote 120 automated tests in Playwright and cut regression from two days to three hours. I work remotely from Valencia. My CV is attached, happy to have a call.</p>
-          <h4>Qué cambió en el CV</h4>
-          <ul class="diff"><li><b>Sube</b> 120 pruebas automáticas con Playwright</li><li><b>Sube</b> Pruebas de API en CI</li><li><b>Titular</b> Senior QA Engineer, Playwright y Python</li><li class="off"><b>Fuera</b> Maquetación de correos, 2019</li></ul>
-          <p class="row" aria-hidden="true"><span class="btn small">Copiar el texto</span><span class="btn small line">Abrir PDF</span></p>
-        </div>
-      </div>
     </div>
+    <div class="under"><p class="fine">Ejemplo con empresas inventadas.</p>
+      <button type="button" class="textual" id="again" hidden><span data-when="run">Parar</span><span data-when="done">Ver otra vez</span></button></div>
   </div>
 </section>
 
 <section id="how">
-  <div class="wrap">
-    <header class="title"><span class="badge">Cómo funciona</span><h2>Las primeras ofertas en un par de minutos</h2>
-      <p>Sin registro y sin entrar en Telegram. La clave del modelo y el currículum se pueden añadir después.</p></header>
-    <figure class="video">
-      <video src="../media/demo-es.mp4" poster="../media/demo-es.jpg" width="1320" height="860" controls muted playsinline preload="none"></video>
-      <figcaption>Grabación de la app. Las ofertas y el currículum son inventados.</figcaption>
-    </figure>
+  <div class="wrap split">
+    <header><h2>Se configura una vez</h2>
+      <p>Cuatro pasos. Después puedes cerrar la ventana.</p></header>
     <ol class="steps">
-      <li><svg><use href="#i-get"/></svg><h3>Descarga y abre</h3><p>Un solo archivo para Mac, Windows o Linux. No hay que crear una cuenta.</p></li>
-      <li><svg><use href="#i-seek"/></svg><h3>Di qué buscas</h3><p>Profesión, nivel, país y sueldo. Los canales se eligen solos y las ofertas empiezan a llegar enseguida.</p></li>
-      <li><svg><use href="#i-key"/></svg><h3>Conecta un modelo</h3><p>Pega una clave de DeepSeek, Gemini, Claude o ChatGPT. O usa un modelo en tu ordenador, sin clave y sin internet.</p></li>
-      <li><svg><use href="#i-cv"/></svg><h3>Sube tu currículum</h3><p>El PDF, DOCX o texto se reparte por campos. Revísalos y las notas pasan a ser personales.</p></li>
+      <li><h3>Modelo</h3>
+        <p>Lee las ofertas y escribe los mensajes. Si en el ordenador hay Claude Code o Codex, la app los encuentra: no hace falta clave, trabaja tu suscripción. También puedes pegar la clave de un servicio o ejecutar un modelo en tu equipo.</p>
+        <ul class="tags"><li class="sel">Claude Code</li><li>Codex CLI</li><li>Clave de un servicio</li><li>Ollama</li></ul></li>
+      <li><h3>Currículum</h3>
+        <p>Suelta un PDF, un DOCX o texto. La profesión, el nivel y las habilidades salen del archivo; solo queda revisarlos.</p>
+        <ul class="tags"><li>Senior Backend</li><li>Python</li><li>Go</li><li>Remoto</li><li>desde 5.000 $</li></ul></li>
+      <li><h3>Telegram o correo</h3>
+        <p>De aquí saldrán las candidaturas. Telegram necesita tus claves de my.telegram.org; el correo, una contraseña de aplicación. Con uno basta.</p></li>
+      <li><h3>Nota mínima y límite</h3>
+        <p>Desde qué nota escribe sin ti y cuántas candidaturas al día. El arranque con el ordenador ya viene activado; aquí mismo lo puedes apagar.</p>
+        <ul class="tags"><li>desde 7</li><li class="sel">desde 8 de 10</li><li>desde 9</li></ul>
+        <ul class="tags"><li>hasta 3</li><li class="sel">hasta 6 al día</li><li>hasta 10</li></ul></li>
     </ol>
   </div>
 </section>
 
-<section id="price" class="ruled">
-  <div class="wrap narrow">
-    <header class="title"><span class="badge">Precio</span><h2>Gratis durante la beta</h2>
-      <p>La app es nueva y ahora nos importa más saber dónde se equivoca.</p></header>
-    <div class="window plan">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Otklik, beta</span></div>
-      <div class="in">
-        <p class="sum"><b>$0</b> <span>sin tarjeta ni registro</span></p>
-        <ul class="ticks">
-          <li>Ofertas sin límite</li><li>97 canales y los tuyos</li><li>Nota con explicación</li><li>Un CV para cada oferta</li>
-          <li>Mensajes a reclutadores</li><li>31 profesiones y la tuya</li><li>Importación desde PDF y DOCX</li><li>Habilidades que te faltan</li><li>Formularios en webs</li><li>Respuestas de formularios guardadas</li>
-        </ul>
-        <div class="get" data-get>
-          <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Para Mac</a>
-          <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg><use href="#i-windows"/></svg>Para Windows</a>
-          <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Para Linux</a>
-        </div>
-        <p class="fine">El modelo se paga aparte: la clave es tuya y el dinero va directo al servicio según su tarifa. Gemini tiene un límite gratuito y un modelo en tu ordenador no cuesta nada.</p>
+<section class="band" id="days">
+  <div class="wrap">
+    <header class="title"><h2>Después va solo</h2>
+      <p>Así podrían ir tres días sin ti. Las empresas son inventadas, las reglas son reales.</p></header>
+    <div class="days">
+      <div class="daycol"><h3>Lunes</h3>
+        <ol>
+          <li><b class="t">10:38</b><p>Leídos 11 canales de backend de los últimos tres días.</p></li>
+          <li class="sent"><b class="t">10:41</b><p><b>PayFlow</b>, Senior Backend, 9 de 10. CV preparado y mensaje al reclutador por Telegram.</p></li>
+          <li class="sent"><b class="t">10:43</b><p><b>Northwind</b>, Go Developer, 8 de 10. Correo enviado con el CV.</p></li>
+          <li><b class="t">17:40</b><p><b>Umbrella</b>, 3 de 10. Saltó la regla «nada de cripto», así que no escribió.</p></li>
+        </ol></div>
+      <div class="daycol"><h3>Martes</h3>
+        <ol>
+          <li><b class="t">09:15</b><p>La oferta de Northwind salió en otro canal. No escribió por segunda vez.</p></li>
+          <li class="sent"><b class="t">12:30</b><p><b>Globex</b>, Platform Engineer, 8 de 10. Mensaje enviado por Telegram.</p></li>
+          <li><b class="t">15:05</b><p><b>Vandelay</b>, 8 de 10. Se solicita con un formulario en su web, te espera a ti.</p></li>
+          <li><b class="t">21:08</b><p><b>Northwind</b> ha dicho que no. Anotado, sin molestarte.</p></li>
+        </ol></div>
+      <div class="daycol"><h3>Miércoles</h3>
+        <ol>
+          <li class="sent"><b class="t">11:20</b><p><b>Acme</b>, Backend Engineer, 8 de 10. Correo enviado con el CV.</p></li>
+          <li><b class="t">14:50</b><p>Canales comprobados. Nada adecuado, ningún mensaje enviado.</p></li>
+          <li class="call"><b class="t">18:40</b><p><b>PayFlow</b> pregunta cuándo te viene bien hablar. Respuesta preparada y aviso para ti.</p></li>
+        </ol></div>
+    </div>
+    <p class="tally">Cuatro candidaturas, un rechazo, una notificación.</p>
+  </div>
+</section>
+
+<section id="call">
+  <div class="wrap split even">
+    <div class="shelf" role="img" aria-label="La notificación «PayFlow ha respondido» y el menú del icono de Otklik: estado del piloto automático, respuesta del reclutador, pausa, comprobación de canales y salida.">
+      <div class="menubar"><div class="tray"><svg><use href="#i-mark"/></svg><b class="on">1</b></div><div class="clock"><p class="on">Mié 18:40</p></div></div>
+      <div class="menu">
+        <p class="off">Piloto automático activo · 1 de 6 hoy</p><hr>
+        <p class="hot">PayFlow ha respondido</p>
+        <p>Abrir Otklik</p>
+        <p>Pausar</p>
+        <p>Revisar canales ahora</p><hr>
+        <p>Salir</p>
+      </div>
+      <div class="note">
+        <div class="note-mark"><svg><use href="#i-mark"/></svg></div>
+        <div><b>PayFlow ha respondido</b><p>Preguntan cuándo te viene bien hablar</p></div>
       </div>
     </div>
-    <dl class="facts">
-      <div><dt class="t-key">Sin cuenta</dt><dd>Los canales se leen por sus páginas públicas, tu cuenta de Telegram no interviene</dd></div>
-      <div><dt class="t-good">Todo se queda contigo</dt><dd>Ofertas, currículum y candidaturas están en tu ordenador, no tenemos servidor propio</dd></div>
-      <div><dt class="t-sent">Decides tú</dt><dd>Los mensajes los envías tú y los formularios salen tras tu revisión, salvo que actives el envío sin ella</dd></div>
+    <div>
+      <h2>Cuándo haces falta tú</h2>
+      <p class="intro">La ventana cerrada queda como icono en la barra de menús, o junto al reloj en Windows. Solo llega una notificación si hay motivo.</p>
+      <h3>Te llegará</h3>
+      <ul class="yes">
+        <li>Un reclutador hace una pregunta, te invita a una entrevista o manda una oferta.</li>
+        <li>Hay una oferta de 9 o 10 que el piloto automático no puede enviar solo. Dos al día como mucho.</li>
+        <li>Algo se ha roto: Telegram pide entrar de nuevo, el correo no acepta la contraseña, el modelo no responde.</li>
+      </ul>
+      <h3>No te llegará</h3>
+      <ul class="no">
+        <li>Rechazos y respuestas automáticas.</li>
+        <li>Informes de lo que se ha enviado.</li>
+        <li>Recordatorios para que entres.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="control">
+  <div class="wrap">
+    <header class="title mid"><h2>Mandas tú</h2>
+      <p>Las reglas se escriben con palabras. Una oferta que incumple alguna recibe como mucho un 3 de 10 y se queda sin candidatura.</p></header>
+    <div class="rules" role="img" aria-label="Un campo para reglas y ejemplos: nada de cripto, solo remoto, nada por debajo de 5.000 $, sin guardias de noche.">
+      <div class="cmd big"><p>sin guardias de noche</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+      <div class="said"><p>nada de cripto</p><p>solo remoto</p><p>nada por debajo de 5.000 $</p></div>
+    </div>
+    <dl class="knobs">
+      <div><dt>Nota mínima</dt><dd>Sin ti solo sale lo que llega a tu nota o la supera. Va de 7 a 10 y empieza en 8.</dd></div>
+      <div><dt>Límite diario</dt><dd>Al principio 6 candidaturas; el piloto automático nunca envía más de 20. En Telegram, como mucho 10 a desconocidos.</dd></div>
+      <div><dt>Pausa</dt><dd>Un interruptor en Inicio o en la barra de menús. Las ofertas siguen llegando, el envío se detiene.</dd></div>
+      <div><dt>CV a partir de tu currículum</dt><dd>Cambian el orden y el énfasis. Las cifras y los nombres de tecnologías se comparan con tu currículum. La redacción es del modelo, así que revisa los primeros CV.</dd></div>
     </dl>
+    <p class="aside">¿No quieres que escriba solo? Apaga el piloto automático: el mensaje y el CV estarán listos, y el envío queda en tus manos, con un botón.</p>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap split">
+    <header><h2>Qué se queda contigo y&nbsp;qué sale</h2>
+      <p>El currículum, las ofertas, los mensajes, los CV y la sesión de Telegram están en tu ordenador. La clave del modelo, la de Telegram y la contraseña del correo las guarda el sistema, donde el resto de tus contraseñas.</p>
+      <p>No tenemos servidor. No vemos quién eres ni a quién escribes.</p></header>
+    <dl class="flows">
+      <div><dt>Al modelo que elegiste</dt><dd>El texto de las ofertas, el currículum sin teléfono ni correo, las respuestas de los reclutadores. Al importar lee el archivo entero. Si el modelo está en tu ordenador, no sale nada.</dd></div>
+      <div><dt>Al reclutador</dt><dd>Un mensaje y el CV desde tu cuenta de Telegram o tu correo.</dd></div>
+      <div><dt>A la web de la empresa</dt><dd>Las respuestas del formulario, si lo rellenas con la app. Para eso el modelo recibe también tu teléfono y tu correo.</dd></div>
+      <div><dt>A Telegram y al servicio de correo</dt><dd>Lo mismo que en una conversación normal. Solo se abren los chats con quienes escribiste. En el correo, las respuestas se buscan por la dirección del reclutador, por el dominio o por el nombre de la empresa, así que el modelo puede leer también un correo de esa empresa, o que la mencione, sin relación con tu candidatura. Se apaga en Ajustes: «Envío automático», «Más opciones», «Seguir las respuestas».</dd></div>
+      <div><dt>A otros programas</dt><dd>Solo si conectas Otklik con ellos. Entonces Claude, Cursor u otro programa verá las ofertas, los borradores, tu búsqueda y tu currículum con el teléfono y el correo.</dd></div>
+      <div><dt>GitHub</dt><dd>Una pregunta: si hay una versión nueva. De ti solo ve tu dirección de red.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <header class="title"><h2>Mejor saberlo desde el principio</h2></header>
+    <div class="truths">
+      <div><h3>El ordenador tiene que estar encendido</h3><p>Cierras el portátil y la búsqueda espera. Lo abres y la app sigue leyendo los canales donde se quedó.</p></div>
+      <div><h3>Telegram necesita tus propias claves</h3><p>Se consiguen gratis en my.telegram.org, un par por número. Los pasos están en la app y en la <a href="guide/#telegram">guía</a>.</p></div>
+      <div><h3>Telegram puede limitar tu cuenta</h3><p>Por escribir a desconocidos a veces te impide escribir primero, y por envíos masivos bloquea. Por eso los límites son bajos. El riesgo es menor, pero no es cero. Con el correo es más tranquilo.</p></div>
+      <div><h3>Los formularios los terminas tú</h3><p>El piloto automático escribe donde hay un Telegram o un correo. La app puede rellenar un formulario en una ventana aparte de Chrome; tú lo revisas y lo envías.</p></div>
+      <div><h3>LinkedIn, bajo tu responsabilidad</h3><p>Easy Apply está apagado al principio. Las normas de LinkedIn prohíben los programas que actúan por una persona, y pueden cerrar tu cuenta.</p></div>
+      <div><h3>El modelo se equivoca</h3><p>Con el piloto automático ves el mensaje cuando ya ha salido. Si prefieres leerlo antes, deja el envío con un botón.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap price">
+    <p class="zero">$0</p>
+    <div>
+      <h2>Gratis durante la beta</h2>
+      <p>Sin tarjeta ni registro. La app es nueva y ahora nos importa más saber dónde falla.</p>
+      <h3>El modelo va aparte, a tu elección</h3>
+      <dl class="pay">
+        <div><dt>Suscripción a Claude o ChatGPT</dt><dd>Con Claude Code o Codex. Se gasta el límite de la suscripción, sin pagar nada más.</dd></div>
+        <div><dt>Clave de un servicio</dt><dd>Le pagas directamente según su tarifa. Gemini tiene un límite gratuito.</dd></div>
+        <div><dt>Modelo en tu ordenador</dt><dd>Gratis y sin internet, pero más lento y con más errores.</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap narrow">
-    <header class="title"><span class="badge">Preguntas</span><h2>Lo que se suele preguntar</h2></header>
+    <h2>Preguntas</h2>
     <div class="faq">
-      <details><summary>¿De dónde salen las ofertas?</summary><p>De canales públicos de Telegram. El catálogo tiene 97: 21 en inglés y 76 en ruso, en español todavía no hay. Todos están revisados: siguen activos y más de la mitad de lo que publican son ofertas. Solo se activan los de tu profesión. Puedes añadir cualquier otro canal público por su nombre.</p></details>
-      <details><summary>¿Hay que entrar en Telegram?</summary><p>No. La app lee páginas como t.me/s/canal, que cualquiera puede abrir en el navegador. No ve canales ni chats privados.</p></details>
-      <details><summary>¿En qué idiomas funciona la app?</summary><p>En español, inglés, ruso, ucraniano y alemán. Empieza en el idioma de tu ordenador y puedes cambiarlo en los ajustes. En ese idioma el modelo explica la nota, y al reclutador le escribe en el idioma de la oferta. El CV se puede crear en cualquiera de los cinco.</p></details>
-      <details><summary>¿La app envía candidaturas por su cuenta?</summary><p>Los mensajes a reclutadores, no: copias el texto, abres el chat, adjuntas el PDF y pulsas «Ya me presenté». Los formularios de las webs se rellenan en una ventana de Chrome y la app se detiene: revisas las respuestas y pulsas «Enviar la candidatura». En la pantalla «Formularios» puedes activar el envío sin revisión; al principio está apagado. Incluso así, una web desconocida, un captcha o una pregunta sin respuesta detienen el formulario, que te espera.</p></details>
-      <details><summary>¿La app rellena Easy Apply en LinkedIn?</summary><p>Sí, si lo permites en la pantalla «Formularios»: al principio está apagado. Ten en cuenta el riesgo: las normas de LinkedIn prohíben los programas que actúan por una persona, y pueden limitar o cerrar tu cuenta. La app no te protege de eso. En LinkedIn entras tú, los campos se rellenan sin prisa, hay una pausa de varios minutos entre candidaturas y no más de 15 al día. En hh.ru y Habr Career la app no rellena formularios.</p></details>
-      <details><summary>¿Adónde van mis datos?</summary><p>La base de datos, tu currículum y los borradores están en tu ordenador. Cuando conectas un modelo con clave, el servicio que elegiste recibe los textos de las ofertas y tu experiencia: sin eso el modelo no puede compararlos. El teléfono y el correo no se envían al valorar. Hay dos excepciones. Al importar un archivo, el modelo lee el currículum entero para repartirlo por campos. Al rellenar un formulario, recibe tu perfil y tu currículum con el teléfono y el correo, y la candidatura terminada va a la web de la empresa. Si el modelo funciona en tu ordenador, no se envía nada a ningún servicio de modelos y solo reciben tus datos las webs donde te presentas. Además, varias veces al día la app pregunta a GitHub si hay una versión nueva: esa petición no dice nada de ti salvo tu dirección de red.</p></details>
-      <details><summary>¿Qué modelo elijo?</summary><p>Si no lo tienes claro, empieza con Gemini: tiene un límite gratuito y no pide tarjeta. Eso sí, en el plan gratuito Google puede usar tus peticiones para mejorar sus productos. Si Gemini no está disponible en tu país, usa DeepSeek: es barato y hay que recargar el saldo antes. Si tu currículum no debe salir del ordenador, usa un modelo local: es gratis, pero más lento y se equivoca más. <a href="guide/#model">Cómo conectarlo</a>.</p></details>
-      <details><summary>¿Se puede usar sin modelo?</summary><p>Sí. Las ofertas se eligen por palabras y muestran puesto, empresa, sueldo y contacto si aparecen. Las notas, los mensajes, los CV a medida y el relleno de formularios necesitan un modelo.</p></details>
-      <details><summary>¿Puedo buscar trabajo en dos direcciones a la vez?</summary><p>Sí. Crea un segundo perfil: tendrá su propio currículum, búsqueda, ofertas y candidaturas. Los perfiles se cambian a la izquierda, bajo el nombre de la app. <a href="guide/#profiles">Cómo hacerlo</a>.</p></details>
-      <details><summary>¿Para qué profesiones sirve?</summary><p>El catálogo tiene 31 profesiones: desarrollo, pruebas, infraestructura, datos e IA, analítica, producto, diseño, marketing, redacción, ventas, selección y soporte. Si falta la tuya, escríbela. Lo mejor cubierto es IT: para otras profesiones hay muchas menos ofertas en inglés.</p></details>
-      <details><summary>¿Por qué mi Mac no deja abrir la app?</summary><p>La beta todavía no está firmada con un certificado de Apple, por eso macOS pide confirmar la apertura. Se hace una vez: Ajustes del Sistema, «Privacidad y seguridad», botón «Abrir igualmente». <a href="guide/#mac">Paso a paso</a>.</p></details>
-      <details><summary>¿Por qué avisa Windows al instalar?</summary><p>La beta no está firmada con un certificado, por eso SmartScreen muestra una ventana azul. Pulsa «Más información» y después «Ejecutar de todas formas». <a href="guide/#windows">Paso a paso</a>.</p></details>
+      <details><summary>¿La app envía candidaturas por su cuenta?</summary><p>Sí, si el piloto automático está activo. Escribe cuando la oferta tiene el Telegram o el correo del reclutador, la nota llega a tu mínimo y queda límite para hoy. Sin piloto automático la app prepara el mensaje y el CV, y los envías tú con un botón. Las respuestas a los reclutadores solo las propone: siempre las envías tú.</p></details>
+      <details><summary>¿Hay que entrar en Telegram?</summary><p>Para buscar, no: los canales se leen por las páginas de t.me, abiertas a cualquiera en el navegador. Para escribir a los reclutadores por Telegram, sí, con tus propias claves de my.telegram.org. Una vez dentro, los canales sin esa página también se leen desde tu cuenta. Si no quieres entrar, conecta solo el correo. Las ofertas con contacto en Telegram quedarán para ti.</p></details>
+      <details><summary>¿Qué verá el reclutador?</summary><p>Un mensaje normal tuyo y un PDF con el CV. No lleva la firma de la app. Suele incluir el enlace al anuncio, para que se entienda a qué te presentas.</p></details>
+      <details><summary>¿Escribirá dos veces a la misma persona?</summary><p>Por su cuenta, no. Una oferta publicada en varios canales cuenta como una. Si el mismo reclutador o la misma empresa tienen otra, el piloto automático no la toca: te espera en Inicio con la fecha en que les escribiste.</p></details>
+      <details><summary>¿Adónde van mis datos?</summary><p>Todo se guarda en tu ordenador. El texto de las ofertas, el currículum sin teléfono ni correo y las respuestas de los reclutadores van al modelo que elegiste: sin eso no puede comparar ni escribir. El mensaje y el CV van al reclutador. Hay dos excepciones: al importar, el modelo lee el archivo entero, y para un formulario necesita también el teléfono y el correo. Si el modelo está en tu ordenador, ningún servicio recibe nada. Más en el apartado de <a href="#privacy">privacidad</a>.</p></details>
+      <details><summary>¿Qué modelo elijo?</summary><p>Si tienes Claude Code o Codex, úsalos: no hace falta clave, trabaja tu suscripción a Claude Pro, Max o ChatGPT. ¿Sin suscripción? Empieza con Gemini: tiene un límite gratuito y no pide tarjeta, pero en el plan gratuito Google puede usar tus peticiones para mejorar sus productos. Si Gemini no está en tu país, prueba DeepSeek: es barato y el saldo se recarga por adelantado. Si tu currículum no debe salir del ordenador, ejecuta el modelo en él. <a href="guide/#model">Cómo conectarlo</a>.</p></details>
+      <details><summary>¿Se puede usar sin modelo?</summary><p>Buscar sí: las ofertas se eligen por palabras, con sueldo y contacto si aparecen. Sin modelo no hay notas, mensajes, CV a medida ni piloto automático.</p></details>
+      <details><summary>¿De dónde salen las ofertas?</summary><p>De canales públicos de Telegram. El catálogo tiene 97: 76 en ruso y 21 en inglés. Todos están comprobados: siguen activos y más de la mitad de sus mensajes son ofertas. Solo se activan los de tu profesión; para backend son 11 en inglés. Puedes añadir tus canales.</p></details>
+      <details><summary>¿Para qué profesiones sirve?</summary><p>El catálogo tiene 31 profesiones: desarrollo, pruebas, infraestructura, datos e IA, análisis, producto, diseño, marketing, textos, ventas, selección y soporte. Si falta la tuya, escríbela con tus palabras. Las de tecnología son las mejor cubiertas. Hay 56 países en los ajustes: la app marca si contratan desde el tuyo.</p></details>
+      <details><summary>¿En qué idiomas funciona?</summary><p>La app habla español, inglés, alemán, ucraniano y ruso. El mensaje al reclutador se escribe en el idioma de la oferta, y el CV se queda en el idioma de tu currículum.</p></details>
+      <details><summary>¿Puedo buscar dos tipos de trabajo?</summary><p>Sí. Crea un segundo perfil con su currículum, sus reglas, sus ofertas y sus candidaturas. Funciona el perfil que está abierto. <a href="guide/#profiles">Cómo se hace</a>.</p></details>
+      <details><summary>¿Por qué mi Mac no deja abrir la app?</summary><p>La beta todavía no está firmada con un certificado de Apple, por eso macOS pide confirmar la apertura: Ajustes del Sistema, «Privacidad y seguridad», botón «Abrir igualmente». <a href="guide/#mac">Paso a paso</a>.</p></details>
+      <details><summary>¿Por qué avisa Windows al instalar?</summary><p>La beta no está firmada con un certificado, por eso SmartScreen muestra un aviso. Pulsa «Más información» y después «Ejecutar de todas formas». <a href="guide/#windows">Paso a paso</a>.</p></details>
     </div>
   </div>
 </section>
 
 <section class="last" id="download">
   <div class="wrap">
-    <h2>Mira lo que ha salido hoy</h2>
-    <p>Descárgala, elige tu profesión y en un minuto verás ofertas recientes de los canales.</p>
+    <h2>Configúralo una vez y cierra la ventana</h2>
+    <p>Cuando respondan, Otklik te avisa.</p>
     <div class="get" data-get>
-      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg><use href="#i-apple"/></svg>Descargar para Mac</a>
-      <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg><use href="#i-windows"/></svg>Descargar para Windows</a>
-      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg><use href="#i-linux"/></svg>Descargar para Linux</a>
+      <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Descargar para Mac</a>
+      <a class="btn" data-os="windows" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe"><svg aria-hidden="true"><use href="#i-windows"/></svg>Descargar para Windows</a>
+      <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Descargar para Linux</a>
     </div>
-    <p class="fine"><span>macOS 12 o posterior, Apple Silicon</span> <span>Windows 10 y 11, x64</span> <span>Linux x86-64: deb o <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
-    <p class="fine"><a href="guide/">Cómo instalarla y abrirla por primera vez</a></p>
+    <div class="phone" hidden><p>Otklik se instala en un ordenador.</p><button type="button" class="btn" data-share>Enviarme el enlace</button><button type="button" class="btn" data-copy><span>Copiar el enlace</span><span role="status">Enlace copiado</span></button><p class="fine" data-here></p></div>
+    <p class="fine needs"><span>macOS 12 o posterior, Apple Silicon</span> <span>Windows 10 y 11, x64</span> <span>Linux x86-64: deb o <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a></span></p>
+    <p class="fine"><a href="guide/">Cómo instalar y configurar</a></p>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div><a class="brand" href="./"><img src="../mark.svg" width="28" height="28" alt=""><b>Otklik</b></a>
-      <p>Ofertas de Telegram valoradas según tu currículum. Para Mac, Windows y Linux.</p></div>
-    <nav aria-label="App"><h2>App</h2><a href="#features">Funciones</a><a href="#how">Cómo funciona</a><a href="#price">Precio</a><a href="guide/">Guía</a></nav>
+    <div><a class="brand" href="./"><img src="../mark.svg" width="26" height="26" alt=""><b>Otklik</b></a>
+      <p>Busca trabajo en segundo plano mientras tú haces tu vida. Para Mac, Windows y Linux.</p></div>
+    <nav aria-label="App"><h2>App</h2><a href="#how">Cómo funciona</a><a href="#privacy">Privacidad</a><a href="#price">Precio</a><a href="guide/">Guía</a></nav>
     <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
     <p class="legal">© 2026 Otklik. Sin relación con Telegram, LinkedIn ni con los servicios cuyos modelos puedes conectar.</p>
   </div>

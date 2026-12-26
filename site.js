@@ -1,80 +1,93 @@
-// Журнал на первом экране и выбор кнопки под систему посетителя. Без скрипта страница полностью рабочая.
-const RUNS = [
-  { state: "Тестировщик, удалённо из Грузии", steps: [
-    ["Каналы", "sent", "Читаю открытые каналы про тестирование", "31 канал"],
-    ["Отбор", "", "Подходят по словам, повторы склеены", "41 вакансия"],
-    ["Оценка", "key", "Acme, Senior QA Engineer: 8 из 10", "Playwright есть"],
-    ["Оценка", "key", "Globex, инженер по тестированию: 7 из 10", "гибрид, Тбилиси"],
-    ["Оценка", "bad", "Initech, QA Automation: 3 из 10", "нужна Java"],
-    ["Страна", "good", "Acme берёт на работу из Грузии", "удалённо"],
-    ["CV", "tech", "Ставлю вперёд Playwright и проверку API", "1 страница"],
-    ["Текст", "sent", "Пишу рекрутеру Acme", "черновик"],
-    ["Ждёт", "good", "Прочитай, поправь и отправь", ""]] },
-  { state: "Frontend-разработчик, Казахстан", steps: [
-    ["Каналы", "sent", "Читаю открытые каналы про фронтенд", "32 канала"],
-    ["Отбор", "", "Подходят по словам, повторы склеены", "57 вакансий"],
-    ["Оценка", "key", "Umbrella, Frontend Developer: 9 из 10", "React, TypeScript"],
-    ["Оценка", "bad", "Hooli, Fullstack: 4 из 10", "половина задач на PHP"],
-    ["Оценка", "key", "Acme, Senior Frontend: 7 из 10", "просят Next.js"],
-    ["Страна", "good", "Umbrella берёт на работу из Казахстана", "от 1 200 000 ₸"],
-    ["CV", "tech", "Ставлю вперёд дизайн-систему и скорость загрузки", "1 страница"],
-    ["Текст", "sent", "Пишу рекрутеру Umbrella", "черновик"],
-    ["Ждёт", "good", "Прочитай, поправь и отправь", ""]] },
-  { state: "Product manager, с переездом", steps: [
-    ["Каналы", "sent", "Читаю открытые каналы про продукт", "27 каналов"],
-    ["Отбор", "", "Подходят по словам, повторы склеены", "22 вакансии"],
-    ["Оценка", "key", "Globex, Product Manager: 8 из 10", "B2B, рост"],
-    ["Оценка", "bad", "Initech, Project Manager: 2 из 10", "это не продукт"],
-    ["Оценка", "key", "Hooli, Senior PM: 6 из 10", "просят опыт в финтехе"],
-    ["Страна", "good", "Globex помогает с переездом", "Кипр"],
-    ["CV", "tech", "Ставлю вперёд запуск тарифов и онбординг", "1 страница"],
-    ["Текст", "sent", "Пишу рекрутеру Globex", "черновик"],
-    ["Ждёт", "good", "Прочитай, поправь и отправь", ""]] },
-];
-const run = document.getElementById("run");
-if (run) {
-  const list = run.querySelector("ol"), [word, title] = run.querySelector(".state").children;
-  const line = ([tag, tone, text, fact]) => {
-    const li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span"), em = document.createElement("em");
-    b.textContent = tag; s.textContent = text; em.textContent = fact;
-    if (tone) b.className = `t-${tone}`;
-    li.append(b, s, em);
-    return li;
+// Сцена на первом экране, кнопка под систему посетителя и предложение сменить язык. Один файл на все языки:
+// слова живут в разметке. Без скрипта страница полностью рабочая, а сцена показывает последний кадр.
+
+// ---------- сцена ----------
+// Сколько стоит каждый кадр, мс. Кто в каком кадре виден, записано у элементов в data-on: «3-8» или «0-10,15-».
+const BEATS = [1500, 700, 900, 1100, 1900, 1100, 1300, 1700, 500, 1500, 2600, 1500, 1500, 1500, 3000, 0];
+const LAST = BEATS.length - 1;
+const desk = document.getElementById("desk"), again = document.getElementById("again");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+if (desk && again && !still.matches) {
+  const win = desk.querySelector(".win"), tray = desk.querySelector(".tray");
+  const actors = [...desk.querySelectorAll("[data-on]")].map(el => [el, el.dataset.on.split(",").map(r => {
+    const [from, to] = r.split("-");
+    return [Number(from), to === "" ? Infinity : Number(to ?? from)];
+  })]);
+  let at = LAST, timer = 0, seen = false, started = false, fresh = true;
+  const show = (n) => {
+    at = n;
+    desk.dataset.at = n;
+    for (const [el, ranges] of actors) {
+      el.classList.toggle("on", ranges.some(([a, b]) => n >= a && n <= b));
+      el.classList.toggle("past", n > ranges.at(-1)[1]);
+    }
+    again.className = `textual ${n === LAST ? "done" : "run"}`;
   };
-  const done = () => { word.textContent = "Готово"; word.className = "t-good"; };
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let n = 0, i = 0, timer = 0, seen = false;
-  const show = () => { title.textContent = RUNS[n].state; list.replaceChildren(...RUNS[n].steps.map(line)); done(); };
-  const tick = () => {
+  // Окно уходит ровно в свой значок: где он, зависит от ширины экрана
+  const aim = () => {
+    const box = desk.getBoundingClientRect(), t = tray.getBoundingClientRect();
+    win.style.transformOrigin = `${t.left - box.left - win.offsetLeft + 8}px ${t.top - box.top - win.offsetTop + 8}px`;
+  };
+  const step = () => {
+    clearTimeout(timer);
     timer = 0;
-    if (!seen || document.hidden || still.matches) return;
-    const { state, steps } = RUNS[n];
-    if (i === 0) { list.replaceChildren(); title.textContent = state; word.textContent = "Идёт"; word.className = "t-key"; }
-    if (i < steps.length) {
-      list.append(line(steps[i++]));
-      if (i === steps.length) done();
-      timer = setTimeout(tick, i === steps.length ? 5200 : 620);
-    } else { i = 0; n = (n + 1) % RUNS.length; tick(); }
+    if (at === LAST || !seen || document.hidden) return;
+    timer = setTimeout(() => { show(at + 1); step(); }, BEATS[at]);
   };
-  show();
-  const wake = () => { if (!timer) tick(); };
-  if (!still.matches) {
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }, { threshold: .25 }).observe(run);
-    document.addEventListener("visibilitychange", wake);
-  }
+  const play = () => { started = true; again.hidden = false; aim(); show(0); step(); };
+  addEventListener("resize", aim);
+  document.addEventListener("visibilitychange", step);
+  again.addEventListener("click", () => { if (at === LAST) { seen = true; play(); } else { show(LAST); step(); } });
+  // Пока сцена почти за краем экрана, в ней последний кадр: иначе из-под края выглядывало бы пустое окно.
+  // Видна сразу при открытии — к первому кадру без перехода: последний мелькнул бы.
+  new IntersectionObserver(([e]) => {
+    seen = e.intersectionRatio >= .4;
+    if (seen && !started) {
+      desk.classList.toggle("cut", fresh);
+      play();
+      requestAnimationFrame(() => requestAnimationFrame(() => desk.classList.remove("cut")));
+    } else step();
+    fresh = false;
+  }, { threshold: .4 }).observe(desk);
+  still.addEventListener("change", () => { if (still.matches) { show(LAST); step(); again.hidden = true; } });
 }
 
-// --- дальше без перевода ---
-// Кнопка под систему посетителя — первой, остальные становятся второстепенными.
+// ---------- скачивание ----------
+// Кнопка под систему посетителя — первой, остальные становятся ссылками рядом. На телефоне ставить нечего: главной становится
+// кнопка «отправить ссылку себе».
 const agent = navigator.userAgent;
-const os = /Android|iPhone|iPad/.test(agent) ? "" : /Windows/.test(agent) ? "windows" : /Linux/.test(agent) ? "linux" : /Mac/.test(agent) ? "mac" : "";
+const phone = /Android|iPhone|iPad|iPod/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1);
+const os = phone ? "" : /Windows/.test(agent) ? "windows" : /Linux/.test(agent) ? "linux" : /Mac/.test(agent) ? "mac" : "";
 if (os) {
+  document.documentElement.classList.add("os");
   for (const box of document.querySelectorAll("[data-get]")) {
     box.prepend(box.querySelector(`[data-os=${os}]`));
     for (const other of box.querySelectorAll(`[data-os]:not([data-os=${os}])`)) other.classList.add("line");
   }
 }
+if (phone) {
+  document.documentElement.classList.add("os");
+  for (const link of document.querySelectorAll("[data-get] .btn")) link.classList.add("line");
+  for (const row of document.querySelectorAll(".phone")) {
+    row.hidden = false;
+    row.parentElement.querySelector("[data-get]").before(row);
+    const send = row.querySelector("[data-share]"), copy = row.querySelector("[data-copy]"), text = row.querySelector("[data-here]");
+    const url = location.href.split("#")[0];
+    if (navigator.share) {
+      copy.remove(); text.remove();
+      send.addEventListener("click", () => navigator.share({ title: document.title, url }).catch(() => { /* передумал */ }));
+    } else {  // встроенный просмотр в приложениях: делиться не умеет, а копировать иногда не даёт, поэтому адрес виден и текстом
+      send.remove();
+      text.textContent = url.replace(/^https?:\/\//, "");
+      copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(url); copy.classList.add("done"); } catch { getSelection().selectAllChildren(text); }
+      });
+    }
+  }
+}
 
+// ---------- язык ----------
 // Страница на другом языке, чем браузер: предлагаем его язык один раз, сами никуда не уводим.
 const OFFER = {
   ru: ["Эта страница есть на русском", "Открыть", "Закрыть"],
