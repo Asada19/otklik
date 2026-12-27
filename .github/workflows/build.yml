@@ -164,6 +164,7 @@ jobs:
       - if: runner.os != 'macOS'
         name: Поставить, открыть окно, собрать вакансии
         run: |
+          export RUNNER_TRACKING_ID=  # иначе при отмене запуска GitHub напишет в открытый журнал имена оставшихся программ
           cd src
           exec > ../logs/build-$RUNNER_OS-6-window.log 2>&1
           if [ "$RUNNER_OS" = Linux ]; then
@@ -176,6 +177,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         run: |
+          export RUNNER_TRACKING_ID=
           cd src
           exec > ../logs/build-$RUNNER_OS-7-update.log 2>&1
           uv run python scripts/release.py collect
