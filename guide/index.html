@@ -192,7 +192,7 @@
     <p>Every half hour the app reads new posts, scores them, puts together a message and a CV and sends them if all of this is true:</p>
     <ul>
       <li>the score is at or above your threshold, 8 out of 10 at first;</li>
-      <li>the job comes from a Telegram channel: autopilot doesn’t write about jobs found on LinkedIn or Hacker News;</li>
+      <li>the job comes from a Telegram channel or a link you pasted: autopilot doesn’t write about jobs found on LinkedIn or Hacker News;</li>
       <li>the job has the recruiter’s Telegram or email, and you’ve connected that channel;</li>
       <li>nothing is missing from the message: no question in the post is left unanswered;</li>
       <li>the daily limit isn’t used up: it’s 6 applications at first, you can set it to 20 at most, and on Telegram no more than 10 go to people you don’t know.</li>
@@ -216,7 +216,7 @@
     <p>They arrive in four cases:</p>
     <ul>
       <li>a recruiter replied with something real: a question, an interview, an offer;</li>
-      <li>there’s a job scored 9 or 10 out of 10 that autopilot won’t send by itself, twice a day at most;</li>
+      <li>there’s a job scored 9 or 10 out of 10 that autopilot won’t apply to by itself, twice a day at most;</li>
       <li>autopilot stopped: Telegram asks you to log in again, the mailbox rejected the password, the password storage didn’t open, the model doesn’t respond or its balance has run out, once a day at most for each reason;</li>
       <li>you close the window for the first time: the notification reminds you where the icon is.</li>
     </ul>
@@ -225,7 +225,7 @@
 
     <h2 id="autostart">Start with the computer</h2>
     <p>At the last step of the first launch it’s already on, and you can turn it off there. Later you change it in Settings, under “Running in the background”. The app starts with your computer and lives in its icon, with no window. On a Mac, drag it to Applications first: it can’t start by itself from the DMG.</p>
-    <p>In the same place there’s “Stay awake while plugged in”, off at first: while autopilot is working, a plugged-in computer won’t go to sleep by itself, but a laptop with its lid closed usually does anyway.</p>
+    <p>In the same place there’s “Stay awake while plugged in”, off at first: while autopilot is working, a plugged-in computer won’t go to sleep by itself, but a laptop with its lid closed usually does anyway. On Linux, not every desktop has this switch.</p>
 
     <h2 id="pro">Pro mode</h2>
     <p>The switch is at the top of the window. In Simple mode Home is all you need. Pro adds two sections: “Jobs”, the full list with scores and reasons, and “Forms”.</p>
@@ -242,7 +242,7 @@
 
     <!--sites--><h2 id="linkedin">LinkedIn</h2>
     <p>On the “Sources” tab there is a switch called “Search LinkedIn too”, off at first. Turn it on, and every three hours the app looks for new jobs in your profession: remote ones worldwide and those in your country. From there they are handled like jobs from channels: a score, a message and a CV.</p>
-    <p>You don’t need to sign in to LinkedIn: the app looks at pages open to everyone, and your account is not involved. But LinkedIn’s rules forbid programs from collecting jobs even this way, so it’s up to you whether to turn it on. If LinkedIn asks to wait, the app pauses for a few hours and carries on by itself.</p>
+    <p>You don’t need to sign in to LinkedIn: the app looks at pages open to everyone, and your account is not involved. But LinkedIn’s rules forbid programs from collecting jobs even this way, so it’s up to you whether to turn it on. If LinkedIn asks it to wait, the app pauses for a few hours and carries on by itself.</p>
     <p>These jobs rarely include a recruiter’s contact: people usually apply on the company’s website or on LinkedIn itself. The app prepares the message and the CV, and you send them.</p>
 
     <h2 id="hackernews">Hacker News</h2>
@@ -253,7 +253,7 @@
     <p>Channels are matched to your profession. You’ll find them in Settings, on the “Sources” tab, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
 
     <!--/sources--><h2 id="profiles">Several profiles</h2>
-    <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, daily limits, LinkedIn login and LinkedIn search are shared.</p>
+    <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, daily limits, LinkedIn login and the search switches for LinkedIn and Hacker News are shared.</p>
     <ol>
       <li>Open “Profile”, the “All profiles” tab.</li>
       <li>Type a name and click “Copy of this profile” or “Empty profile”. A copy takes the resume, search, rules and your channels, but collects jobs from scratch.</li>
@@ -268,8 +268,8 @@
     <h2 id="update">Updates</h2>
     <p>When a new version is out, an “Update to…” button with its number appears in the top bar. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About the app”.</p>
     <p>After an update your Mac may ask for the keychain password: to the system this is a new program that wants to read your key. Enter your computer password and click “Always Allow”.</p>
-    <p>The button has been there since version 0.5.0. If yours is older, download the latest version from the site and install it over the old one.</p>
-    <p>Before version 1.1 the app was called Otklik. It’s the same program, and your data and settings are still there after the update.</p>
+    <p>The button has been there since version 0.5.0. If yours is older, download the latest version from the site and install it.</p>
+    <p>Before version 1.1 the app was called Otklik. It’s the same program, and your data and settings are still there after the update. If you install Daymoon by hand, on a Mac and with the AppImage it lands next to the old program instead of replacing it: quit Otklik and delete it first. Your data stays.</p>
 
     <h2 id="data">Where your data is</h2>
     <ul>
