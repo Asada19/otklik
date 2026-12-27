@@ -1,7 +1,10 @@
 # Скачать то, что лежит на сайте, поставить на чистую машину, открыть и снять экран.
 # Запуск вручную после каждой новой версии: gh workflow run check.yml
 name: check
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: "С какой вышедшей версии проверить обновление, например v1.1.0 (пусто — с предыдущей)", default: "" }
 permissions:
   contents: read
 env:
@@ -10,7 +13,7 @@ jobs:
   pages:  # переводы полные, страницы на других языках собраны из нынешних русских, почта CONTACT вписана в config.js
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 i18n/build.py && git diff --exit-code
       - name: Старые адреса ведут на новый домен
         run: |  # их открывают вышедшие версии до 1.1.0 включительно и ссылки, которыми уже поделились
@@ -48,7 +51,7 @@ jobs:
           pgrep -fl jobhunt-core
           cat ~/Library/Application\ Support/JobHuntDesktop/app.log
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: mac, path: shots }
   linux:
     runs-on: ubuntu-24.04
@@ -70,7 +73,7 @@ jobs:
           import -window root shots/appimage.png
           pgrep -fl jobhunt-core
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: linux, path: shots }
   windows:
     runs-on: windows-latest
@@ -94,8 +97,21 @@ jobs:
           Get-Process jobhunt-core
           Get-Content "$env:LOCALAPPDATA\JobHuntDesktop\app.log" -Encoding utf8
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: windows, path: shots }
+  update:  # вышедшая раньше версия обновляется сама, по тем же открытым ссылкам, что и у людей
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-22.04, windows-latest, macos-15] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb dbus-x11
+      - env: { GH_TOKEN: "${{ github.token }}", FROM: "${{ inputs.from }}", PYTHONUTF8: "1" }
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a dbus-run-session -- python3' || runner.os == 'Windows' && 'python' || 'python3' }} .github/update_check.py "$FROM"
   server:  # команды берём с открытой страницы server/ как есть. Ни ключей, ни данных: на все вопросы настройки отвечает Enter
     strategy:
       fail-fast: false
