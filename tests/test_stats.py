@@ -22,6 +22,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = re.search(r'SITE = "([^"]*)"', (ROOT / "config.js").read_text(encoding="utf-8"))[1]
 LANGS = ("", "ru/", "uk/", "es/", "de/")
 # что может быть в событии: общий список, у каждого события ещё свои поля
 WIRE = {"token", "distinct_id", "$cookieless_mode", "$process_person_profile", "$raw_user_agent", "$host", "$lib", "$lib_version", "$insert_id", "$time"}
@@ -292,7 +293,7 @@ def test_old_english_addresses(chrome, path, script):
         if script:
             assert [(e["event"], e["properties"]["utm_source"], e["properties"]["$current_url"]) for e in v.events()] == [("$pageview", "old", v.site + path)]
     page = (ROOT / "en" / path / "index.html").read_text(encoding="utf-8")
-    assert 'content="noindex"' in page and f'otklik/{path}">' in re.search(r'<link rel="canonical"[^>]*>', page)[0]
+    assert 'content="noindex"' in page and f'<link rel="canonical" href="{SITE}{path}">' in page
 
 
 def test_privacy_page_names_every_event():
