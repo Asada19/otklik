@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide: how to install and set up Otklik</title>
+<title>Guide: how to install and set up Daymoon</title>
 <meta name="description" content="Installing on Mac, Windows and Linux, the first launch, connecting Telegram and email, autopilot and rules, notifications and what to do if something doesn’t work.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://asada19.github.io/otklik/guide/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Guide: how to install and set up Otklik">
+<meta property="og:title" content="Guide: how to install and set up Daymoon">
 <meta property="og:description" content="Installing on Mac, Windows and Linux, the first launch, connecting Telegram and email, autopilot and rules, notifications and what to do if something doesn’t work.">
 <meta property="og:url" content="https://asada19.github.io/otklik/guide/">
 <meta property="og:image" content="https://asada19.github.io/otklik/media/og-en.png">
@@ -33,7 +33,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Daymoon</b></a>
     <nav aria-label="Sections">
       <a href="../#how">How it works</a>
       <a href="../#privacy">Data and risks</a>
@@ -83,29 +83,29 @@
     <h2 id="mac">Install on Mac</h2>
     <p>You need a Mac with Apple Silicon (M1 or later) and macOS 12 or later.</p>
     <ol>
-      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Download the DMG file</a>, open it and drag Otklik into the Applications folder.</li>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-mac-arm64.dmg">Download the DMG file</a>, open it and drag Daymoon into the Applications folder.</li>
       <li>Open the app. The first time, macOS asks whether to open an app from the internet. Click “Open”.</li>
     </ol>
     <p>The app is signed with an Apple certificate and has passed Apple’s check for malicious code. If in doubt, compare the file’s checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>:</p>
-    <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
+    <pre><code>shasum -a 256 ~/Downloads/Daymoon-mac-arm64.dmg</code></pre>
 
     <h2 id="windows">Install on Windows</h2>
     <p>You need Windows 10 or 11 on a regular x64 processor. Administrator rights are not required.</p>
     <ol>
-      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe">Download the installer</a> and open it. If the browser warns that the file isn’t commonly downloaded, choose to keep it.</li>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-windows-x64-setup.exe">Download the installer</a> and open it. If the browser warns that the file isn’t commonly downloaded, choose to keep it.</li>
       <li>Windows shows a “Windows protected your PC” screen. Click “More info”, then “Run anyway”.</li>
-      <li>Go through the installer. Otklik appears in the Start menu.</li>
+      <li>Go through the installer. Daymoon appears in the Start menu.</li>
     </ol>
     <p>The warning is there because the Windows version isn’t signed with a certificate yet. If in doubt, compare the checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>. Open PowerShell and run:</p>
-    <pre><code>Get-FileHash $HOME\Downloads\Otklik-windows-x64-setup.exe</code></pre>
+    <pre><code>Get-FileHash $HOME\Downloads\Daymoon-windows-x64-setup.exe</code></pre>
 
     <h2 id="linux">Install on Linux</h2>
-    <p>You need an x86-64 processor. For Ubuntu 22.04 or later, Debian 12 or later and Mint 21 or later take the <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb">deb package</a>:</p>
-    <pre><code>sudo apt install ~/Downloads/Otklik-linux-amd64.deb</code></pre>
-    <p>The app appears in the menu as Otklik, and from a terminal you start it with <code>otklik</code>.</p>
-    <p>For other systems there is an <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a>. It needs no installation, just permission to run:</p>
-    <pre><code>chmod +x ~/Downloads/Otklik-linux-x86_64.AppImage
-~/Downloads/Otklik-linux-x86_64.AppImage</code></pre>
+    <p>You need an x86-64 processor. For Ubuntu 22.04 or later, Debian 12 or later and Mint 21 or later take the <a href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-linux-amd64.deb">deb package</a>:</p>
+    <pre><code>sudo apt install ~/Downloads/Daymoon-linux-amd64.deb</code></pre>
+    <p>The app appears in the menu as Daymoon, and from a terminal you start it with <code>daymoon</code>.</p>
+    <p>For other systems there is an <a href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-linux-x86_64.AppImage">AppImage</a>. It needs no installation, just permission to run:</p>
+    <pre><code>chmod +x ~/Downloads/Daymoon-linux-x86_64.AppImage
+~/Downloads/Daymoon-linux-x86_64.AppImage</code></pre>
     <p>If the AppImage complains about FUSE, add <code>--appimage-extract-and-run</code> to the command or install the <code>libfuse2</code> package (called <code>libfuse2t64</code> in Ubuntu 24.04).</p>
     <p>Keys and the email password are kept in the system password store. GNOME and KDE already have one. In other environments install <code>gnome-keyring</code>, or they won’t be saved.</p>
 
@@ -205,7 +205,7 @@
 
     <h2 id="tray">Menu bar and quitting</h2>
     <p>Closing the window doesn’t stop the work: the app stays as an icon in the menu bar on a Mac and next to the clock on Windows. On a Mac, the number beside the icon shows how many recruiters are waiting for your answer.</p>
-    <p>On a Mac, click the icon; on Windows, right-click it. The menu lets you open the window, turn off autopilot or check the channels now. On Windows a left click opens the window straight away. To close the app completely, choose “Quit” in the menu or “Quit Otklik” at the bottom of Settings: after that nothing is searched or sent.</p>
+    <p>On a Mac, click the icon; on Windows, right-click it. The menu lets you open the window, turn off autopilot or check the channels now. On Windows a left click opens the window straight away. To close the app completely, choose “Quit” in the menu or “Quit Daymoon” at the bottom of Settings: after that nothing is searched or sent.</p>
     <p>If you want closing the window to quit the app, turn off “Keep running after the window is closed” in Settings. On Linux not every desktop shows the icon: GNOME needs the AppIndicator extension. Without the icon, closing the window quits the app too.</p>
 
     <h2 id="notices">Notifications</h2>
@@ -216,7 +216,7 @@
       <li>autopilot stopped: Telegram asks you to log in again, the mailbox rejected the password or the model doesn’t respond, once a day at most.</li>
     </ul>
     <p>One more arrives the first time you close the window, to remind you where the icon is. Clicking a notification opens the right place. You can turn them all off in Settings, under “Running in the background”.</p>
-    <p>While you’re in the app window there are no notifications: it’s all on Home anyway. If they don’t arrive with the window closed either, check that they’re allowed for Otklik in your system settings. On a Mac, permission is requested before the first one.</p>
+    <p>While you’re in the app window there are no notifications: it’s all on Home anyway. If they don’t arrive with the window closed either, check that they’re allowed for Daymoon in your system settings. On a Mac, permission is requested before the first one.</p>
 
     <h2 id="autostart">Start with the computer</h2>
     <p>At the last step of the first launch it’s already on, and you can turn it off there. Later you change it in Settings, under “Running in the background”. The app starts with your computer and lives in its icon, with no window. On a Mac, drag it to Applications first: it can’t start by itself from the DMG.</p>
@@ -252,13 +252,14 @@
     <p>Channels are read and applications are sent only for the open profile. When you open another one, the app catches up on its channels for the last three days.</p>
 
     <h2 id="programs">Other programs</h2>
-    <p>Claude Desktop, Claude Code and Cursor can look through your jobs and prepare messages right from the chat. Switch to “Pro” mode, open “Otklik in other programs” in Settings and click “Connect”, then restart the program. For anything else there’s “Copy the configuration” in the same place: any program that supports MCP will do.</p>
+    <p>Claude Desktop, Claude Code and Cursor can look through your jobs and prepare messages right from the chat. Switch to “Pro” mode, open “Daymoon in other programs” in Settings and click “Connect”, then restart the program. For anything else there’s “Copy the configuration” in the same place: any program that supports MCP will do.</p>
     <p>A connected program sees jobs, drafts, your search and your resume, including phone and email, and can change everything except the jobs. It doesn’t send anything itself, and autopilot leaves its messages alone too: you send them.</p>
 
     <h2 id="update">Updates</h2>
     <p>When a new version is out, an “Update to…” button with its number appears in the top bar. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About the app”.</p>
     <p>After an update your Mac may ask for the keychain password: to the system this is a new program that wants to read your key. Enter your computer password and click “Always Allow”.</p>
     <p>The button has been there since version 0.5.0. If yours is older, download the latest version from the site and install it over the old one.</p>
+    <p>Before version 1.1 the app was called Otklik. It’s the same program, and your data and settings are still there after the update.</p>
 
     <h2 id="data">Where your data is</h2>
     <ul>
@@ -276,9 +277,9 @@
       <li><b>To the model you chose.</b> Job posts, your resume without phone and email, recruiters’ replies. On import it reads the whole resume file. If the model is on your computer, nothing leaves it.</li>
       <li><b>To the recruiter.</b> A message and a CV from your Telegram account or your email.</li>
       <li><b>To the employer’s website.</b> The answers in a form, if you fill it in through the app. For this the model also gets your phone and email.</li>
-      <li><b>To job sites.</b> The app itself opens channels on t.me and the job pages linked in posts. These sites see your IP address and that Otklik opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
+      <li><b>To job sites.</b> The app itself opens channels on t.me and the job pages linked in posts. These sites see your IP address and that Daymoon opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
       <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings: “Auto-send”, “Details”, “Watch for replies”.</li>
-      <li><b>To other programs.</b> Only if you connect Otklik to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
+      <li><b>To other programs.</b> Only if you connect Daymoon to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
       <li><b>To GitHub.</b> A check for a new version. All it says about you is your IP address.</li>
       <li><b>Us, if you agree.</b> Statistics without your name: what you use and what breaks. They are stored in PostHog, on servers in the USA. Without your consent nothing is sent. <a href="../privacy/#app">Full list</a>.</li>
     </ul>
@@ -318,11 +319,11 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div><a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
+    <div><a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Daymoon</b></a>
       <p>Hunts for jobs in the background while you get on with your day. For Mac, Windows and Linux.</p></div>
     <nav aria-label="App"><h2>App</h2><a href="../#how">How it works</a><a href="../#privacy">Data and risks</a><a href="../#faq">Questions</a><a href="./">Guide</a><a href="../privacy/">Privacy</a></nav>
     <nav aria-label="Contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Report a bug</a><a href="https://github.com/Asada19/otklik/releases">All versions</a></nav>
-    <p class="legal">© 2026 Otklik. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect. The site counts visits without cookies: <a href="../privacy/#site">what exactly</a>.</p>
+    <p class="legal">© 2026 Daymoon. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect. The site counts visits without cookies: <a href="../privacy/#site">what exactly</a>.</p>
   </div>
 </footer>
 </body>

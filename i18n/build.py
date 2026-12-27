@@ -131,9 +131,9 @@ def rebase(html: str, lang: str, path: str) -> str:
 def moved(path: str) -> str:
     """Страница на прежнем месте английской, /en/: ведёт в корень, метки из ссылки и якорь сохраняет."""
     to = "../" * (path.count("/") + 1) + path
-    return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Otklik</title><meta name="robots" content="noindex">'
+    return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Daymoon</title><meta name="robots" content="noindex">'
             f'<link rel="canonical" href="{address("en", path)}"><script>location.replace("{to}" + location.search + location.hash)</script>'
-            f'<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript></head>\n<body><a href="{to}">Otklik</a></body></html>\n')
+            f'<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript></head>\n<body><a href="{to}">Daymoon</a></body></html>\n')
 
 
 def main() -> None:

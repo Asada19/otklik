@@ -1,6 +1,8 @@
-# Otklik
+# Daymoon
 
 A desktop app for Mac, Windows and Linux that hunts for jobs while you get on with your day. You set it up once: a model, a resume, your Telegram or email, a score threshold and a daily limit. Then it lives in the menu bar, reads public Telegram channels with jobs, scores each one against your resume and your rules, writes to recruiters with a tailored CV, and lets you know when they reply. Turn autopilot off and it only prepares the message; you send it.
+
+Before version 1.1 the app was called Otklik, so the repository still carries the old name.
 
 - Site: [English](https://asada19.github.io/otklik/), [Русский](https://asada19.github.io/otklik/ru/), [Українська](https://asada19.github.io/otklik/uk/), [Español](https://asada19.github.io/otklik/es/), [Deutsch](https://asada19.github.io/otklik/de/)
 - Download: https://github.com/Asada19/otklik/releases/latest
@@ -10,7 +12,7 @@ Found a bug? [Tell us](https://github.com/Asada19/otklik/issues/new), in any lan
 
 ## По-русски
 
-«Отклик» ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, читает открытые Telegram-каналы с вакансиями, оценивает каждую по резюме и твоим правилам, пишет рекрутерам с CV под вакансию и зовёт тебя, когда ответили. Без автопилота только готовит письмо, отправляешь ты. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/ru/guide/).
+Daymoon ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, читает открытые Telegram-каналы с вакансиями, оценивает каждую по резюме и твоим правилам, пишет рекрутерам с CV под вакансию и зовёт тебя, когда ответили. Без автопилота только готовит письмо, отправляешь ты. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/ru/guide/).
 
 ## Сайт
 
