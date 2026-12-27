@@ -13,7 +13,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = re.search(r'SITE = "([^"]+)"', (ROOT / "config.js").read_text(encoding="utf-8"))[1]  # адрес сайта записан один раз, там
+CONFIG = (ROOT / "config.js").read_text(encoding="utf-8")  # адрес сайта и почта записаны один раз, там
+URL, CONTACT = (re.search(rf'{name} = "([^"]*)"', CONFIG)[1] for name in ("SITE", "CONTACT"))
 LANGS = {"ru": ("Русский", "RU", "ru_RU"), "en": ("English", "EN", "en_GB"), "uk": ("Українська", "UA", "uk_UA"),
          "es": ("Español", "ES", "es_ES"), "de": ("Deutsch", "DE", "de_DE")}
 PAGES = ("", "guide/", "privacy/")
@@ -103,6 +104,7 @@ def switch(html: str, lang: str, path: str) -> str:
 def settle(html: str, path: str) -> str:
     """Адрес сайта в шапке русской страницы, как в config.js."""
     html = re.sub(r'((?:rel="canonical" href|property="og:url" content)=")[^"]*', rf"\g<1>{address('ru', path)}", html)
+    html = re.sub(r'<a class="contact"[^>]*>[^<]*</a>', '<a class="contact" href="mailto:@">@</a>', html)  # адрес подставим в конце: от него не зависит перевод
     return re.sub(r'(property="og:image" content=")[^"]*', rf"\g<1>{URL}media/og.png", html)
 
 
@@ -146,9 +148,12 @@ def main() -> None:
                            + "".join(f"<url><loc>{address(lang, path)}</loc></url>\n" for path in PAGES for lang in LANGS) + "</urlset>\n")
     made["404.html"] = lost((ROOT / "404.html").read_text(encoding="utf-8"))
     for name, text in made.items():
+        text = text.replace('href="mailto:@">@</a>', f'href="mailto:{CONTACT}">{CONTACT or "…"}</a>')
         (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / name).write_text(text, encoding="utf-8")
     print(f"Страниц: {sum(n.endswith('.html') for n in made)}, фраз: {len(used)}")
+    if not CONTACT:
+        print("Почта для вопросов о данных не указана (CONTACT в config.js): публиковать рано.")
 
 
 if __name__ == "__main__":

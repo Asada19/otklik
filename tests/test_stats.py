@@ -289,10 +289,12 @@ def test_moving_the_site_is_one_line(tmp_path, site, root):
         (shutil.copytree if (ROOT / name).is_dir() else shutil.copy)(ROOT / name, tmp_path / name)
     config = (tmp_path / "config.js").read_text(encoding="utf-8")
     old = re.search(r'SITE = "([^"]+)"', config)[1]
-    (tmp_path / "config.js").write_text(config.replace(old, site), encoding="utf-8")
+    config = re.sub(r'CONTACT = "[^"]*"', 'CONTACT = "data@example.org"', config.replace(old, site))
+    (tmp_path / "config.js").write_text(config, encoding="utf-8")
     for _ in range(2):  # второй раз ничего не портит
         subprocess.run([sys.executable, tmp_path / "i18n" / "build.py"], check=True, capture_output=True)
     pages = {p.relative_to(tmp_path).as_posix(): p.read_text(encoding="utf-8") for p in tmp_path.rglob("*.html")} | {"sitemap.xml": (tmp_path / "sitemap.xml").read_text(encoding="utf-8")}
     assert len(pages) == 17 and not [name for name, text in pages.items() if old in text]
     assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [root + x for x in ("mark.svg", "style.css", "en/", "", "uk/", "es/", "de/")]
     assert f'<link rel="canonical" href="{site}de/privacy/">' in pages["de/privacy/index.html"]
+    assert all('<a class="contact" href="mailto:data@example.org">data@example.org</a>' in pages[f"{x}privacy/index.html"] for x in LANGS)
