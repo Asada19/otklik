@@ -329,7 +329,7 @@ section { padding-block: var(--gap) 0; }
 .text h3 { margin-top: 32px; }
 .text p { margin-top: 14px; }
 .text h3 + p { margin-top: 6px; }
-.text ol, .text ul { display: grid; gap: 11px; margin-top: 16px; }
+.text ol, .text ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 16px; }
 .text ol { counter-reset: n; }
 .text ol li { counter-increment: n; position: relative; padding-left: 36px; }
 .text ol li::before { content: counter(n); position: absolute; left: 0; top: .28em; color: var(--muted); font: 400 14px/1.5 var(--mono); }
@@ -337,7 +337,7 @@ section { padding-block: var(--gap) 0; }
 .text ul li::before { content: ""; position: absolute; left: 4px; top: .78em; width: 10px; height: 1px; background: var(--muted); }
 .text b { color: var(--ink); font-weight: 600; }
 .text a { color: var(--ink); }
-.text code { color: var(--ink); font: 400 .86em/1.5 var(--mono); overflow-wrap: anywhere; }
+.text code { color: var(--ink); font: 400 .86em/1.5 var(--mono); overflow-wrap: anywhere; font-variant-ligatures: none; }
 .text pre { margin: 16px 0 0; padding: 15px 18px; border-radius: 14px; background: var(--card); overflow-x: auto; }
 .text pre code { overflow-wrap: normal; font-size: 13.5px; }
 .text table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; line-height: 1.5; }

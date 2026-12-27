@@ -300,7 +300,7 @@ def test_pages_fit_and_links_work(chrome, lang, width):
         errors = []
         v.page.on("console", lambda m: m.type == "error" and errors.append(m.text))
         v.page.on("pageerror", lambda e: errors.append(str(e)))
-        for path in ("", "guide/", "privacy/"):
+        for path in ("", "guide/", "privacy/", "server/"):
             p = v.open(lang + path).page
             assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
             for href in p.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)"):
@@ -356,12 +356,12 @@ def test_moving_the_site_is_one_line(copy):
     first = move(copy, folder)
     there = move(copy, home)
     assert there["CNAME"] == "daymoon.site\n" and "CNAME" not in first
-    assert len(there) == 22 and not [name for name, text in there.items() if folder in text]
+    assert len(there) == 27 and not [name for name, text in there.items() if folder in text]
     for site, pages in ((home, there), (folder, first)):
         assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [urlsplit(site).path + x for x in ("mark.svg", "style.css", *LANGS)]
-        assert re.findall("<loc>(.*)</loc>", pages["sitemap.xml"]) == [site + x + path for path in ("", "guide/", "privacy/") for x in LANGS]
+        assert re.findall("<loc>(.*)</loc>", pages["sitemap.xml"]) == [site + x + path for path in ("", "guide/", "privacy/", "server/") for x in LANGS]
         for lang in LANGS:
-            for path in ("", "guide/", "privacy/"):
+            for path in ("", "guide/", "privacy/", "server/"):
                 page = pages[f"{lang}{path}index.html"]
                 assert f'<link rel="canonical" href="{site}{lang}{path}">' in page and f'<meta property="og:url" content="{site}{lang}{path}">' in page
                 assert f'hreflang="x-default" href="{site}{path}">' in page and f'content="{site}media/og-{lang.strip("/") or "en"}.png">' in page
@@ -416,7 +416,7 @@ def test_works_on_a_domain_and_in_a_folder(chrome, copy, base):
         links = {urljoin(v.site + name.removesuffix("index.html"), x) for name, text in pages.items() if name.endswith(("html", "xml"))
                  for x in re.findall(r'(?:(?:href|src)="|<loc>|content="(?=http))([^"#<]+)', text)}
         own = {x for x in links if x.startswith(v.site)}
-        assert len(own) == 26 and not [x for x in links - own if x.startswith("http://127")]  # 15 страниц, 5 картинок и 6 общих файлов
+        assert len(own) == 31 and not [x for x in links - own if x.startswith("http://127")]  # 20 страниц, 5 картинок и 6 общих файлов
         assert [x for x in own if v.page.request.get(x).status != 200] == []
         p = v.page
         assert p.goto(f"{v.site}guide/nothing/here").status == 404

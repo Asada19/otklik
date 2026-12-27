@@ -1,4 +1,4 @@
-"""Собрать страницы на других языках из русских: ru/index.html, ru/guide/index.html и ru/privacy/index.html.
+"""Собрать страницы на других языках из русских, они в папке ru.
 
     python3 i18n/build.py          собрать; чего не хватает в переводе — напечатать и остановиться. Пока в config.js нет почты
                                    для вопросов о данных (CONTACT), страницы пишет, но завершается ошибкой: выкладывать рано
@@ -19,7 +19,8 @@ CONFIG = (ROOT / "config.js").read_text(encoding="utf-8")  # адрес сайт
 URL, CONTACT = (re.search(rf'{name} = "([^"]*)"', CONFIG)[1] for name in ("SITE", "CONTACT"))
 LANGS = {"en": ("English", "EN", "en_GB"), "ru": ("Русский", "RU", "ru_RU"), "uk": ("Українська", "UA", "uk_UA"),
          "es": ("Español", "ES", "es_ES"), "de": ("Deutsch", "DE", "de_DE")}
-PAGES = ("", "guide/", "privacy/")
+PAGES = ("", "guide/", "privacy/", "server/")
+MOVED = PAGES[:3]  # до версии 1.1 английские лежали в en/
 INLINE = ("a", "b", "code", "span", "i")
 RU = re.compile(r"[А-Яа-яЁё]")
 TOKEN = re.compile(r"<!--.*?-->|<svg\b.*?</svg>|<[^>]+>", re.S)
@@ -65,7 +66,7 @@ def phrase(html: str, table: dict, lang: str) -> str:
         attrs.setdefault(name, []).append(rest)
     key = re.sub(r"<(\w+)\b[^>]*>", r"<\1>", body)
     out = translate(key, table, lang).replace("E-Mail", "E-\u2060Mail")  # иначе слово рвётся на строки по дефису
-    if [len(re.findall(rf"<{n}>", out)) for n in attrs] != [len(v) for v in attrs.values()]:
+    if sorted(re.findall(r"<(\w+)>", out)) != sorted(n for n, v in attrs.items() for _ in v):
         sys.exit(f"{lang}: в переводе другие теги: {key}")
     return html[:start] + re.sub(r"<(\w+)>", lambda m: f"<{m[1]}{attrs[m[1]].pop(0)}>", out) + html[start + len(body):]
 
@@ -149,7 +150,7 @@ def main() -> None:
             page(re.sub(r"<!--langs-->.*?<!--/langs-->", "", html, flags=re.S), {}, "keys")
         print(json.dumps(sorted(used), ensure_ascii=False, indent=1))
         return
-    made = {f"en/{path}index.html": moved(path) for path in PAGES}
+    made = {f"en/{path}index.html": moved(path) for path in MOVED}
     for lang in LANGS:
         if lang == "ru":
             made |= {f"ru/{path}index.html": switch(html, lang, path) for path, html in sources.items()}

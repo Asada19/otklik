@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daymoon en tu propio servidor: busca trabajo las 24 horas</title>
+<meta name="description" content="Cómo instalar Daymoon en un servidor con Linux, llevar allí los datos del ordenador y devolverlos, actualizarlo, hacer una copia y desinstalarlo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://asada19.github.io/otklik/es/server/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daymoon en tu propio servidor: busca trabajo las 24 horas">
+<meta property="og:description" content="Cómo instalar Daymoon en un servidor con Linux, llevar allí los datos del ordenador y devolverlos, actualizarlo, hacer una copia y desinstalarlo.">
+<meta property="og:url" content="https://asada19.github.io/otklik/es/server/">
+<meta property="og:image" content="https://asada19.github.io/otklik/media/og-es.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--langs-head-->
+<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/server/">
+<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/ru/server/">
+<link rel="alternate" hreflang="uk" href="https://asada19.github.io/otklik/uk/server/">
+<link rel="alternate" hreflang="es" href="https://asada19.github.io/otklik/es/server/">
+<link rel="alternate" hreflang="de" href="https://asada19.github.io/otklik/de/server/">
+<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/server/">
+<!--/langs-head-->
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../site.js" defer></script>
+<script src="../../stats.js" type="module"></script>
+</head>
+<body data-page="server">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="11 11 42 42" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11 32a21 21 0 1 0 42 0 21 21 0 1 0-42 0ZM18.6 27a5.4 5.4 0 1 0 10.8 0 5.4 5.4 0 1 0-10.8 0ZM32.4 38.5a6.6 6.6 0 1 0 13.2 0 6.6 6.6 0 1 0-13.2 0ZM36.7 22a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0ZM21.7 42a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0Z"/></svg></span><b>Daymoon</b></a>
+    <nav aria-label="Secciones">
+      <a href="../#how">Cómo funciona</a>
+      <a href="../#privacy">Datos y riesgos</a>
+      <a href="../#faq">Preguntas</a>
+      <a href="../guide/">Guía</a>
+    </nav>
+    <!--langs--><details class="langs"><summary aria-label="Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>ES</summary><div><a href="../../server/" hreflang="en" lang="en">English</a><a href="../../ru/server/" hreflang="ru" lang="ru">Русский</a><a href="../../uk/server/" hreflang="uk" lang="uk">Українська</a><a href="../../es/server/" hreflang="es" lang="es" aria-current=true>Español</a><a href="../../de/server/" hreflang="de" lang="de">Deutsch</a></div></details><!--/langs-->
+    <a class="btn small" href="../#download">Descargar</a>
+  </div>
+</header>
+<main id="main" class="wrap guide">
+  <header>
+    <h1>Daymoon en tu propio servidor</h1>
+    <p>El mismo Daymoon, pero sin ventana: busca ofertas y envía candidaturas las 24 horas, incluso con el ordenador apagado. Lo manejas desde tu propio bot de Telegram. Los límites, las pausas y las reglas son los mismos que en el ordenador.</p>
+  </header>
+  <nav class="toc" aria-label="Contenido">
+    <p>Primeros pasos</p>
+    <a href="#need">Qué necesitas</a>
+    <a href="#install">Instalación</a>
+    <a href="#move">Traslado desde el ordenador</a>
+    <a href="#back">Volver al ordenador</a>
+    <p>Cada día</p>
+    <a href="#bot">Manejo</a>
+    <a href="#update">Actualización</a>
+    <a href="#backup">Copia de seguridad</a>
+    <p>Más</p>
+    <a href="#docker">Docker</a>
+    <a href="#data">Qué hay en el servidor</a>
+    <a href="#risks">Riesgos</a>
+    <a href="#remove">Desinstalación</a>
+  </nav>
+  <div class="text">
+    <h2 id="need">Qué necesitas</h2>
+    <ul>
+      <li><b>Un servidor.</b> Ubuntu 22.04 o Debian 12 y posteriores, procesador x86 o ARM de 64 bits, 1 GB de memoria, 2 GB de espacio y acceso por SSH. No hacen falta dominio ni puertos abiertos.</li>
+      <li><b>Una clave del modelo.</b> Sirve cualquier servicio que <a href="../guide/#model">se conecte con una clave</a>. Las suscripciones de Claude y ChatGPT no funcionan en el servidor.</li>
+      <li><b>Las claves de Telegram.</b> Los mismos api_id y api_hash que en la app. <a href="../guide/#telegram">Dónde conseguirlas</a>.</li>
+    </ul>
+    <p>Solo trabaja uno de los dos: el servidor o el ordenador. Los dos a la vez escribirían dos veces al mismo reclutador, por eso tras el traslado la búsqueda y el envío en el ordenador quedan desactivados.</p>
+
+    <h2 id="install">Instalación</h2>
+    <ol>
+      <li>Entra en el servidor por SSH y ejecuta dos comandos. El instalador elige automáticamente el archivo para tu procesador y verifica la suma de comprobación.
+        <pre><code>curl -fsSLO https://github.com/Asada19/otklik/releases/latest/download/install.sh
+sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/download bash install.sh</code></pre></li>
+      <li>Inicia la configuración. Paso a paso te pedirá el token del bot, el archivo con los datos, la clave del modelo, el acceso a Telegram, el correo y la zona horaria. Un paso se puede saltar con Enter y retomar con el mismo comando. Si ya hay un valor entre corchetes, Enter lo acepta. Puedes salir con Ctrl+C: los pasos ya hechos se guardan. Escribe la ruta del archivo completa, sin <code>~</code>.
+        <pre><code>sudo daymoon setup</code></pre></li>
+      <li>Cuando te pida el token, abre <a href="https://t.me/BotFather">@BotFather</a> en Telegram, envíale <code>/newbot</code> y copia el token. El comando mostrará un enlace de un solo uso: ábrelo e inicia el chat. Desde ese momento, el bot solo te hace caso a ti.</li>
+      <li>Pasa los datos desde el ordenador, como explica el <a href="#move">apartado siguiente</a>. Después activa el piloto automático con el botón «Continuar» del bot.</li>
+    </ol>
+    <p>La configuración usa el idioma del servidor, así que las preguntas pueden aparecer en inglés.</p>
+    <p>Si el servidor dice que no encuentra <code>curl</code>, ejecuta antes <code>sudo apt update &amp;&amp; sudo apt install curl</code>. Si has entrado como root y no existe el comando <code>sudo</code>, escribe todos los comandos sin él.</p>
+    <p>¿No tienes nada que trasladar y empiezas de cero? Puedes rellenar el currículum y la búsqueda en el navegador: <code>sudo daymoon open</code> muestra cómo abrir allí la app.</p>
+
+    <h2 id="move">Traslado desde el ordenador</h2>
+    <ol>
+      <li>En la app, abre Ajustes, apartado «Servidor», y pulsa «Pasar a un servidor». La búsqueda en el ordenador se detiene, en Descargas aparece un archivo cifrado y en pantalla, su código. El código se muestra una sola vez.</li>
+      <li>Pasa el archivo al servidor. Lo más fácil es enviárselo a tu bot y, en el mensaje siguiente, el código. El bot admite archivos de hasta 20 MB. O cópialo por SSH: la app muestra los comandos listos junto al código, solo tienes que cambiar <code>user@server</code> por tu acceso SSH.</li>
+      <li>Conecta Telegram: en el servidor siempre hay que iniciar sesión aparte. El comando es el mismo, <code>sudo daymoon setup</code>.</li>
+      <li>Activa el piloto automático con el botón «Continuar» del bot. No se activa solo: el servidor no puede comprobar si la búsqueda en el ordenador está detenida.</li>
+    </ol>
+    <p>Se trasladan las ofertas, las candidaturas, el currículum, la búsqueda, las reglas y las fuentes. La clave del modelo y la contraseña del correo van en el mismo archivo. ¿No quieres? Antes del traslado, desactiva «Incluir claves y contraseña del correo» y escríbelas de nuevo en el servidor. El permiso para las estadísticas se queda en el ordenador.</p>
+    <p>Si el modelo o el correo del archivo no son los del servidor, este te muestra adónde irán los datos y te pide confirmación. Acepta solo si tanto la clave como el buzón son tuyos: su dueño ve todo lo que pasa por ellos.</p>
+
+    <h2 id="back">Volver al ordenador</h2>
+    <p>Ejecuta el comando en el servidor y apunta enseguida el código del archivo: no se volverá a mostrar. Después descarga el archivo y recíbelo en la app: Ajustes, apartado «Servidor», «Recibir un archivo». Aquí también activas tú el piloto automático.</p>
+    <pre><code>sudo daymoon export</code></pre>
+    <p>El archivo aparece en la carpeta actual. Para descargarlo, ejecuta esto en tu ordenador, con tu acceso SSH en lugar de <code>user@server</code>:</p>
+    <pre><code>scp "user@server:to-computer-*.jobhunt" .</code></pre>
+    <p>Las claves y la contraseña del correo no van en este archivo: la app usa las que ya hay en el ordenador. ¿Solo las escribiste en el servidor? Añade <code>--keys</code> al comando.</p>
+    <p>¿Has cambiado de idea? <code>sudo daymoon stay</code> deja el trabajo en el servidor. En ese caso, descarta el archivo que creaste y no lo uses en ningún sitio. Después, el piloto automático queda en pausa: actívalo con el botón «Continuar» del bot.</p>
+    <p>¿El servidor ya no existe y no hay de dónde sacar el archivo? En el mismo apartado de la app está «Trabajar aquí sin archivo». Antes revisa tus conversaciones: la app no sabe a quién escribió el servidor por última vez.</p>
+
+    <h2 id="bot">Manejo</h2>
+    <p>Casi todo se hace en el bot:</p>
+    <table>
+      <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>/status</code></td><td>Qué está pasando y qué falta</td></tr>
+        <tr><td><code>/replies</code></td><td>Respuestas de reclutadores y un borrador, si hay algo que contestar</td></tr>
+        <tr><td><code>/waiting</code></td><td>Lo que te espera</td></tr>
+        <tr><td><code>/sent</code>, <code>/today</code></td><td>Lo enviado y el resumen del día</td></tr>
+        <tr><td><code>/pause</code>, <code>/resume</code></td><td>Pausar y reanudar el piloto automático</td></tr>
+        <tr><td><code>/settings</code></td><td>Nota mínima y límite diario</td></tr>
+      </tbody>
+    </table>
+    <p>El servidor nunca contesta por su cuenta a la respuesta de un reclutador: solo se envía cuando pulsas el botón. Para cambiar el borrador, responde a la tarjeta con el texto nuevo completo.</p>
+    <p>El servidor no rellena formularios de webs ni Easy Apply: para eso hace falta Chrome con pantalla. Esas ofertas están en <code>/waiting</code>: pulsa el número y el bot te da el enlace. Por su cuenta solo te manda alguna oferta excepcional, con nota 9 o 10, y no más de dos al día.</p>
+    <p>En las ofertas de LinkedIn y Hacker News, el servidor, igual que la app, nunca escribe por su cuenta.</p>
+    <p>La interfaz completa de la app se abre con <code>sudo daymoon open</code>: te muestra cómo entrar desde el navegador por SSH. Para vincular el bot a otra cuenta: <code>sudo daymoon pair</code>. Para ver el registro: <code>sudo journalctl -u daymoon-server</code>, y en Docker, <code>docker compose logs</code>.</p>
+
+    <h2 id="update">Actualización</h2>
+    <p>El servidor no avisa de las versiones nuevas: aparecen en la <a href="https://github.com/Asada19/otklik/releases/latest">página de la versión</a>. Haz una copia y ejecuta los mismos dos comandos que al instalar. El servidor termina los mensajes empezados, instala la versión nueva y arranca. Si no funciona, el instalador recupera la anterior.</p>
+
+    <h2 id="backup">Copia de seguridad</h2>
+    <pre><code>sudo daymoon backup</code></pre>
+    <p>El archivo aparece en la carpeta actual y el código, en pantalla. Descarga el archivo <a href="#back">con un comando similar</a> y guarda el código aparte: sin él la copia no se abre. Si no necesitas claves ni contraseñas en la copia, añade <code>--no-keys</code> al comando. La sesión de Telegram y el token del bot no están en la copia: en un servidor nuevo te los pedirá <code>sudo daymoon setup</code>.</p>
+    <p>Para recuperar una copia, ejecuta <code>sudo daymoon import</code> con el nombre del archivo. Después, el piloto automático queda en pausa. Si el servidor es nuevo y la copia es antigua, mira antes tus conversaciones: no sabe nada de las candidaturas posteriores a la copia.</p>
+
+    <h2 id="docker">Docker</h2>
+    <p>En lugar del instalador puedes usar Docker con el plugin Compose 2.24 o posterior. La imagen se crea en tu servidor a partir de un archivo comprimido ya preparado. Si el procesador es ARM, cambia <code>x86_64</code> por <code>arm64</code>. Si Docker responde <code>permission denied</code>, pon <code>sudo</code> delante de cada comando <code>docker</code>.</p>
+    <pre><code>curl -fL --remote-name-all https://github.com/Asada19/otklik/releases/latest/download/daymoon-server-linux-x86_64.tar.gz{,.sha256}
+sha256sum -c daymoon-server-linux-x86_64.tar.gz.sha256
+mkdir daymoon
+tar -xzf daymoon-server-linux-x86_64.tar.gz -C daymoon --strip-components=1
+cd daymoon
+docker compose up -d --build --wait
+docker compose exec daymoon daymoon setup</code></pre>
+    <p>Ejecuta todos los comandos <code>docker compose</code> en la carpeta <code>daymoon</code>. A partir de aquí, en lugar de <code>sudo daymoon</code> escribe <code>docker compose exec daymoon daymoon</code>. Cuando la configuración pida la ruta del archivo, pulsa Enter: el contenedor no ve los archivos del servidor. Envía el archivo por el bot, o cópialo en tu carpeta personal del servidor y ejecuta esto:</p>
+    <pre><code>docker compose cp ~/to-server-*.jobhunt daymoon:/tmp/to-server.jobhunt
+docker compose exec -u root daymoon daymoon import /tmp/to-server.jobhunt</code></pre>
+    <p>Una copia de seguridad se recupera igual: pon el nombre de su archivo en el primer comando. Para crearla, ejecuta:</p>
+    <pre><code>docker compose exec -T daymoon daymoon backup --out - > ~/backup-$(date +%F-%H%M%S).jobhunt</code></pre>
+    <p>Para devolver el trabajo al ordenador, ejecuta este comando. La búsqueda y el envío en el servidor se detienen al momento y el código del archivo aparece en pantalla.</p>
+    <pre><code>docker compose exec -T daymoon daymoon export --yes --out - > ~/to-computer-$(date +%F-%H%M%S).jobhunt</code></pre>
+    <p>Con <code>ls -l ~</code> verás si el archivo está vacío. Si lo está, pon <code>fetch</code> en lugar de <code>export --yes</code> en el mismo comando: el servidor lo entrega otra vez y el código sigue siendo el mismo.</p>
+    <p>Para actualizar, haz una copia y sal de la carpeta <code>daymoon</code> con <code>cd ..</code>. Descarga aquí el nuevo archivo comprimido con el mismo comando <code>curl</code> y ejecuta:</p>
+    <pre><code>rm -rf daymoon/app
+tar -xzf daymoon-server-linux-x86_64.tar.gz -C daymoon --strip-components=1
+cd daymoon
+docker compose up -d --build --wait</code></pre>
+    <p>Docker no vuelve por sí solo a la versión anterior. El archivo <code>docker-compose.yml</code> se sustituye por el nuevo, así que guarda tus cambios en <code>docker-compose.override.yml</code>.</p>
+    <p>No cambies la línea <code>127.0.0.1:8765:8765</code> de <code>docker-compose.yml</code>: por ese puerto se ve toda la interfaz, y con ella tus candidaturas y tus mensajes.</p>
+
+    <h2 id="data">Qué hay en el servidor</h2>
+    <p>Todo está en la carpeta <code>/var/lib/daymoon-server</code>, y en Docker, en el volumen <code>data</code>: ofertas, candidaturas y sus mensajes, el currículum, la sesión de Telegram, el registro y un archivo con las claves y la contraseña del correo. Los datos no están cifrados, pero solo el propio programa y el administrador del servidor pueden leer la carpeta.</p>
+    <p>En tu propio servidor no se recogen estadísticas, aunque las hayas aceptado en el ordenador.</p>
+
+    <h2 id="risks">Riesgos</h2>
+    <ul>
+      <li><b>Protege el acceso.</b> Quien entre en el servidor como administrador tendrá tu Telegram, tu correo y tus claves. Entra con una clave SSH e instala las actualizaciones del sistema. Técnicamente, el proveedor del servidor también puede leer el disco.</li>
+      <li><b>Un inicio de sesión nuevo en Telegram.</b> Telegram mostrará un acceso desde un centro de datos: es tu servidor. A veces, después de un acceso así, pide confirmar la cuenta. Puedes cerrar la sesión en los ajustes de Telegram, en la lista de dispositivos.</li>
+      <li><b>El bot ve las respuestas de los reclutadores.</b> Los chats con bots no tienen cifrado de extremo a extremo. No enseñes el token del bot a nadie. Si se filtra, revócalo en @BotFather con <code>/revoke</code> y, un minuto después, vuelve a lanzar la configuración.</li>
+      <li><b>El archivo de traslado en el chat.</b> Va cifrado, pero se queda en el chat con el bot: bórralo tú. El mensaje con el código lo borra el bot.</li>
+      <li><b>LinkedIn.</b> Puede que no responda a peticiones desde centros de datos. A los canales de Telegram no les afecta.</li>
+      <li><b>Un corte a mitad del envío.</b> Si el servidor se apaga mientras sale un mensaje, no se sabe si llegó. No escribirá otra vez por su cuenta: la oferta queda en <code>/waiting</code> con la nota «se cortó la conexión, revisa el chat».</li>
+    </ul>
+
+    <h2 id="remove">Desinstalación</h2>
+    <p>Si el trabajo sigue en el servidor, primero llévate tus datos: ejecuta <code>sudo daymoon export</code> y <a href="#back">descarga el archivo</a>. ¿Ya lo has devuelto al ordenador? Entonces pasa directamente a borrar. Estos comandos borran el programa y la carpeta con sus datos, y no se puede deshacer:</p>
+    <pre><code>sudo systemctl disable --now daymoon-server
+sudo rm -rf /opt/daymoon-server /var/lib/daymoon-server
+sudo rm -f /usr/local/bin/daymoon /etc/daymoon-server.env
+sudo rm -f /etc/systemd/system/daymoon-server.service
+sudo systemctl daemon-reload
+sudo userdel daymoon-server</code></pre>
+    <p>En Docker, crea el archivo con el comando <code>export</code> del apartado <a href="#docker">Docker</a> y descárgalo. Un <code>export</code> normal deja el archivo dentro del contenedor, y ese archivo se borraría junto con los datos. Después ejecuta <code>docker compose down -v --rmi all</code> en la carpeta <code>daymoon</code> y borra la propia carpeta: también puede contener claves.</p>
+    <p>En el registro del sistema del servidor quedarán durante un tiempo líneas sobre ofertas y candidaturas. Los archivos <code>.jobhunt</code> bórralos tú cuando hayas descargado los que necesites.</p>
+    <p>Por último, cierra la sesión del servidor en los ajustes de Telegram, en la lista de dispositivos.</p>
+    <p>¿Algo no funciona? <a href="https://github.com/Asada19/otklik/issues/new">Cuéntanos el error</a>: qué hiciste, qué viste y qué sistema usas. No adjuntes tu currículum, las claves ni el token: la página es pública.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="../"><span class="logo"><svg viewBox="11 11 42 42" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11 32a21 21 0 1 0 42 0 21 21 0 1 0-42 0ZM18.6 27a5.4 5.4 0 1 0 10.8 0 5.4 5.4 0 1 0-10.8 0ZM32.4 38.5a6.6 6.6 0 1 0 13.2 0 6.6 6.6 0 1 0-13.2 0ZM36.7 22a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0ZM21.7 42a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0Z"/></svg></span><b>Daymoon</b></a>
+      <p>Busca trabajo en segundo plano mientras tú haces tu vida. Para Mac, Windows y Linux.</p></div>
+    <nav aria-label="App"><h2>App</h2><a href="../#how">Cómo funciona</a><a href="../#privacy">Datos y riesgos</a><a href="../#faq">Preguntas</a><a href="../guide/">Guía</a><a href="../privacy/">Privacidad</a></nav>
+    <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
+    <p class="legal">© 2026 Daymoon. Sin relación con Telegram, LinkedIn, Hacker News, Anthropic, OpenAI ni con los demás servicios con los que funciona. La web cuenta las visitas sin cookies: <a href="../privacy/#site">qué exactamente</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
