@@ -176,8 +176,8 @@ def main() -> None:
     host = urlsplit(URL).hostname
     if host.endswith("github.io"):
         (ROOT / "CNAME").unlink(missing_ok=True)
-    else:  # по этому файлу GitHub Pages узнаёт, на каком домене показывать сайт
-        (ROOT / "CNAME").write_text(host + "\n", encoding="utf-8")
+    else:  # по этому файлу GitHub Pages узнаёт, на каком домене показывать сайт. Он и сам его пишет, без перевода строки
+        (ROOT / "CNAME").write_text(host, encoding="utf-8")
     print(f"Страниц: {sum(n.endswith('.html') for n in made)}, фраз: {len(used)}")
     if "@" not in CONTACT:
         sys.exit("Выкладывать рано: нет почты, куда писать об удалении данных. Впиши её в CONTACT в config.js и собери страницы ещё раз.\n"

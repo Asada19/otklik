@@ -494,7 +494,7 @@ def test_moving_the_site_is_one_line(copy):
     home, folder = "https://daymoon.site/", "https://asada19.github.io/otklik/"
     first = move(copy, folder)
     there = move(copy, home)
-    assert there["CNAME"] == "daymoon.site\n" and "CNAME" not in first
+    assert there["CNAME"] == "daymoon.site" and "CNAME" not in first
     assert len(there) == 27 and not [name for name, text in there.items() if folder in text]
     for site, pages in ((home, there), (folder, first)):
         assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [urlsplit(site).path + x for x in ("mark.svg", "style.css", *LANGS)]
