@@ -91,7 +91,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
 
     <h2 id="move">Перенесення з комп’ютера</h2>
     <ol>
-      <li>У застосунку відкрий налаштування, розділ «Сервер», і натисни «Перенести на сервер». Пошук на комп’ютері зупиниться, у «Завантаженнях» з’явиться зашифрований файл, а на екрані код від нього. Код показують один раз.</li>
+      <li>Відкрий у застосунку налаштування, розділ «Сервер». Він з’явився у версії 1.1: якщо його немає, спершу <a href="../guide/#update">онови застосунок</a>. Натисни «Перенести на сервер»: пошук на комп’ютері зупиниться, у «Завантаженнях» з’явиться зашифрований файл, а на екрані код від нього. Код показують один раз.</li>
       <li>Передай файл серверу. Найпростіше надіслати його своєму боту, а наступним повідомленням код: так пройде файл до 20 МБ. Або скопіюй його по SSH: готові команди застосунок покаже поруч із кодом, замість <code>user@server</code> підстав свій вхід.</li>
       <li>Підключи Telegram: на сервері він завжди входить окремо. Команда та сама, <code>sudo daymoon setup</code>.</li>
       <li>Увімкни автопілот кнопкою «Продовжити» в боті. Сам він не ввімкнеться: сервер не може перевірити, що комп’ютер зупинено.</li>
@@ -132,7 +132,9 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
     <h2 id="backup">Резервна копія</h2>
     <pre><code>sudo daymoon backup</code></pre>
     <p>Файл з’явиться в поточній папці, код на екрані. Завантаж файл <a href="#back">такою самою командою</a> і зберігай код окремо: без нього копію не відкрити. Якщо ключі й паролі в копії не потрібні, додай до команди <code>--no-keys</code>. Входу в Telegram і токена бота в копії немає: на новому сервері їх запитає <code>sudo daymoon setup</code>.</p>
-    <p>Повернути копію можна командою <code>sudo daymoon import</code> з іменем файлу. Автопілот після цього стоїть на паузі. Якщо сервер новий, а копія стара, спершу перевір листування: про відгуки після копії він не знає.</p>
+    <p>Щоб повернути копію, передай файл серверу. Найпростіше надіслати його своєму боту, а наступним повідомленням код: так пройде файл до 20 МБ. Або скопіюй його зі свого комп’ютера, замість <code>user@server</code> підстав свій вхід:</p>
+    <pre><code>scp backup-*.jobhunt user@server:</code></pre>
+    <p>Скопійований файл прийми на сервері командою <code>sudo daymoon import</code> з його іменем. В обох випадках автопілот залишиться на паузі. Якщо сервер новий, а копія стара, спершу перевір листування: про відгуки після копії він не знає.</p>
 
     <h2 id="docker">Docker</h2>
     <p>Замість інсталятора підійде Docker із плагіном compose 2.24 або новішим. Образ збирається на твоєму сервері з готового архіву. Для процесора ARM заміни <code>x86_64</code> на <code>arm64</code>. Якщо Docker відповість <code>permission denied</code>, став <code>sudo</code> перед кожною командою <code>docker</code>.</p>
@@ -146,15 +148,17 @@ docker compose exec daymoon daymoon setup</code></pre>
     <p>Усі команди <code>docker compose</code> виконуй у папці <code>daymoon</code>. Далі замість <code>sudo daymoon</code> пиши <code>docker compose exec daymoon daymoon</code>. Коли налаштування запитає шлях до файлу, натисни Enter: файлів сервера контейнер не бачить. Передай файл через бота або скопіюй його в домашню папку на сервері й виконай:</p>
     <pre><code>docker compose cp ~/to-server-*.jobhunt daymoon:/tmp/to-server.jobhunt
 docker compose exec -u root daymoon daymoon import /tmp/to-server.jobhunt</code></pre>
+    <p>Перша команда чекає на один файл: якщо файлів перенесення в домашній папці кілька, впиши повне ім’я потрібного.</p>
     <p>Так само повертають і резервну копію: у першій команді постав ім’я її файлу. А забирають її так:</p>
     <pre><code>docker compose exec -T daymoon daymoon backup --out - > ~/backup-$(date +%F-%H%M%S).jobhunt</code></pre>
     <p>Щоб повернути роботу на комп’ютер, виконай цю команду. Пошук і надсилання на сервері одразу зупиняться, код від файлу з’явиться на екрані.</p>
     <pre><code>docker compose exec -T daymoon daymoon export --yes --out - > ~/to-computer-$(date +%F-%H%M%S).jobhunt</code></pre>
     <p>Команда <code>ls -l ~</code> покаже, чи не порожній файл. Якщо порожній, постав у тій самій команді <code>fetch</code> замість <code>export --yes</code>: сервер віддасть його ще раз, код залишиться той самий.</p>
     <p>Щоб оновитися, зроби копію й вийди з папки <code>daymoon</code> командою <code>cd ..</code>. Завантаж сюди новий архів тією самою командою <code>curl</code> і виконай:</p>
-    <pre><code>rm -rf daymoon/app
-tar -xzf daymoon-server-linux-x86_64.tar.gz -C daymoon --strip-components=1
-cd daymoon
+    <pre><code>sha256sum -c daymoon-server-linux-x86_64.tar.gz.sha256 &amp;&amp;
+rm -rf daymoon/app &amp;&amp;
+tar -xzf daymoon-server-linux-x86_64.tar.gz -C daymoon --strip-components=1 &amp;&amp;
+cd daymoon &amp;&amp;
 docker compose up -d --build --wait</code></pre>
     <p>Сам Docker до попередньої версії не повернеться. Файл <code>docker-compose.yml</code> заміниться новим, тому свої правки тримай у <code>docker-compose.override.yml</code>.</p>
     <p>Рядок <code>127.0.0.1:8765:8765</code> у <code>docker-compose.yml</code> не змінюй: через цей порт видно весь інтерфейс, а з ним твої відгуки й листування.</p>

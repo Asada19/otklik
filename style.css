@@ -76,6 +76,7 @@ section { padding-block: var(--gap) 0; }
 .offer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; padding: 10px 60px 10px 24px; background: var(--card); color: var(--ink); font-size: 15px; }
 .offer button { position: absolute; right: 12px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border: 0; border-radius: 99px; background: none; color: var(--muted); font-size: 22px; line-height: 1; }
 .offer button:hover { color: var(--ink); }
+.offer.low { position: fixed; z-index: 11; inset: auto 12px 12px; width: fit-content; margin: 0 auto; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--card-hi); box-shadow: var(--shadow-md); }
 
 .btn { border: 0; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 99px; background: var(--cta-bg); color: var(--cta-fg);
   font-weight: 500; font-size: 16px; line-height: 1.2; text-decoration: none; transition: background-color .15s, transform .12s; }

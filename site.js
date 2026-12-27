@@ -109,6 +109,7 @@ if (sample) for (const pre of document.querySelectorAll(".text pre")) {
 
 // ---------- язык ----------
 // Страница на другом языке, чем браузер: предлагаем его язык один раз, сами никуда не уводим.
+// До 1.1 выбор хранился под именем lang-offer. По адресам тех страниц теперь другие языки, поэтому тот выбор не считается.
 const OFFER = {
   ru: ["Эта страница есть на русском", "Открыть", "Закрыть"],
   en: ["This page is available in English", "Open", "Close"],
@@ -116,7 +117,7 @@ const OFFER = {
   es: ["Esta página está en español", "Abrir", "Cerrar"],
   de: ["Diese Seite gibt es auf Deutsch", "Öffnen", "Schließen"],
 };
-const store = { get() { try { return localStorage.getItem("lang-offer"); } catch { return "no"; } }, set() { try { localStorage.setItem("lang-offer", "no"); } catch { /* без памяти */ } } };
+const store = { get() { try { return localStorage.getItem("lang-chosen"); } catch { return "no"; } }, set() { try { localStorage.setItem("lang-chosen", "no"); } catch { /* без памяти */ } } };
 const here = document.documentElement.lang;
 const want = navigator.languages.map(x => x.slice(0, 2).toLowerCase()).find(x => OFFER[x]) || "en";
 const target = document.querySelector(`.langs a[hreflang=${want}]`);
@@ -126,7 +127,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") for (const box of doc
 if (target && want !== here && !store.get()) {
   const bar = document.createElement("aside"), link = document.createElement("a"), shut = document.createElement("button");
   const [text, open, close] = OFFER[want];
-  bar.className = "offer"; bar.lang = want;
+  bar.className = location.hash ? "offer low" : "offer"; bar.lang = want;  // открыли на разделе: верх страницы не виден, полоса встаёт внизу экрана
   link.href = target.getAttribute("href"); link.textContent = open; link.className = "btn small";
   shut.type = "button"; shut.ariaLabel = close; shut.textContent = "×";
   shut.addEventListener("click", () => { store.set(); bar.remove(); });
@@ -134,3 +135,7 @@ if (target && want !== here && !store.get()) {
   bar.append(text, link, shut);
   document.body.prepend(bar);
 }
+// Разделы на всех языках называются одинаково: смена языка оставляет на том же месте.
+const keep = () => { for (const a of document.querySelectorAll(".langs a, .offer a")) a.hash = location.hash; };
+addEventListener("hashchange", keep);
+keep();

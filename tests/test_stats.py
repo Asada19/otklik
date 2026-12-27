@@ -7,8 +7,11 @@
 """
 import contextlib
 import gzip
+import hashlib
+import html
 import json
 import mimetypes
+import os
 import re
 import shutil
 import subprocess
@@ -138,6 +141,11 @@ Object.defineProperty(Document.prototype, 'cookie', {...cookie, set(v) { writes.
 Storage.prototype.setItem = function (k, v) { writes.push(k); put.call(this, k, v); };"""
 
 
+def arrived(page, anchor):
+    """Страница плавно едет к разделу: ждём, пока он встанет под шапкой, как бы долго она ни ехала."""
+    page.wait_for_function("id => { const y = document.getElementById(id).getBoundingClientRect().y; return y > 0 && y < 200; }", arg=anchor)
+
+
 def stored(page):
     return page.evaluate("async () => [document.cookie, {...localStorage}, {...sessionStorage}, (await indexedDB.databases()).map(d => d.name)]")
 
@@ -177,7 +185,7 @@ def test_a_visit_from_start_to_finish(chrome):
         everything = json.dumps(v.sent)
         assert not [x for x in ("SECRET", "gclid", "mail.ru", "email") if x in everything]
         assert {urlsplit(r["url"]).path for r in v.sent} == {"/e/"} and all("releases/latest/download" in x for x in v.other)
-        assert stored(p) == ["", {"lang-offer": "no"}, {}, []]  # это выбор языка из меню, статистика не пишет ничего
+        assert stored(p) == ["", {"lang-chosen": "no"}, {}, []]  # это выбор языка из меню, статистика не пишет ничего
 
 
 def test_sections_flown_past_are_not_read(chrome):
@@ -374,6 +382,72 @@ def test_own_server_is_easy_to_find(chrome, lang):
         for path in ("", "guide/", "privacy/", "server/"):
             p = v.open(lang + path).page
             assert p.locator("footer.foot nav").first.locator("a").evaluate_all("all => all.map(a => a.href)").count(f"{v.site}{lang}server/") == 1, path
+
+
+@pytest.mark.parametrize("width", [360, 1280])
+def test_language_bar_is_seen_from_a_deep_link(chrome, width):
+    """До 1.1 русская инструкция лежала на месте английской, и ссылки на её разделы остались. Полосу видно и посреди страницы,
+    а выбор, сделанный на старом сайте, её не прячет: там он говорил о других адресах."""
+    with visit(chrome, script="localStorage.setItem('lang-offer', 'no');", viewport={"width": width, "height": 800}, locale="ru-RU") as v:
+        p = v.open("guide/#windows").page
+        arrived(p, "windows")
+        bar, title = p.locator(".offer").bounding_box(), p.locator("#windows").bounding_box()
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert 0 <= title["y"] and title["y"] + title["height"] <= bar["y"] and bar["y"] + bar["height"] <= 800
+        parts = [p.locator(x).bounding_box() for x in (".offer a", ".offer button")]
+        assert parts[0]["x"] + parts[0]["width"] <= parts[1]["x"] and parts[1]["x"] + parts[1]["width"] <= bar["x"] + bar["width"]
+        p.locator(".offer a").click()
+        p.wait_for_url(v.site + "ru/guide/#windows")
+        arrived(p, "windows")
+        assert p.locator(".offer").count() == 0
+        assert v.open("guide/").page.locator(".offer").count() == 0  # выбор сделан, больше не спрашиваем
+
+
+def test_changing_the_language_keeps_the_section(chrome):
+    with visit(chrome, locale="ru-RU") as v:
+        p = v.open("server/#docker").page
+        links = "[...document.querySelectorAll('.langs a, .offer a')].map(a => new URL(a.href).hash)"
+        assert p.evaluate(links) == ["#docker"] * 6  # пять языков в меню и полоса
+        p.locator(".text a[href='#backup'], nav a[href='#backup']").first.click()
+        p.wait_for_function(f"{links}.every(x => x === '#backup')")
+        p.go_back()
+        p.wait_for_function(f"{links}.every(x => x === '#docker')")
+        p.locator(".langs summary").click()
+        p.locator(".langs a[hreflang=de]").click()
+        p.wait_for_url(v.site + "de/server/#docker")
+        arrived(p, "docker")
+        assert v.open("ru/").page.evaluate(links) == [""] * 5  # без раздела адреса чистые
+
+
+@pytest.mark.parametrize("archive", ["целый", "обрезан", "без суммы"])
+def test_docker_update_keeps_the_old_version_if_the_download_failed(tmp_path, archive):
+    """Блок обновления со страницы как есть, вставленный в bash. Вместо Docker заглушка, вместо выпуска архив с тем же устройством."""
+    blocks = {html.unescape(x) for lang in LANGS for x in re.findall(r"<pre><code>([^<]*rm -rf daymoon/app[^<]*)</code></pre>", (ROOT / lang / "server/index.html").read_text(encoding="utf-8"))}
+    assert len(blocks) == 1  # на всех языках одно и то же
+    home, bin_, pack = tmp_path / "home", tmp_path / "bin", tmp_path / "pack/daymoon-server"
+    for folder, version in ((home / "daymoon", "старая"), (pack, "новая")):
+        (folder / "app").mkdir(parents=True)
+        (folder / "app/version").write_text(version, encoding="utf-8")
+    (home / "daymoon/app/gone.py").touch()
+    (pack / "app/big").write_bytes(os.urandom(200_000))
+    name = "daymoon-server-linux-x86_64.tar.gz"
+    subprocess.run(["tar", "-czf", home / name, "-C", pack.parent, pack.name], check=True)
+    raw = (home / name).read_bytes()
+    if archive != "без суммы":
+        (home / f"{name}.sha256").write_text(f"{hashlib.sha256(raw).hexdigest()}  {name}\n")
+    if archive != "целый":
+        (home / name).write_bytes(raw[:len(raw) // 2])
+    bin_.mkdir()
+    (bin_ / "docker").write_text('#!/bin/sh\necho "$(basename "$PWD") $*" >> "$LOG"\n')
+    (bin_ / "docker").chmod(0o755)
+    log = tmp_path / "log"
+    subprocess.run(["bash"], input=blocks.pop(), text=True, cwd=home, capture_output=True, env=os.environ | {"PATH": f"{bin_}:{os.environ['PATH']}:/sbin", "LOG": str(log)})
+    version = home / "daymoon/app/version"
+    now = version.read_text(encoding="utf-8") if version.exists() else "никакой"
+    if archive == "целый":
+        assert now == "новая" and not (home / "daymoon/app/gone.py").exists() and log.read_text().split("\n")[0] == "daymoon compose up -d --build --wait"
+    else:
+        assert now == "старая" and not log.exists()
 
 
 @pytest.mark.parametrize("script", [True, False])

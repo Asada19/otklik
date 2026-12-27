@@ -90,7 +90,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
 
     <h2 id="move">Traslado desde el ordenador</h2>
     <ol>
-      <li>En la app, abre Ajustes, apartado «Servidor», y pulsa «Pasar a un servidor». La búsqueda en el ordenador se detiene, en Descargas aparece un archivo cifrado y en pantalla, su código. El código se muestra una sola vez.</li>
+      <li>En la app, abre Ajustes, apartado «Servidor». Existe desde la versión 1.1: si no lo ves, primero <a href="../guide/#update">actualiza la app</a>. Pulsa «Pasar a un servidor»: la búsqueda en el ordenador se detiene, en Descargas aparece un archivo cifrado y en pantalla, su código. El código se muestra una sola vez.</li>
       <li>Pasa el archivo al servidor. Lo más fácil es enviárselo a tu bot y, en el mensaje siguiente, el código. El bot admite archivos de hasta 20 MB. O cópialo por SSH: la app muestra los comandos listos junto al código, solo tienes que cambiar <code>user@server</code> por tu acceso SSH.</li>
       <li>Conecta Telegram: en el servidor siempre hay que iniciar sesión aparte. El comando es el mismo, <code>sudo daymoon setup</code>.</li>
       <li>Activa el piloto automático con el botón «Continuar» del bot. No se activa solo: el servidor no puede comprobar si la búsqueda en el ordenador está detenida.</li>
@@ -131,7 +131,9 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
     <h2 id="backup">Copia de seguridad</h2>
     <pre><code>sudo daymoon backup</code></pre>
     <p>El archivo aparece en la carpeta actual y el código, en pantalla. Descarga el archivo <a href="#back">con un comando similar</a> y guarda el código aparte: sin él la copia no se abre. Si no necesitas claves ni contraseñas en la copia, añade <code>--no-keys</code> al comando. La sesión de Telegram y el token del bot no están en la copia: en un servidor nuevo te los pedirá <code>sudo daymoon setup</code>.</p>
-    <p>Para recuperar una copia, ejecuta <code>sudo daymoon import</code> con el nombre del archivo. Después, el piloto automático queda en pausa. Si el servidor es nuevo y la copia es antigua, mira antes tus conversaciones: no sabe nada de las candidaturas posteriores a la copia.</p>
+    <p>Para recuperar una copia, pasa el archivo al servidor. Lo más fácil es enviárselo a tu bot y, en el mensaje siguiente, el código. El bot admite archivos de hasta 20 MB. O cópialo desde tu ordenador, con tu acceso SSH en lugar de <code>user@server</code>:</p>
+    <pre><code>scp backup-*.jobhunt user@server:</code></pre>
+    <p>Si has copiado el archivo, ejecuta en el servidor <code>sudo daymoon import</code> con su nombre. En ambos casos, el piloto automático queda en pausa. Si el servidor es nuevo y la copia es antigua, mira antes tus conversaciones: no sabe nada de las candidaturas posteriores a la copia.</p>
 
     <h2 id="docker">Docker</h2>
     <p>En lugar del instalador puedes usar Docker con el plugin Compose 2.24 o posterior. La imagen se crea en tu servidor a partir de un archivo comprimido ya preparado. Si el procesador es ARM, cambia <code>x86_64</code> por <code>arm64</code>. Si Docker responde <code>permission denied</code>, pon <code>sudo</code> delante de cada comando <code>docker</code>.</p>
@@ -145,15 +147,17 @@ docker compose exec daymoon daymoon setup</code></pre>
     <p>Ejecuta todos los comandos <code>docker compose</code> en la carpeta <code>daymoon</code>. A partir de aquí, en lugar de <code>sudo daymoon</code> escribe <code>docker compose exec daymoon daymoon</code>. Cuando la configuración pida la ruta del archivo, pulsa Enter: el contenedor no ve los archivos del servidor. Envía el archivo por el bot, o cópialo en tu carpeta personal del servidor y ejecuta esto:</p>
     <pre><code>docker compose cp ~/to-server-*.jobhunt daymoon:/tmp/to-server.jobhunt
 docker compose exec -u root daymoon daymoon import /tmp/to-server.jobhunt</code></pre>
+    <p>El primer comando espera un solo archivo: si en tu carpeta personal hay varios archivos de traslado, escribe el nombre completo del que necesitas.</p>
     <p>Una copia de seguridad se recupera igual: pon el nombre de su archivo en el primer comando. Para crearla, ejecuta:</p>
     <pre><code>docker compose exec -T daymoon daymoon backup --out - > ~/backup-$(date +%F-%H%M%S).jobhunt</code></pre>
     <p>Para devolver el trabajo al ordenador, ejecuta este comando. La búsqueda y el envío en el servidor se detienen al momento y el código del archivo aparece en pantalla.</p>
     <pre><code>docker compose exec -T daymoon daymoon export --yes --out - > ~/to-computer-$(date +%F-%H%M%S).jobhunt</code></pre>
     <p>Con <code>ls -l ~</code> verás si el archivo está vacío. Si lo está, pon <code>fetch</code> en lugar de <code>export --yes</code> en el mismo comando: el servidor lo entrega otra vez y el código sigue siendo el mismo.</p>
     <p>Para actualizar, haz una copia y sal de la carpeta <code>daymoon</code> con <code>cd ..</code>. Descarga aquí el nuevo archivo comprimido con el mismo comando <code>curl</code> y ejecuta:</p>
-    <pre><code>rm -rf daymoon/app
-tar -xzf daymoon-server-linux-x86_64.tar.gz -C daymoon --strip-components=1
-cd daymoon
+    <pre><code>sha256sum -c daymoon-server-linux-x86_64.tar.gz.sha256 &amp;&amp;
+rm -rf daymoon/app &amp;&amp;
+tar -xzf daymoon-server-linux-x86_64.tar.gz -C daymoon --strip-components=1 &amp;&amp;
+cd daymoon &amp;&amp;
 docker compose up -d --build --wait</code></pre>
     <p>Docker no vuelve por sí solo a la versión anterior. El archivo <code>docker-compose.yml</code> se sustituye por el nuevo, así que guarda tus cambios en <code>docker-compose.override.yml</code>.</p>
     <p>No cambies la línea <code>127.0.0.1:8765:8765</code> de <code>docker-compose.yml</code>: por ese puerto se ve toda la interfaz, y con ella tus candidaturas y tus mensajes.</p>
