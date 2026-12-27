@@ -1,0 +1,165 @@
+# Проверка и сборка серверной версии. Место этого файла — открытый репозиторий Asada19/otklik, .github/workflows/server.yml, рядом с
+# build.yml: в закрытом кончаются бесплатные минуты, а запустить можно только то, что лежит в ветке по умолчанию.
+#   gh workflow run server.yml --repo Asada19/otklik -f ref=$(git rev-parse HEAD)                    # проверить, наружу только итоги
+#   gh workflow run server.yml --repo Asada19/otklik -f ref=$(git rev-parse HEAD) -f release=v1.1.0  # и архивы — в черновик релиза
+# ref — полный номер коммита, а не имя ветки: проверяем и выпускаем одно и то же, а имя ветки незачем никому показывать.
+# Один раз до первого запуска: openssl rand -hex 32 | gh secret set SEAL_KEY --repo Asada19/otklik
+#
+# Код закрытый, а журнал и файлы запуска здесь видны всем. Поэтому:
+# - вывод каждого шага, начиная с получения кода, идёт в файл, в журнал — только названия шагов;
+# - между заданиями журнал и архивы едут зашифрованными: файлы запуска скачает любой;
+# - ref и release читаем из файла события: всё, что стоит в env шага, GitHub печатает в журнал;
+# - кэш и сводка шага не используются, образ не публикуется.
+# Чужой код (зависимости, тесты, сборка) работает в check, а писать в репозиторий может только publish: в нём ничего чужого нет.
+# Действия и инструменты — с точными версиями: подвижную метку могут переставить.
+name: server
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Полный номер коммита в закрытом репозитории
+        default: main
+      release:
+        description: Черновик релиза, куда положить архивы (пусто — только проверить)
+        default: ""
+permissions: {}
+concurrency:  # два запуска писали бы в один черновик
+  group: server
+  cancel-in-progress: false
+jobs:
+  check:
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, os: ubuntu-22.04, uv: f97935763c04be3e692460a7aaeaaab8fc3b78fcf8b389da820b38ae7423a638 }
+          - { arch: arm64, os: ubuntu-22.04-arm, uv: 0e9a3499b0587d449c9ff684c0160da607826e4af1cee220bc87f378702d3e08 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      ARCH: ${{ matrix.arch }}
+      # Python от uv переносимый: его glibc старее, чем у машины GitHub
+      UV_PYTHON_PREFERENCE: only-managed
+    defaults:
+      run:
+        shell: bash  # первая строка каждого шага уводит его вывод в файл: наружу — только код возврата
+    steps:
+      - name: Ключ шифрования на месте
+        env:
+          SEAL_KEY: ${{ secrets.SEAL_KEY }}
+        run: test -n "$SEAL_KEY"  # без него через полчаса сборки не вышло бы отдать ни журнал, ни архивы
+      - name: Код
+        env:
+          SRC_KEY: ${{ secrets.SRC_KEY }}
+        run: |  # не actions/checkout: он печатает в открытый журнал заголовок коммита и соседние ветки
+          exec >> "$RUNNER_TEMP/server.log" 2>&1
+          key="$RUNNER_TEMP/key"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$SRC_KEY" > "$key")
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/hosts"
+          REF="$(jq -r '.inputs.ref // "main"' "$GITHUB_EVENT_PATH")"
+          git init -q .
+          git fetch -q --depth 1 git@github.com:Asada19/job-hunt-desktop.git "+$REF"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
+          RELEASE="$(jq -r '.inputs.release // ""' "$GITHUB_EVENT_PATH")"
+          VERSION="v$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml | head -n 1)"
+          if [ -n "$RELEASE" ] && [ "$RELEASE" != "$VERSION" ]; then echo "release $RELEASE не совпал с версией в коде $VERSION"; exit 1; fi
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        with: { version: "0.12.15", checksum: "${{ matrix.uv }}", enable-cache: false }
+      - name: Тесты ядра
+        run: |
+          exec >> "$RUNNER_TEMP/server.log" 2>&1
+          uv sync --locked
+          uv run ruff check .
+          uv run pytest -q --ignore=tests/test_ui_e2e.py --ignore=tests/test_webapply.py
+          if [ "$ARCH" = x86_64 ]; then  # под ARM эти проверки не собраны, а файлы одни и те же
+            uvx --from shellcheck-py==0.12.0.1 shellcheck deploy/install.sh deploy/daymoon scripts/check_server.sh
+            uvx --from hadolint-bin==2.15.1 hadolint deploy/Dockerfile
+          fi
+      - name: Сборка программы
+        run: |
+          exec >> "$RUNNER_TEMP/server.log" 2>&1
+          uv run python scripts/build_server.py
+          # исходников в архиве быть не должно
+          if tar -tzf build/server/daymoon-server-linux-$ARCH.tar.gz | grep -E '/jobhunt/.*\.py$'; then exit 1; fi
+      - name: Ubuntu 22.04, установка на этой машине
+        run: |
+          exec >> "$RUNNER_TEMP/server.log" 2>&1
+          sudo bash scripts/check_server.sh build/server/daymoon-server-linux-$ARCH.tar.gz
+      - name: Debian 12 и Ubuntu 24.04, systemd в контейнере
+        run: |
+          exec >> "$RUNNER_TEMP/server.log" 2>&1
+          for image in debian:12 ubuntu:24.04; do
+            printf 'FROM %s\nRUN apt-get update && apt-get install -y systemd systemd-sysv iproute2\nCMD ["/sbin/init"]\n' "$image" | docker build -t box -
+            docker run -d --name box --privileged --cgroupns=host -v /sys/fs/cgroup:/sys/fs/cgroup:rw --tmpfs /run --tmpfs /run/lock \
+              -v "$PWD:/src:ro" box
+            timeout 90 bash -c 'until docker exec box systemctl is-system-running 2>/dev/null | grep -qE "running|degraded"; do sleep 1; done'
+            docker exec box bash /src/scripts/check_server.sh /src/build/server/daymoon-server-linux-$ARCH.tar.gz
+            docker rm -f box
+          done
+      - name: Образ из той же программы
+        run: |
+          exec >> "$RUNNER_TEMP/server.log" 2>&1
+          mkdir "$RUNNER_TEMP/image"
+          tar -xzf build/server/daymoon-server-linux-$ARCH.tar.gz -C "$RUNNER_TEMP/image" --strip-components=1
+          cd "$RUNNER_TEMP/image"
+          sudo systemctl disable --now daymoon-server  # порт 8765 нужен контейнеру
+          docker compose up -d --build --wait --wait-timeout 180
+          docker compose exec -T daymoon daymoon status
+          docker compose exec -T daymoon daymoon export --yes --out - > "$RUNNER_TEMP/away.jobhunt"
+          test "$(head -c 8 "$RUNNER_TEMP/away.jobhunt")" = JHPARCEL
+          docker compose exec -T daymoon daymoon stay --yes
+          docker compose down
+          docker compose up -d --wait --wait-timeout 180
+          docker compose stop
+          test "$(docker inspect -f '{{.State.ExitCode}}' "$(docker compose ps -aq daymoon)")" = 0
+      - name: Запечатать журнал и архивы
+        if: always()
+        env:
+          SEAL_KEY: ${{ secrets.SEAL_KEY }}
+        run: |
+          test -n "$SEAL_KEY"
+          mkdir -p "$RUNNER_TEMP/out" build/server
+          cp "$RUNNER_TEMP/server.log" "$RUNNER_TEMP/out/server-$ARCH.log"
+          tar -czf - -C "$RUNNER_TEMP/out" . -C "$PWD/build/server" . 2>/dev/null |
+            openssl enc -aes-256-cbc -pbkdf2 -pass env:SEAL_KEY -out "$RUNNER_TEMP/sealed-$ARCH"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with: { name: "sealed-${{ matrix.arch }}", path: "${{ runner.temp }}/sealed-${{ matrix.arch }}", retention-days: 1 }
+  publish:
+    needs: check
+    if: always()
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with: { path: sealed, merge-multiple: true }
+      - name: Подробный журнал в черновик ci-logs
+        env:
+          SEAL_KEY: ${{ secrets.SEAL_KEY }}
+        run: |
+          mkdir open
+          for f in sealed/*; do
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SEAL_KEY -in "$f" | tar -xzf - -C open
+          done
+          test "$(gh release view ci-logs --json isDraft -q .isDraft)" = true
+          gh release upload ci-logs --clobber open/server-*.log > /dev/null
+      - name: Архивы в черновик релиза
+        if: inputs.release != '' && needs.check.result == 'success'
+        run: |
+          RELEASE="$(jq -r .inputs.release "$GITHUB_EVENT_PATH")"
+          test "$(gh release view "$RELEASE" --json isDraft -q .isDraft)" = true
+          (cd open && sha256sum -c ./*.sha256)
+          gh release upload "$RELEASE" --clobber open/daymoon-server-linux-* open/install.sh > /dev/null
