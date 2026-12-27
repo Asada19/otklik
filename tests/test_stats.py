@@ -256,6 +256,36 @@ def test_opt_out_works_even_when_it_cannot_be_saved(chrome):
         assert "language" not in [e["event"] for e in v.events()]
 
 
+@pytest.mark.parametrize("then", ["остался", "закрыл страницу", "ушёл по ссылке", "был без сети", "открыта вторая вкладка"])
+def test_opt_out_takes_back_what_has_not_left(chrome, then):
+    """Библиотека копит события три секунды, а неотправленные повторяет. После отказа не уходит и то, что было до него."""
+    with visit(chrome, locale="ru-RU") as v:
+        if then == "открыта вторая вкладка":
+            v.page = v.open("ru/").page.context.new_page()
+        p = v.open("ru/privacy/").page
+        if then == "был без сети":
+            p.context.set_offline(True)
+            p.wait_for_timeout(3400)
+        p.locator("[data-stats] button").click()
+        p.context.set_offline(False)
+        if then == "закрыл страницу":
+            p.close()
+            v.page = p.context.new_page()
+        elif then == "ушёл по ссылке":
+            v.open("ru/")
+        assert v.events(8000 if then == "был без сети" else 3400) == []
+
+
+def test_short_visit_is_counted_once(chrome):
+    """Страницу закрыли раньше, чем библиотека отправила накопленное: посещение не потерялось и не удвоилось."""
+    with visit(chrome) as v:
+        p = v.open("privacy/").page
+        assert v.events(0) == []
+        p.close()
+        v.page = p.context.new_page()
+        assert [e["event"] for e in v.events()] == ["$pageview"]
+
+
 def test_quiet_browser_sees_why(chrome):
     with visit(chrome, script=SILENT["Do Not Track"]["script"], locale="ru-RU") as v:
         box = v.open("ru/privacy/").page.locator("[data-stats]")

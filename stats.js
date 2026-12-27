@@ -46,6 +46,8 @@ async function connect() {
     disable_product_tours: true, disable_conversations: true, disable_web_experiments: true, disable_external_dependency_loading: true,
     advanced_disable_flags: true, advanced_disable_toolbar_metrics: true,
   });
+  // Отказ забирает и то, что библиотека накопила или собралась повторить: без этой отметки она не отправит ничего
+  Object.defineProperty(posthog, "__loaded", { get: allowed });
   return (name, props) => posthog.capture(name, props);
 }
 
