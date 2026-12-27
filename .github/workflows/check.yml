@@ -91,3 +91,52 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: windows, path: shots }
+  server:  # команды берём с открытой страницы server/ как есть. Ни ключей, ни данных: на все вопросы настройки отвечает Enter
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-22.04, ubuntu-24.04, ubuntu-24.04-arm] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Команды со страницы
+        run: |
+          curl -fsSL https://asada19.github.io/otklik/server/ -o page.html
+          python3 - <<'END'
+          import html, re
+          blocks = [html.unescape(x) + "\n" for x in re.findall(r"<pre><code>(.*?)</code></pre>", open("page.html", encoding="utf-8").read(), re.S)]
+          for name, part in {"install": "bash install.sh", "remove": "userdel", "docker": "mkdir daymoon", "update": "rm -rf daymoon/app"}.items():
+              (found,) = [x for x in blocks if part in x]
+              open(name + ".sh", "w").write(found)
+          END
+          cat > enter <<'END'
+          #!/bin/bash
+          yes '' | script -qec "$1" /dev/null | sed -E 's/key=[^[:space:]]+/key=…/'
+          exit ${PIPESTATUS[1]}
+          END
+          chmod +x enter
+          if [ "$(uname -m)" = aarch64 ]; then sed -i 's/x86_64/arm64/g' docker.sh update.sh; fi  # так велит страница
+          tail -n +1 install.sh remove.sh docker.sh update.sh
+          echo "VERSION=$(curl -fsSL "$FILES/latest.json" | jq -r .version)" >> "$GITHUB_ENV"
+      - name: Установка, настройка, обновление и удаление
+        run: |
+          mkdir host && cd host  # install.sh со страницы лёг бы поверх нашего файла с тем же именем
+          for i in 1 2; do  # второй раз те же команды обновляют
+            bash -e ../install.sh
+            sudo daymoon status | tee status.txt
+            grep -F "$VERSION" status.txt
+            test "$(ss -ltnH 'sport = :8765' | awk '{print $4}')" = 127.0.0.1:8765  # наружу порт не открыт
+          done
+          ../enter "sudo daymoon setup"
+          sudo systemctl is-active daymoon-server
+          bash -e ../remove.sh
+          test ! -e /opt/daymoon-server && test ! -e /var/lib/daymoon-server
+      - name: То же в Docker
+        run: |
+          mkdir box && cd box
+          head -n -1 ../docker.sh | bash -e  # последняя строка блока — настройка, ей нужен экран
+          ready() { (cd daymoon && docker compose exec -T daymoon daymoon status) | tee status.txt; grep -F "$VERSION" status.txt; }
+          ready
+          (cd daymoon && ../../enter "$(tail -n 1 ../../docker.sh)")
+          grep ^curl ../docker.sh | bash -e
+          bash -e ../update.sh
+          ready
