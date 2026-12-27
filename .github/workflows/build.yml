@@ -153,7 +153,7 @@ jobs:
         run: |
           cd src
           exec > ../logs/build-$RUNNER_OS-6-gatekeeper.log 2>&1
-          uv run python scripts/sign_mac.py check shell/target/release/bundle/macos/Otklik.app
+          uv run python scripts/sign_mac.py check shell/target/release/bundle/macos/*.app
           uv run python scripts/sign_mac.py notarize shell/target/release/bundle/dmg/*.dmg
           uv run python scripts/sign_mac.py check shell/target/release/bundle/dmg/*.dmg
       - if: always() && runner.os == 'macOS'

@@ -17,27 +17,27 @@ jobs:
     timeout-minutes: 15
     steps:
       - run: |
-          curl -sSLO "$FILES/Otklik-mac-arm64.dmg"
+          curl -sSLO "$FILES/Daymoon-mac-arm64.dmg"
           curl -sSLO "$FILES/SHA256SUMS.txt"
           grep mac-arm64.dmg SHA256SUMS.txt | shasum -a 256 -c
-          hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg Otklik-mac-arm64.dmg
-          cp -R /tmp/dmg/Otklik.app /Applications/
-          codesign --verify --deep --strict /Applications/Otklik.app
+          hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg Daymoon-mac-arm64.dmg
+          cp -R /tmp/dmg/Daymoon.app /Applications/
+          codesign --verify --deep --strict /Applications/Daymoon.app
           # С подписью Developer ID Gatekeeper должен принять оба файла с пометкой, какую ставит браузер. У версий без неё не спрашиваем
-          about=$(codesign -dvv /Applications/Otklik.app 2>&1)
+          about=$(codesign -dvv /Applications/Daymoon.app 2>&1)
           if [[ $about == *"Authority=Developer ID Application"* ]]; then
             set -o pipefail
             mkdir marked
-            cp -R /tmp/dmg/Otklik.app Otklik-mac-arm64.dmg marked/
+            cp -R /tmp/dmg/Daymoon.app Daymoon-mac-arm64.dmg marked/
             xattr -rw com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" marked/*
             for f in marked/*; do xcrun stapler validate "$f"; done
-            spctl --assess --verbose --type execute marked/Otklik.app 2>&1 | tee /dev/stderr | grep "source=Notarized Developer ID"
+            spctl --assess --verbose --type execute marked/Daymoon.app 2>&1 | tee /dev/stderr | grep "source=Notarized Developer ID"
             spctl --assess --verbose --type open --context context:primary-signature marked/*.dmg 2>&1 | tee /dev/stderr | grep "source=Notarized Developer ID"
-            syspolicy_check distribution marked/Otklik.app
+            syspolicy_check distribution marked/Daymoon.app
           fi
           sudo rm -rf /Library/Frameworks/Python.framework  # у людей его нет, а приложение могло бы на него опереться
           mkdir shots
-          open /Applications/Otklik.app
+          open /Applications/Daymoon.app
           sleep 40
           screencapture -x shots/mac.png
           pgrep -fl jobhunt-core
@@ -50,18 +50,18 @@ jobs:
     timeout-minutes: 15
     steps:
       - run: |
-          for f in Otklik-linux-amd64.deb Otklik-linux-x86_64.AppImage SHA256SUMS.txt; do curl -sSLO "$FILES/$f"; done
+          for f in Daymoon-linux-amd64.deb Daymoon-linux-x86_64.AppImage SHA256SUMS.txt; do curl -sSLO "$FILES/$f"; done
           grep linux SHA256SUMS.txt | sha256sum -c
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb imagemagick dbus-x11 ./Otklik-linux-amd64.deb
+          sudo apt-get install -y -qq xvfb imagemagick dbus-x11 ./Daymoon-linux-amd64.deb
           mkdir shots
           export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
           Xvfb :99 -screen 0 1400x900x24 & sleep 2
           JOBHUNT_DATA=$(mktemp -d) dbus-run-session -- otklik & sleep 30
           import -window root shots/deb.png
           pkill -x otklik; sleep 5
-          chmod +x Otklik-linux-x86_64.AppImage
-          JOBHUNT_DATA=$(mktemp -d) dbus-run-session -- ./Otklik-linux-x86_64.AppImage & sleep 40
+          chmod +x Daymoon-linux-x86_64.AppImage
+          JOBHUNT_DATA=$(mktemp -d) dbus-run-session -- ./Daymoon-linux-x86_64.AppImage & sleep 40
           import -window root shots/appimage.png
           pgrep -fl jobhunt-core
       - if: always()
@@ -73,12 +73,12 @@ jobs:
     defaults: { run: { shell: pwsh } }
     steps:
       - run: |
-          foreach ($f in "Otklik-windows-x64-setup.exe", "SHA256SUMS.txt") { curl.exe -sSLO "$env:FILES/$f" }
+          foreach ($f in "Daymoon-windows-x64-setup.exe", "SHA256SUMS.txt") { curl.exe -sSLO "$env:FILES/$f" }
           $want = (Select-String windows SHA256SUMS.txt).Line.Split(" ")[0]
-          $got = (Get-FileHash Otklik-windows-x64-setup.exe).Hash.ToLower()
+          $got = (Get-FileHash Daymoon-windows-x64-setup.exe).Hash.ToLower()
           if ($want -ne $got) { throw "контрольная сумма не совпала" }
-          Start-Process -Wait .\Otklik-windows-x64-setup.exe /S
-          Start-Process "$env:LOCALAPPDATA\Otklik\otklik.exe"
+          Start-Process -Wait .\Daymoon-windows-x64-setup.exe /S
+          Start-Process "$env:LOCALAPPDATA\Daymoon\otklik.exe"
           Start-Sleep 40
           mkdir shots | Out-Null
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
