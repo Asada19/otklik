@@ -4,16 +4,16 @@ A desktop app for Mac, Windows and Linux that hunts for jobs while you get on wi
 
 Before version 1.1 the app was called Otklik, so the repository still carries the old name.
 
-- Site: [English](https://asada19.github.io/otklik/), [Русский](https://asada19.github.io/otklik/ru/), [Українська](https://asada19.github.io/otklik/uk/), [Español](https://asada19.github.io/otklik/es/), [Deutsch](https://asada19.github.io/otklik/de/)
+- Site: [English](https://daymoon.site/), [Русский](https://daymoon.site/ru/), [Українська](https://daymoon.site/uk/), [Español](https://daymoon.site/es/), [Deutsch](https://daymoon.site/de/)
 - Download: https://github.com/Asada19/otklik/releases/latest
-- Guide: https://asada19.github.io/otklik/guide/
-- On your own server: https://asada19.github.io/otklik/server/
+- Guide: https://daymoon.site/guide/
+- On your own server: https://daymoon.site/server/
 
 Found a bug? [Tell us](https://github.com/Asada19/otklik/issues/new), in any language: what you did, what you saw, which system you use. Don’t attach your resume or model key, the page is public.
 
 ## По-русски
 
-Daymoon ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, ищет вакансии в открытых Telegram-каналах, на LinkedIn и в ежемесячной теме «Who is hiring?» на Hacker News, оценивает каждую по резюме и твоим правилам и готовит письмо с CV под вакансию. На автопилоте сам пишет рекрутерам из Telegram-каналов и по ссылкам, которые ты вставил, остальное отправляешь ты. Зовёт, когда рекрутер ответил, нашлась редкая вакансия или что-то сломалось. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/ru/guide/), а [здесь](https://asada19.github.io/otklik/ru/server/) про версию для своего сервера.
+Daymoon ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, ищет вакансии в открытых Telegram-каналах, на LinkedIn и в ежемесячной теме «Who is hiring?» на Hacker News, оценивает каждую по резюме и твоим правилам и готовит письмо с CV под вакансию. На автопилоте сам пишет рекрутерам из Telegram-каналов и по ссылкам, которые ты вставил, остальное отправляешь ты. Зовёт, когда рекрутер ответил, нашлась редкая вакансия или что-то сломалось. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://daymoon.site/ru/guide/), а [здесь](https://daymoon.site/ru/server/) про версию для своего сервера.
 
 ## Сайт
 

@@ -12,6 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 i18n/build.py && git diff --exit-code
+      - name: Старые адреса ведут на новый домен
+        run: |  # их открывают вышедшие версии до 1.1.0 включительно и ссылки, которыми уже поделились
+          for path in "" ru/ guide/ ru/server/ "ru/guide/?utm_source=old"; do
+            curl -sIL --retry 3 -o /dev/null -w '%{http_code} %{url_effective}\n' "https://asada19.github.io/otklik/$path" | tee /dev/stderr | grep -qxF "200 https://daymoon.site/$path"
+          done
   mac:
     runs-on: macos-15
     timeout-minutes: 15
@@ -100,7 +105,7 @@ jobs:
     steps:
       - name: Команды со страницы
         run: |
-          curl -fsSL https://asada19.github.io/otklik/server/ -o page.html
+          curl -fsSL https://daymoon.site/server/ -o page.html
           python3 - <<'END'
           import html, re
           blocks = [html.unescape(x) + "\n" for x in re.findall(r"<pre><code>(.*?)</code></pre>", open("page.html", encoding="utf-8").read(), re.S)]

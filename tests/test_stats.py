@@ -156,7 +156,7 @@ def test_a_visit_from_start_to_finish(chrome):
         p = v.page
         for block in ("models", "how", "control", "privacy", "faq", "download"):
             p.locator(f"#{block}").evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})")
-            p.wait_for_timeout(1200)
+            p.wait_for_timeout(2500)  # раздел прочитан через секунду, остальное — запас для загруженного компьютера
         p.locator(".faq summary").nth(2).click()
         p.locator(".faq summary").nth(2).click()  # закрыл: второй раз не считаем
         p.locator("#download [data-get] a").first.click()
@@ -523,6 +523,18 @@ def test_ready_to_publish():
     assert "@" in contact, "впиши CONTACT в config.js и собери страницы: python3 i18n/build.py"
     for lang in LANGS:
         assert f'href="mailto:{contact}">{contact}</a>' in (ROOT / lang / "privacy" / "index.html").read_text(encoding="utf-8")
+
+
+def test_the_move_is_finished():
+    """Сайт живёт на своём домене: он и в CNAME, без которого отправка отвяжет домен, и на страницах, а прежнего адреса нет нигде.
+    «Не считать меня» браузер помнит отдельно для каждого адреса, и страница о приватности говорит, что нажать надо ещё раз."""
+    assert SITE == "https://daymoon.site/" and (ROOT / "CNAME").read_text(encoding="utf-8").split() == ["daymoon.site"]
+    pages = [p for p in ROOT.rglob("*") if p.suffix in (".html", ".xml", ".md", ".js", ".css") and ".git" not in p.parts]
+    assert len(pages) > 30 and not [p for p in pages if "github.io" in p.read_text(encoding="utf-8")]
+    for lang in LANGS:
+        text = (ROOT / lang / "privacy" / "index.html").read_text(encoding="utf-8")
+        moved = re.search(r'<h3 id="site-off">.*?data-stats="on"', text, re.S)[0]
+        assert moved.count("daymoon.site") == 1, lang
 
 
 @pytest.mark.parametrize("lang", LANGS)
