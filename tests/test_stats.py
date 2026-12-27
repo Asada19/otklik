@@ -165,7 +165,8 @@ def test_a_visit_from_start_to_finish(chrome):
             ("$pageview", {}), ("question", {"id": "price"}), ("download", {"file": "dmg", "os": "mac", "place": "download"}),
             ("download", {"file": "AppImage", "os": "linux", "place": "download"}), ("guide", {"place": "download"}),
             ("$pageview", {}), ("language", {"to": "de", "via": "menu"}), ("$pageview", {})]
-        assert [x[1]["id"] for x in got if x[0] == "section"] == ["models", "how", "control", "privacy", "faq", "download"]
+        # каждый раздел один раз; порядок не проверяем: страница открылась на «how», и на загруженном компьютере он успевает стать первым
+        assert sorted(x[1]["id"] for x in got if x[0] == "section") == sorted(["models", "how", "control", "privacy", "faq", "download"])
         assert [(e["properties"]["page"], e["properties"]["lang"]) for e in v.events(0) if e["event"] == "$pageview"] == [("home", "ru"), ("guide", "ru"), ("guide", "de")]
         first = v.events(0)[0]["properties"]
         assert (first["utm_source"], first["utm_campaign"], first["$referring_domain"], first["$current_url"]) == ("habr", "launch", "www.google.com", v.site + "ru/")
@@ -309,6 +310,70 @@ def test_pages_fit_and_links_work(chrome, lang, width):
                     html = (ROOT / file / "index.html").read_text(encoding="utf-8")
                     assert not anchor or f'id="{anchor}"' in html, href
         assert errors == []
+
+
+COPY = {"": ("Copy", "Copied"), "ru/": ("Скопировать", "Скопировано"), "uk/": ("Скопіювати", "Скопійовано"), "es/": ("Copiar", "Copiado"), "de/": ("Kopieren", "Kopiert")}
+CLIPBOARD = "Object.defineProperty(navigator, 'clipboard', {value: {writeText: async (text) => { %s }}});"
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_commands_are_copied_whole(chrome, lang):
+    """У каждой команды кнопка на языке страницы: копирует всё, что в блоке, и в статистику об этом ничего не уходит."""
+    with visit(chrome, script=CLIPBOARD % "window.copied = text;") as v:
+        for path in ("guide/", "server/"):
+            p = v.open(lang + path).page
+            blocks = p.locator(".text pre")
+            texts = blocks.all_text_contents()
+            buttons = p.locator(".code button")
+            assert texts and buttons.count() == len(texts) == p.locator(".code").count()
+            for i, text in enumerate(texts):
+                before, after = (buttons.nth(i).get_by_text(x, exact=True) for x in COPY[lang])
+                assert before.is_visible() and not after.is_visible()
+                buttons.nth(i).click()
+                after.wait_for()
+                assert not before.is_visible() and p.evaluate("copied") == text
+            before.wait_for()  # надпись возвращается сама
+        assert {e["event"] for e in v.events()} == {"$pageview"}
+
+
+@pytest.mark.parametrize("width", [360, 1280])
+def test_long_command_shows_that_it_goes_on(chrome, width):
+    """Строка, которой не хватило места, у края бледнеет, пока её не долистали. Короткая команда цела."""
+    with visit(chrome, viewport={"width": width, "height": 800}) as v:
+        p = v.open("server/").page
+        long, short = (p.locator(".code", has_text=x).first for x in ("install.sh", "daymoon setup"))
+        fades = "e => getComputedStyle(e.querySelector('pre')).maskImage !== 'none'"
+        assert long.evaluate(fades) and not short.evaluate(fades)
+        text, button = (long.locator(x).bounding_box() for x in ("pre", "button"))  # кнопка не лежит на тексте: рядом с ним или под ним
+        assert text["x"] + text["width"] <= button["x"] or text["y"] + text["height"] <= button["y"]
+        block = long.bounding_box()
+        assert block["y"] + block["height"] - button["y"] - button["height"] >= 10  # и не прилипла к нижнему краю
+        long.locator("pre").evaluate("e => { e.scrollLeft = e.scrollWidth; }")
+        p.wait_for_function("e => getComputedStyle(e.querySelector('pre')).maskImage === 'none'", arg=long.element_handle())
+
+
+def test_command_is_selected_when_it_cannot_be_copied(chrome):
+    with visit(chrome, script=CLIPBOARD % "throw new DOMException('no', 'NotAllowedError');") as v:
+        p = v.open("server/").page
+        block = p.locator(".code").first
+        block.locator("button").click()
+        p.wait_for_function("getSelection().toString().length > 0")
+        assert p.evaluate("getSelection().toString().trim()") == block.locator("pre").text_content().strip()
+        assert block.get_by_text("Copy", exact=True).is_visible()  # «скопировано» не говорим
+    with visit(chrome, java_script_enabled=False) as v:  # без скрипта кнопок нет, команды на месте
+        p = v.open("server/").page
+        assert p.locator(".text pre").first.is_visible() and p.locator(".text pre + button, .code").count() == 0
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_own_server_is_easy_to_find(chrome, lang):
+    """О своём сервере говорят строка «Компьютер» на главной и подвал каждой страницы, а не только закрытый вопрос."""
+    with visit(chrome) as v:
+        p = v.open(lang).page
+        assert p.locator("#privacy dd").last.locator("a").evaluate_all("all => all.map(a => a.href)") == [f"{v.site}{lang}server/"]
+        for path in ("", "guide/", "privacy/", "server/"):
+            p = v.open(lang + path).page
+            assert p.locator("footer.foot nav").first.locator("a").evaluate_all("all => all.map(a => a.href)").count(f"{v.site}{lang}server/") == 1, path
 
 
 @pytest.mark.parametrize("script", [True, False])

@@ -340,6 +340,14 @@ section { padding-block: var(--gap) 0; }
 .text code { color: var(--ink); font: 400 .86em/1.5 var(--mono); overflow-wrap: anywhere; font-variant-ligatures: none; }
 .text pre { margin: 16px 0 0; padding: 15px 18px; border-radius: 14px; background: var(--card); overflow-x: auto; }
 .text pre code { overflow-wrap: normal; font-size: 13.5px; }
+/* команда с кнопкой «Скопировать», её добавляет site.js; строка, которой не хватило места, у края бледнеет */
+.code { display: flex; align-items: flex-start; margin-top: 16px; border-radius: 14px; background: var(--card); }
+.code pre { flex: 1; min-width: 0; margin: 0; background: none; }
+.code.more pre { mask-image: linear-gradient(to left, transparent, #000 56px); }
+.code button { display: grid; flex: none; margin: 12px 12px 12px 0; padding: 7px 13px; border: 0; border-radius: 99px; background: var(--card-hi); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 13.5px; line-height: 1.4; }
+.code button:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.code button:focus-visible { border-radius: 99px; }
+.code span { grid-area: 1 / 1; } .code button:not(.done) span + span, .code .done span:first-child { visibility: hidden; }
 .text table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
 .text th { padding: 0 20px 10px 0; color: var(--muted); font-weight: 400; font-size: 14.5px; text-align: left; }
 .text td { padding: 14px 20px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
@@ -395,6 +403,7 @@ section { padding-block: var(--gap) 0; }
   .text table, .text tbody, .text tr, .text td { display: block; }
   .text tr { padding: 14px 0; border-top: 1px solid var(--line); }
   .text td { padding: 2px 0; border: 0; }
+  .code { display: grid; grid-template-columns: minmax(0, 1fr); } .code button { justify-self: start; margin: 0 0 14px 18px; }  /* рядом с кнопкой не поместилась бы и короткая команда */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

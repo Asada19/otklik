@@ -86,6 +86,27 @@ if (phone) {
   }
 }
 
+// ---------- команды ----------
+// У каждой команды своя кнопка «Скопировать»: её слова лежат на странице в <template>. Видна ли строка до конца, следим сами.
+const sample = document.getElementById("copy");
+if (sample) for (const pre of document.querySelectorAll(".text pre")) {
+  const box = document.createElement("div"), button = sample.content.firstElementChild.cloneNode(true);
+  const edge = () => box.classList.toggle("more", pre.scrollWidth - pre.clientWidth - pre.scrollLeft > 1);
+  let timer = 0;
+  box.className = "code";
+  pre.before(box);
+  box.append(pre, button);
+  pre.addEventListener("scroll", edge, { passive: true });
+  new ResizeObserver(edge).observe(pre);
+  document.fonts.ready.then(edge);
+  button.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); } catch { getSelection().selectAllChildren(pre); return; }  // не дали: выделяем, остаётся нажать «Копировать»
+    clearTimeout(timer);
+    button.classList.add("done");
+    timer = setTimeout(() => button.classList.remove("done"), 2000);
+  });
+}
+
 // ---------- язык ----------
 // Страница на другом языке, чем браузер: предлагаем его язык один раз, сами никуда не уводим.
 const OFFER = {
