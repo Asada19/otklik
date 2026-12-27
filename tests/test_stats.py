@@ -332,13 +332,17 @@ def test_privacy_page_names_every_event():
     assert {n: set(re.findall(r'"([^"]+)"', f)) for n, f in re.findall(r"([$\w]+): \[(.*?)\]", listed)} == OWN
 
 
-def move(folder, site):
-    """Переезд: поменять адрес в config.js и пересобрать."""
+def build(folder, site=SITE, contact="data@example.org"):
     config = (folder / "config.js").read_text(encoding="utf-8")
-    for name, value in (("SITE", site), ("CONTACT", "data@example.org")):
+    for name, value in (("SITE", site), ("CONTACT", contact)):
         config = re.sub(rf'{name} = "[^"]*"', f'{name} = "{value}"', config)
     (folder / "config.js").write_text(config, encoding="utf-8")
-    subprocess.run([sys.executable, folder / "i18n" / "build.py"], check=True, capture_output=True)
+    return subprocess.run([sys.executable, folder / "i18n" / "build.py"], check=False, capture_output=True, encoding="utf-8")
+
+
+def move(folder, site):
+    """Переезд: поменять адрес в config.js и пересобрать."""
+    assert (run := build(folder, site)).returncode == 0, run.stderr
     return {p.relative_to(folder).as_posix(): p.read_text(encoding="utf-8") for p in folder.rglob("*") if p.suffix in (".html", ".xml", ".md") or p.name == "CNAME"}
 
 
@@ -363,6 +367,23 @@ def test_moving_the_site_is_one_line(copy):
                 assert f'hreflang="x-default" href="{site}{path}">' in page and f'content="{site}media/og-{lang.strip("/") or "en"}.png">' in page
             assert '<a class="contact" href="mailto:data@example.org">data@example.org</a>' in pages[f"{lang}privacy/index.html"]
     assert move(copy, home) == there and move(copy, folder) == first  # второй раз ничего не портит, и вернуться можно так же
+
+
+def test_build_fails_without_a_contact(copy):
+    """Без почты страницы пишутся, чтобы их посмотреть, но сборка завершается ошибкой: на этом остановится и check.yml."""
+    page = copy / "de" / "privacy" / "index.html"
+    page.unlink()
+    run = build(copy, contact="")
+    assert run.returncode == 1 and "CONTACT" in run.stderr and page.is_file()
+    assert (run := build(copy)).returncode == 0 and not run.stderr
+
+
+def test_ready_to_publish():
+    """Единственная проверка, которая остаётся красной, пока почта для вопросов о данных не вписана: выкладывать сайт рано."""
+    contact = re.search(r'CONTACT = "([^"]*)"', (ROOT / "config.js").read_text(encoding="utf-8"))[1]
+    assert "@" in contact, "впиши CONTACT в config.js и собери страницы: python3 i18n/build.py"
+    for lang in LANGS:
+        assert f'href="mailto:{contact}">{contact}</a>' in (ROOT / lang / "privacy" / "index.html").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("lang", LANGS)

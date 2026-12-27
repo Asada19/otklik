@@ -7,7 +7,7 @@ permissions:
 env:
   FILES: https://github.com/Asada19/otklik/releases/latest/download
 jobs:
-  pages:  # переводы полные, а страницы на других языках собраны из нынешних русских
+  pages:  # переводы полные, страницы на других языках собраны из нынешних русских, почта CONTACT вписана в config.js
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
