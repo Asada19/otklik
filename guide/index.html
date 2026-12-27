@@ -71,6 +71,7 @@
     <a href="#forms">Forms on websites</a>
     <a href="#channels">Channels</a>
     <a href="#linkedin">LinkedIn</a>
+    <a href="#hackernews">Hacker News</a>
     <a href="#profiles">Several profiles</a>
     <a href="#programs">Other programs</a>
     <a href="#update">Updates</a>
@@ -115,14 +116,15 @@
       <li><b>Model.</b> What scores jobs and writes messages. <a href="#model">What to choose</a>.</li>
       <li><b>Resume.</b> Drop the file into the window. While it’s being read, tags appear: profession, skills, work format. Click a tag to remove one you don’t need.</li>
       <li><b>Telegram and email.</b> Where applications are sent from. Connect just one, or skip both: then the app prepares the text and you send it.</li>
-      <li><b>Threshold and limit.</b> The score from which it writes without you, how many applications a day, and whether to start with your computer.</li>
+      <li><b>Threshold and limit.</b> The score from which it writes without you, how many applications a day, whether to search LinkedIn and whether to start with your computer.</li>
     </ol>
     <p>Then Home opens: the main screen, where you see what’s going on. Channels are read right away for the last three days, then checked every half hour.</p>
 
     <h2 id="model">Model</h2>
     <p>The model reads every job, compares it with your search and resume, scores it and writes the message. Without one, jobs are picked only by keywords and autopilot doesn’t work.</p>
-    <h3>With a subscription, no key</h3>
-    <p>If one of these programs is on your computer and you’re logged in to it, the app finds it and offers to connect. Requests go through your subscription and count towards its limits.</p>
+    <h3>Claude Code or Codex, no key</h3>
+    <p>If Claude Code or Codex is already on your computer and you’re logged in to it, the app finds it and offers to connect. Installing the program and logging in is up to you.</p>
+    <p>The app starts that program and hands it a request, just as if you had typed it in a terminal. Daymoon has no Claude or ChatGPT login of its own, and it doesn’t read, store or send your subscription tokens. Requests count towards your subscription limits.</p>
     <table>
       <thead><tr><th>Program</th><th>What you need</th><th>How to log in</th></tr></thead>
       <tbody>
@@ -190,6 +192,7 @@
     <p>Every half hour the app reads new posts, scores them, puts together a message and a CV and sends them if all of this is true:</p>
     <ul>
       <li>the score is at or above your threshold, 8 out of 10 at first;</li>
+      <li>the job comes from a Telegram channel: autopilot doesn’t write about jobs found on LinkedIn or Hacker News;</li>
       <li>the job has the recruiter’s Telegram or email, and you’ve connected that channel;</li>
       <li>nothing is missing from the message: no question in the post is left unanswered;</li>
       <li>the daily limit isn’t used up: it’s 6 applications at first, you can set it to 20 at most, and on Telegram no more than 10 go to people you don’t know.</li>
@@ -201,6 +204,7 @@
     <h2 id="rules">Rules</h2>
     <p>There is a field at the bottom of Home. Type a rule in plain words: “no crypto”, “remote only”, “no night shifts”. A job that breaks even one gets no more than 3 out of 10. If the post doesn’t mention it, the rule isn’t considered broken.</p>
     <p>A new rule works at once: anything autopilot was about to send is scored again first.</p>
+    <p>The minimum salary can be in any of 41 currencies, and the model converts a range in another currency only roughly.</p>
     <p>Active rules are shown above the field and in Settings, on the “Auto-send” tab. The cross removes a rule. You can also paste a link to a job into the same field: the app reads and scores it.</p>
 
     <h2 id="tray">Menu bar and quitting</h2>
@@ -209,17 +213,19 @@
     <p>If you want closing the window to quit the app, turn off “Keep running after the window is closed” in Settings. On Linux not every desktop shows the icon: GNOME needs the AppIndicator extension. Without the icon, closing the window quits the app too.</p>
 
     <h2 id="notices">Notifications</h2>
-    <p>They arrive in three cases:</p>
+    <p>They arrive in four cases:</p>
     <ul>
       <li>a recruiter replied with something real: a question, an interview, an offer;</li>
       <li>there’s a job scored 9 or 10 out of 10 that autopilot won’t send by itself, twice a day at most;</li>
-      <li>autopilot stopped: Telegram asks you to log in again, the mailbox rejected the password or the model doesn’t respond, once a day at most.</li>
+      <li>autopilot stopped: Telegram asks you to log in again, the mailbox rejected the password, the password storage didn’t open, the model doesn’t respond or its balance has run out, once a day at most for each reason;</li>
+      <li>you close the window for the first time: the notification reminds you where the icon is.</li>
     </ul>
-    <p>One more arrives the first time you close the window, to remind you where the icon is. Clicking a notification opens the right place. You can turn them all off in Settings, under “Running in the background”.</p>
+    <p>Rejections and automatic replies are noted quietly. If there are more than two pieces of news at once, they come as one notification. Clicking it opens the right place. You can turn notifications off in Settings, under “Running in the background”.</p>
     <p>While you’re in the app window there are no notifications: it’s all on Home anyway. If they don’t arrive with the window closed either, check that they’re allowed for Daymoon in your system settings. On a Mac, permission is requested before the first one.</p>
 
     <h2 id="autostart">Start with the computer</h2>
     <p>At the last step of the first launch it’s already on, and you can turn it off there. Later you change it in Settings, under “Running in the background”. The app starts with your computer and lives in its icon, with no window. On a Mac, drag it to Applications first: it can’t start by itself from the DMG.</p>
+    <p>In the same place there’s “Stay awake while plugged in”, off at first: while autopilot is working, a plugged-in computer won’t go to sleep by itself, but a laptop with its lid closed usually does anyway.</p>
 
     <h2 id="pro">Pro mode</h2>
     <p>The switch is at the top of the window. In Simple mode Home is all you need. Pro adds two sections: “Jobs”, the full list with scores and reasons, and “Forms”.</p>
@@ -241,6 +247,10 @@
     <p>On the “Sources” tab there is a switch called “Search LinkedIn too”, off at first. Turn it on, and every three hours the app looks for new jobs in your profession: remote ones worldwide and those in your country. From there they are handled like jobs from channels: a score, a message and a CV.</p>
     <p>You don’t need to sign in to LinkedIn: the app looks at pages open to everyone, and your account is not involved. But LinkedIn’s rules forbid programs from collecting jobs even this way, so it’s up to you whether to turn it on. If LinkedIn asks to wait, the app pauses for a few hours and carries on by itself.</p>
     <p>These jobs rarely include a recruiter’s contact: people usually apply on the company’s website or on LinkedIn itself. The app prepares the message and the CV, and you send them.</p>
+
+    <h2 id="hackernews">Hacker News</h2>
+    <p>Every month Hacker News runs a “Who is hiring?” thread where companies post who they need, in English. The app looks in every six hours and picks the jobs in your profession; there’s nothing to sign in to. This search is on from the start if you’re looking for jobs in English. You can turn it off on the “Sources” tab, with the “Search Hacker News too” switch.</p>
+    <p>The app prepares the message and the CV, and you send them. Autopilot never writes there: the thread asks people to apply personally, and readers complain about messages from programs.</p>
 
     <h2 id="profiles">Several profiles</h2>
     <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, daily limits, LinkedIn login and LinkedIn search are shared.</p>
@@ -277,7 +287,7 @@
       <li><b>To the model you chose.</b> Job posts, your resume without phone and email, recruiters’ replies. On import it reads the whole resume file. If the model is on your computer, nothing leaves it.</li>
       <li><b>To the recruiter.</b> A message and a CV from your Telegram account or your email.</li>
       <li><b>To the employer’s website.</b> The answers in a form, if you fill it in through the app. For this the model also gets your phone and email.</li>
-      <li><b>To job sites.</b> The app itself opens channels on t.me and the job pages linked in posts. These sites see your IP address and that Daymoon opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
+      <li><b>To job sites.</b> The app itself opens channels on t.me, the Hacker News thread (through hn.algolia.com) and the job pages linked in posts. These sites see your IP address, and often that Daymoon opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
       <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings: “Auto-send”, “Details”, “Watch for replies”.</li>
       <li><b>To other programs.</b> Only if you connect Daymoon to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
       <li><b>To GitHub.</b> A check for a new version. All it says about you is your IP address.</li>
@@ -290,7 +300,7 @@
     <h3>Will it write to the same person twice?</h3>
     <p>Not on its own. A job posted in several channels counts as one. If the same recruiter or the same company has another opening, autopilot leaves it: it waits for you on Home with a note of when you wrote to them.</p>
     <h3>Which model should I choose?</h3>
-    <p>If you have Claude Code or Codex, use them: no key needed, your Claude Pro, Max or ChatGPT subscription does the work. No subscription? Start with Gemini: it has a free tier and needs no card, but on the free tier Google may use your requests to improve its products. If Gemini isn’t available in your country, take DeepSeek: it’s cheap, and you top up the balance in advance. If your resume must not leave your computer, run a model there. <a href="#model">How to connect one</a>.</p>
+    <p>If you already have Claude Code or Codex on your computer, use them: no key needed, they count towards your subscription limits. If not, start with Gemini: it has a free tier and needs no card, but on the free tier Google may use your requests to improve its products. If Gemini isn’t available in your country, take DeepSeek: it’s cheap, and you top up the balance in advance. If your resume must not leave your computer, run a model there. <a href="#model">How to connect one</a>.</p>
     <h3>Can I use it without a model?</h3>
     <p>You can search: jobs are picked by keywords, with salary and contact if the post gives them. There are no scores, messages, tailored CVs or autopilot without a model.</p>
     <h3>Which languages does it speak?</h3>
@@ -323,7 +333,7 @@
       <p>Hunts for jobs in the background while you get on with your day. For Mac, Windows and Linux.</p></div>
     <nav aria-label="App"><h2>App</h2><a href="../#how">How it works</a><a href="../#privacy">Data and risks</a><a href="../#faq">Questions</a><a href="./">Guide</a><a href="../privacy/">Privacy</a></nav>
     <nav aria-label="Contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Report a bug</a><a href="https://github.com/Asada19/otklik/releases">All versions</a></nav>
-    <p class="legal">© 2026 Daymoon. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect. The site counts visits without cookies: <a href="../privacy/#site">what exactly</a>.</p>
+    <p class="legal">© 2026 Daymoon. Not affiliated with Telegram, LinkedIn, Hacker News, Anthropic, OpenAI or any other service it works with. The site counts visits without cookies: <a href="../privacy/#site">what exactly</a>.</p>
   </div>
 </footer>
 </body>

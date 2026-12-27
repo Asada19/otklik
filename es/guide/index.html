@@ -71,6 +71,7 @@
     <a href="#forms">Formularios en webs</a>
     <a href="#channels">Canales</a>
     <a href="#linkedin">LinkedIn</a>
+    <a href="#hackernews">Hacker News</a>
     <a href="#profiles">Varios perfiles</a>
     <a href="#programs">Otros programas</a>
     <a href="#update">Actualización</a>
@@ -115,14 +116,15 @@
       <li><b>Modelo.</b> Quién puntúa las ofertas y escribe los mensajes. <a href="#model">Cuál elegir</a>.</li>
       <li><b>Currículum.</b> Suelta el archivo en la ventana. Mientras se lee aparecen etiquetas: profesión, habilidades, formato. Pulsa una etiqueta para quitarla si sobra.</li>
       <li><b>Telegram y correo.</b> Desde dónde saldrán las candidaturas. Puedes conectar solo uno o saltártelo: entonces la app prepara el texto y lo envías tú.</li>
-      <li><b>Nota mínima y límite.</b> A partir de qué nota escribir sin ti, cuántas candidaturas al día y si la app arranca con el ordenador.</li>
+      <li><b>Nota mínima y límite.</b> A partir de qué nota escribir sin ti, cuántas candidaturas al día, si buscar en LinkedIn y si la app arranca con el ordenador.</li>
     </ol>
     <p>Después se abre Inicio: la pantalla principal, donde ves qué está pasando. Los canales se leen enseguida desde hace tres días y luego se comprueban cada media hora.</p>
 
     <h2 id="model">Modelo</h2>
     <p>El modelo lee cada oferta, la compara con tu búsqueda y tu currículum, le pone nota y escribe el mensaje. Sin él las ofertas se eligen solo por palabras y el piloto automático no funciona.</p>
-    <h3>Con suscripción, sin clave</h3>
-    <p>Si en el ordenador está uno de estos programas y has iniciado sesión en él, la app lo encuentra y ofrece conectarlo. Las peticiones van por tu suscripción y gastan su límite.</p>
+    <h3>Claude Code o Codex, sin clave</h3>
+    <p>Si en el ordenador ya está Claude Code o Codex y has iniciado sesión en él, la app lo encuentra y ofrece conectarlo. Instalar el programa e iniciar sesión te toca a ti.</p>
+    <p>La app ejecuta ese programa y le pasa una petición, como si la escribieras en la terminal. Daymoon no tiene su propia pantalla para entrar en Claude o ChatGPT, y no lee, guarda ni envía los tokens de tu suscripción. Las peticiones gastan los límites de tu suscripción.</p>
     <table>
       <thead><tr><th>Programa</th><th>Qué hace falta</th><th>Cómo entrar</th></tr></thead>
       <tbody>
@@ -190,6 +192,7 @@
     <p>Cada media hora la app lee los mensajes nuevos, los puntúa, prepara el mensaje y el CV y los envía si se cumple todo esto:</p>
     <ul>
       <li>la nota llega al mínimo, que al principio es 8 de 10;</li>
+      <li>la oferta viene de un canal de Telegram: por las de LinkedIn y Hacker News el piloto automático no escribe;</li>
       <li>la oferta tiene el Telegram o el correo del reclutador y ese canal está conectado;</li>
       <li>al mensaje no le falta nada: ninguna pregunta de la oferta queda sin respuesta;</li>
       <li>queda límite para hoy: al principio son 6 candidaturas, no se pueden poner más de 20 y en Telegram, como mucho 10 a desconocidos.</li>
@@ -201,6 +204,7 @@
     <h2 id="rules">Reglas</h2>
     <p>Abajo, en Inicio, hay un campo. Escribe una regla con palabras normales: «nada de cripto», «solo remoto», «sin guardias de noche». Una oferta que incumpla alguna recibe como mucho un 3 de 10. Si el anuncio no dice nada al respecto, la regla no cuenta como incumplida.</p>
     <p>Una regla nueva funciona al momento: lo que el piloto automático iba a enviar se vuelve a puntuar antes.</p>
+    <p>El sueldo mínimo puede estar en cualquiera de 41 monedas, y si la oferta está en otra, el modelo la convierte solo de forma aproximada.</p>
     <p>Las reglas activas se ven encima del campo y en Ajustes, pestaña «Envío automático». La cruz quita una regla. En el mismo campo puedes pegar el enlace de una oferta: la app la lee y la puntúa.</p>
 
     <h2 id="tray">Barra de menús y salida</h2>
@@ -209,17 +213,19 @@
     <p>Si quieres que al cerrar la ventana se cierre la app, apaga en Ajustes «Seguir tras cerrar la ventana». En Linux no todos los escritorios muestran el icono: GNOME necesita la extensión AppIndicator. Si no hay icono, cerrar la ventana cierra también la app.</p>
 
     <h2 id="notices">Notificaciones</h2>
-    <p>Llegan en tres casos:</p>
+    <p>Llegan en cuatro casos:</p>
     <ul>
       <li>el reclutador responde de verdad: pregunta algo, te invita a una entrevista o manda una oferta;</li>
       <li>hay una oferta de 9 o 10 de 10 que el piloto automático no enviará solo, dos veces al día como mucho;</li>
-      <li>el piloto automático se ha parado: Telegram pide entrar de nuevo, el correo no aceptó la contraseña o el modelo no responde, una vez al día como mucho.</li>
+      <li>el piloto automático se ha parado: Telegram pide entrar de nuevo, el correo no aceptó la contraseña, no se abrió el almacén de contraseñas, el modelo no responde o se acabó su saldo, una vez al día como mucho por cada motivo;</li>
+      <li>cierras la ventana por primera vez: la notificación te recuerda dónde está el icono.</li>
     </ul>
-    <p>Llega una más la primera vez que cierras la ventana, para recordarte dónde está el icono. Al pulsar una notificación se abre el sitio que toca. Puedes apagarlas todas en Ajustes, apartado «En segundo plano».</p>
+    <p>Los rechazos y las respuestas automáticas se anotan sin molestar. Si hay más de dos novedades a la vez, llegan en una sola notificación. Al pulsarla se abre el sitio que toca. Puedes apagar las notificaciones en Ajustes, apartado «En segundo plano».</p>
     <p>Mientras estás en la ventana de la app no hay notificaciones: todo está en Inicio. Si tampoco llegan con la ventana cerrada, mira si están permitidas para Daymoon en los ajustes del sistema. En el Mac el permiso se pide antes de la primera.</p>
 
     <h2 id="autostart">Arranque automático</h2>
     <p>En el último paso del primer inicio ya viene activado, y allí mismo lo puedes apagar. Después se cambia en Ajustes, apartado «En segundo plano». La app arranca con el ordenador y vive en su icono, sin ventana. En el Mac arrástrala antes a Aplicaciones: desde el DMG no puede arrancar sola.</p>
+    <p>Ahí mismo está «No entrar en reposo mientras está enchufado», al principio apagado: mientras trabaja el piloto automático, el ordenador enchufado no entra en reposo solo, pero un portátil cerrado suele hacerlo de todos modos.</p>
 
     <h2 id="pro">Modo Pro</h2>
     <p>El interruptor está arriba en la ventana. En el modo Simple basta con Inicio. En Pro aparecen dos apartados más: «Ofertas», la lista completa con notas y motivos, y «Formularios».</p>
@@ -241,6 +247,10 @@
     <p>En la pestaña «Fuentes» está el interruptor «Buscar también en LinkedIn», al principio apagado. Si lo activas, la app busca cada tres horas ofertas nuevas de tu profesión: en remoto en todo el mundo y en tu país. Después las trata como las de los canales: puntuación, mensaje y CV.</p>
     <p>No hace falta iniciar sesión en LinkedIn: la app mira páginas abiertas a todos y tu cuenta no interviene. Pero las normas de LinkedIn prohíben que los programas recopilen ofertas incluso así, de modo que tú decides si activarlo. Si LinkedIn pide esperar, la app hace una pausa de unas horas y sigue sola.</p>
     <p>Estas ofertas casi nunca traen el contacto del reclutador: lo normal es presentarse en la web de la empresa o en el propio LinkedIn. La app prepara el mensaje y el CV, y tú los envías.</p>
+
+    <h2 id="hackernews">Hacker News</h2>
+    <p>Cada mes hay en Hacker News un hilo «Who is hiring?» donde las empresas cuentan, en inglés, a quién buscan. La app lo mira cada seis horas y recoge las ofertas de tu profesión; no hay que iniciar sesión en ningún sitio. Esta búsqueda está activada desde el principio si buscas ofertas en inglés. Se apaga en la pestaña «Fuentes», con el interruptor «Buscar también en Hacker News».</p>
+    <p>La app prepara el mensaje y el CV, y tú los envías. El piloto automático nunca escribe allí: en el hilo piden que cada uno escriba en persona y se quejan de los mensajes de programas.</p>
 
     <h2 id="profiles">Varios perfiles</h2>
     <p>Si buscas en dos direcciones o quieres probar otro currículum, crea otro perfil. Cada uno tiene su currículum, su búsqueda y sus reglas, sus ofertas, notas y candidaturas. El modelo, el idioma, Telegram, el correo, los límites diarios, la sesión y la búsqueda de LinkedIn son comunes.</p>
@@ -277,7 +287,7 @@
       <li><b>Al modelo que elegiste.</b> El texto de las ofertas, el currículum sin teléfono ni correo, las respuestas de los reclutadores. Al importar el currículum, lee el archivo entero. Si el modelo está en tu ordenador, no sale nada.</li>
       <li><b>Al reclutador.</b> Un mensaje y el CV desde tu cuenta de Telegram o tu correo.</li>
       <li><b>A la web de la empresa.</b> Las respuestas del formulario, si lo rellenas con la app. Para eso el modelo recibe también tu teléfono y tu correo.</li>
-      <li><b>A las webs de empleo.</b> La app abre por su cuenta los canales en t.me y las páginas de las ofertas enlazadas en los mensajes. Esas webs ven tu dirección IP y que la página la ha abierto Daymoon. Si activas la búsqueda en LinkedIn, LinkedIn verá también lo que buscas: tu profesión, tus habilidades principales y tu país.</li>
+      <li><b>A las webs de empleo.</b> La app abre por su cuenta los canales en t.me, el hilo de Hacker News (a través de hn.algolia.com) y las páginas de las ofertas enlazadas en los mensajes. Esas webs ven tu dirección IP y, a menudo, que la página la ha abierto Daymoon. Si activas la búsqueda en LinkedIn, LinkedIn verá también lo que buscas: tu profesión, tus habilidades principales y tu país.</li>
       <li><b>A Telegram y al servicio de correo.</b> Lo mismo que en una conversación normal. Solo se abren los chats con las personas a las que has escrito. En el correo, las respuestas se buscan por la dirección del reclutador, por el dominio o por el nombre de la empresa, así que el modelo puede leer también un correo de esa empresa, o que la mencione, sin relación con tu candidatura. Se apaga en Ajustes: «Envío automático», «Más opciones», «Seguir las respuestas».</li>
       <li><b>A otros programas.</b> Solo si conectas Daymoon con ellos. Entonces Claude, Cursor u otro programa verá las ofertas, los borradores, tu búsqueda y tu currículum con el teléfono y el correo.</li>
       <li><b>A GitHub.</b> Solo la consulta de si hay una versión nueva. De ti solo ve tu dirección IP.</li>
@@ -290,7 +300,7 @@
     <h3>¿Escribirá dos veces a la misma persona?</h3>
     <p>Por su cuenta, no. Una oferta publicada en varios canales cuenta como una. Si el mismo reclutador o la misma empresa tienen otra, el piloto automático no la toca: te espera en Inicio con la fecha en que les escribiste.</p>
     <h3>¿Qué modelo elijo?</h3>
-    <p>Si tienes Claude Code o Codex, úsalos: no hace falta clave, trabaja tu suscripción a Claude Pro, Max o ChatGPT. ¿Sin suscripción? Empieza con Gemini: tiene un límite gratuito y no pide tarjeta, pero en el plan gratuito Google puede usar tus peticiones para mejorar sus productos. Si Gemini no está en tu país, prueba DeepSeek: es barato y el saldo se recarga por adelantado. Si tu currículum no debe salir del ordenador, ejecuta el modelo en él. <a href="#model">Cómo conectarlo</a>.</p>
+    <p>Si ya tienes Claude Code o Codex en el ordenador, úsalos: no hace falta clave, gastan los límites de tu suscripción. Si no, empieza con Gemini: tiene un límite gratuito y no pide tarjeta, pero en el plan gratuito Google puede usar tus peticiones para mejorar sus productos. Si Gemini no está en tu país, prueba DeepSeek: es barato y el saldo se recarga por adelantado. Si tu currículum no debe salir del ordenador, ejecuta el modelo en él. <a href="#model">Cómo conectarlo</a>.</p>
     <h3>¿Se puede usar sin modelo?</h3>
     <p>Buscar sí: las ofertas se eligen por palabras, con sueldo y contacto si aparecen. Sin modelo no hay notas, mensajes, CV a medida ni piloto automático.</p>
     <h3>¿En qué idiomas funciona?</h3>
@@ -323,7 +333,7 @@
       <p>Busca trabajo en segundo plano mientras tú haces tu vida. Para Mac, Windows y Linux.</p></div>
     <nav aria-label="App"><h2>App</h2><a href="../#how">Cómo funciona</a><a href="../#privacy">Datos y riesgos</a><a href="../#faq">Preguntas</a><a href="./">Guía</a><a href="../privacy/">Privacidad</a></nav>
     <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
-    <p class="legal">© 2026 Daymoon. Sin relación con Telegram, LinkedIn ni con los servicios cuyos modelos puedes conectar. La web cuenta las visitas sin cookies: <a href="../privacy/#site">qué exactamente</a>.</p>
+    <p class="legal">© 2026 Daymoon. Sin relación con Telegram, LinkedIn, Hacker News, Anthropic, OpenAI ni con los demás servicios con los que funciona. La web cuenta las visitas sin cookies: <a href="../privacy/#site">qué exactamente</a>.</p>
   </div>
 </footer>
 </body>
