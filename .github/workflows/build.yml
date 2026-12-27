@@ -50,7 +50,7 @@ jobs:
           bad=0
           for i in $(seq ${{ matrix.part == 'telegram' && 10 || 1 }}); do
             uv run pytest -q $args > "../logs/run.txt" 2>&1 || bad=1
-            grep -oE '^(FAILED|ERROR) [^ ]+' ../logs/run.txt || true
+            grep -oE '^(FAILED|ERROR) [^ []+' ../logs/run.txt || true
             tail -n 1 ../logs/run.txt
             cat ../logs/run.txt >> "../$LOG"
           done
@@ -73,7 +73,7 @@ jobs:
     steps:
       - run: mkdir logs
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with: { repository: "${{ env.SOURCE }}", ref: "${{ inputs.ref }}", ssh-key: "${{ secrets.SRC_KEY }}", persist-credentials: false, path: src }
+        with: { repository: "${{ env.SOURCE }}", ref: "${{ inputs.ref }}", ssh-key: "${{ secrets.SRC_KEY }}", persist-credentials: false, path: src, fetch-depth: 200 }  # глубина — ради кода прошлой версии: с неё проверяем обновление
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
         with: { enable-cache: false }
       - name: Подготовка
@@ -183,6 +183,7 @@ jobs:
       - name: Установщики в черновик релиза
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          exec > logs/build-$RUNNER_OS-8-draft.log 2>&1
           v="v$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' src/shell/tauri.conf.json | head -1)"
           test "$(gh release view "$v" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true  # вышедший релиз не трогаем
           gh release upload "$v" src/build/release/* -R "$GITHUB_REPOSITORY" --clobber
@@ -198,11 +199,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - run: mkdir logs
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: { repository: "${{ env.SOURCE }}", ref: "${{ inputs.ref }}", ssh-key: "${{ secrets.SRC_KEY }}", persist-credentials: false, path: src }
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          exec > logs/sums.log 2>&1
           v="v$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' src/shell/tauri.conf.json | head -1)"
           gh release download "$v" -R "$GITHUB_REPOSITORY" -D files
           python3 src/scripts/release.py manifest files
           gh release upload "$v" files/latest.json files/SHA256SUMS.txt -R "$GITHUB_REPOSITORY" --clobber
+      - if: always()
+        name: Журнал в закрытый черновик
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          find logs -type f -empty -delete
+          gh release upload ci-logs logs/* -R "$GITHUB_REPOSITORY" --clobber
