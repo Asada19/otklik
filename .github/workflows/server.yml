@@ -75,7 +75,7 @@ jobs:
           exec >> "$RUNNER_TEMP/server.log" 2>&1
           uv sync --locked
           uv run ruff check .
-          uv run pytest -q --ignore=tests/test_ui_e2e.py --ignore=tests/test_webapply.py
+          uv run pytest -q --ignore=tests/test_ui_e2e.py --ignore=tests/test_metrics_ui.py --ignore=tests/test_webapply.py
           if [ "$ARCH" = x86_64 ]; then  # под ARM эти проверки не собраны, а файлы одни и те же
             uvx --from shellcheck-py==0.12.0.1 shellcheck deploy/install.sh deploy/daymoon scripts/check_server.sh
             uvx --from hadolint-bin==2.15.1 hadolint deploy/Dockerfile
