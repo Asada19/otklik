@@ -125,6 +125,7 @@
     <h3>Claude Code or Codex, no key</h3>
     <p>If Claude Code or Codex is already on your computer and you’re logged in to it, the app finds it and offers to connect. Installing the program and logging in is up to you.</p>
     <p>The app starts that program and hands it a request, just as if you had typed it in a terminal. Daymoon has no Claude or ChatGPT login of its own, and it doesn’t read, store or send your subscription tokens. Requests count towards your subscription limits.</p>
+    <p>Your personal Claude Code setup plays no part in these requests: no <code>CLAUDE.md</code>, no hooks, no plugins. Codex can’t do the same: it adds your personal rules from <code>~/.codex/AGENTS.md</code> to every request itself, and there’s no way to turn that off. The app asks the model to ignore them, but it may not listen. If you have that file, look at the messages you get first, and turn on autopilot after that.</p>
     <table>
       <thead><tr><th>Program</th><th>What you need</th><th>How to log in</th></tr></thead>
       <tbody>
@@ -205,7 +206,7 @@
     <p>There is a field at the bottom of Home. Type a rule in plain words: “no crypto”, “remote only”, “no night shifts”. A job that breaks even one gets no more than 3 out of 10. If the post doesn’t mention it, the rule isn’t considered broken.</p>
     <p>A new rule works at once: anything autopilot was about to send is scored again first.</p>
     <p>The minimum salary can be in any of 41 currencies, and the model converts a range in another currency only roughly.</p>
-    <p>Active rules are shown above the field and in Settings, on the “Auto-send” tab. The cross removes a rule. You can also paste a link to a job into the same field: the app reads and scores it, except for LinkedIn, hh.ru and Habr Career pages.</p>
+    <p>Active rules are shown above the field and in Settings, on the “Auto-send” tab. The cross removes a rule. You can also paste a link to a job into the same field: the app reads and scores it. It doesn’t read LinkedIn, hh.ru and Habr Career pages, not even through short links.</p>
 
     <h2 id="tray">Menu bar and quitting</h2>
     <p>Closing the window doesn’t stop the work: the app stays as an icon in the menu bar on a Mac and next to the clock on Windows. On a Mac, the number beside the icon shows how many recruiters are waiting for your answer.</p>
@@ -246,7 +247,7 @@
     <p>These jobs rarely include a recruiter’s contact: people usually apply on the company’s website or on LinkedIn itself. The app prepares the message and the CV, and you send them.</p>
 
     <h2 id="hackernews">Hacker News</h2>
-    <p>Every month Hacker News runs a “Who is hiring?” thread where companies post who they need, in English. The app looks in every six hours and picks the jobs in your profession; there’s nothing to sign in to. This search is on from the start if you’re looking for jobs in English. You can turn it off on the “Sources” tab, with the “Search Hacker News too” switch.</p>
+    <p>Every month Hacker News runs a “Who is hiring?” thread where companies post who they need, in English. The app looks in every six hours and picks the jobs in your profession posted in the last two weeks; there’s nothing to sign in to. This search is on from the start if you’re looking for jobs in English. You can turn it off on the “Sources” tab, with the “Search Hacker News too” switch.</p>
     <p>The app prepares the message and the CV, and you send them. Autopilot never writes there: the thread asks people to apply personally, and readers complain about messages from programs.</p>
 
     <!--telegram--><h2 id="channels">Channels</h2>
@@ -262,7 +263,7 @@
     <p>Channels are read and applications are sent only for the open profile. When you open another one, the app catches up on its channels for the last three days.</p>
 
     <h2 id="programs">Other programs</h2>
-    <p>Claude Desktop, Claude Code and Cursor can look through your jobs and prepare messages right from the chat. Switch to “Pro” mode, open “Daymoon in other programs” in Settings and click “Connect”, then restart the program. For anything else there’s “Copy the configuration” in the same place: any program that supports MCP will do.</p>
+    <p>Claude Desktop, Claude Code and Cursor can look through your jobs and prepare messages right from the chat. Switch to “Pro” mode, open “Daymoon in other programs” in Settings and click “Connect”, then restart the program. For anything else there’s “Copy the configuration” in the same place: any program that supports MCP will do. Connected a program before version 1.1? Click “Update” next to it and restart it.</p>
     <p>A connected program sees jobs, drafts, your search and your resume, including phone and email, and can change everything except the jobs. It doesn’t send anything itself, and autopilot leaves its messages alone too: you send them.</p>
 
     <h2 id="update">Updates</h2>
@@ -270,6 +271,8 @@
     <p>After an update your Mac may ask for the keychain password: to the system this is a new program that wants to read your key. Enter your computer password and click “Always Allow”.</p>
     <p>The button has been there since version 0.5.0. If yours is older, download the latest version from the site and install it.</p>
     <p>Before version 1.1 the app was called Otklik. It’s the same program, and your data and settings are still there after the update. If you install Daymoon by hand, on a Mac and with the AppImage it lands next to the old program instead of replacing it: quit Otklik and delete it first. Your data stays. While the old program is running, Daymoon won’t open. And don’t start the old one again with autopilot on: it doesn’t know that it must not write to LinkedIn and Hacker News jobs by itself.</p>
+    <p>If you connected Claude Desktop, Cursor or Claude Code to Otklik, update the connection, or the program may look for Otklik where it no longer is. Switch to “Pro” mode, open “Daymoon in other programs” in Settings, click “Update” next to each one and restart it. If you pasted the configuration into some other program yourself, copy it again.</p>
+    <p>On Linux, if the app was pinned to your panel, pin it again: it’s called Daymoon now.</p>
 
     <h2 id="data">Where your data is</h2>
     <ul>
@@ -280,14 +283,15 @@
     <p>It holds the database of jobs and applications, your resume, finished CVs, remembered answers, the Telegram login and the Chrome profile with your logins to websites. Extra profiles are in the same place, in the <code>profiles</code> folder. Don’t give this folder to anyone: the login file can open your Telegram.</p>
     <p>Keys and the email password are kept by the system: Keychain on a Mac, Credential Manager on Windows.</p>
     <p>To delete everything, disconnect Telegram and email in Settings, delete the model key, quit from the icon, then delete this folder and the app itself.</p>
+    <p>If you connected Codex before version 1.1, also look in the <code>.codex</code> folder in your home folder. Codex kept the app’s requests there: jobs, your resume and your messages with recruiters. They are in the <code>sessions</code> folder and in the <code>state_*.sqlite</code> and <code>thread_history_*.sqlite</code> databases, together with your own Codex history, so it’s up to you whether to delete them. Since version 1.1 the app’s requests don’t stay there.</p>
 
     <h2 id="privacy">What leaves your computer</h2>
     <p>We don’t have a server: we don’t see who you are or who you write to. Here is everything that leaves your computer, and who gets it:</p>
     <ul>
-      <li><b>To the model you chose.</b> Job posts, your resume without phone and email, recruiters’ replies. On import it reads the whole resume file. If the model is on your computer, nothing leaves it.</li>
+      <li><b>To the model you chose.</b> Job posts, your search and rules, your resume without phone and email, your messages with recruiters. On import it reads the whole resume file. If the model is on your computer, nothing leaves it.</li>
       <li><b>To the recruiter.</b> A message and a CV from your Telegram account or your email.</li>
       <li><b>To the employer’s website.</b> The answers in a form, if you fill it in through the app. For this the model also gets your phone and email.</li>
-      <li><b>To job sites.</b> The app itself opens channels on t.me, the Hacker News thread (through hn.algolia.com) and the job pages linked in posts. These sites see your IP address, and often that Daymoon opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
+      <li><b>To job sites.</b> The app itself opens channels on t.me, the Hacker News thread (through hn.algolia.com) and job pages, both linked in posts and pasted by you. To find a job on the company’s own site, it asks Greenhouse, Lever, Ashby, Recruitee and SmartRecruiters about it, and they see the company name. All these sites see your IP address, and often that Daymoon opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
       <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings: “Auto-send”, “Details”, “Watch for replies”.</li>
       <li><b>To other programs.</b> Only if you connect Daymoon to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
       <li><b>To GitHub.</b> A check for a new version. All it says about you is your IP address.</li>

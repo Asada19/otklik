@@ -125,6 +125,7 @@
     <h3>Claude Code o Codex, sin clave</h3>
     <p>Si en el ordenador ya está Claude Code o Codex y has iniciado sesión en él, la app lo encuentra y ofrece conectarlo. Instalar el programa e iniciar sesión te toca a ti.</p>
     <p>La app ejecuta ese programa y le pasa una petición, como si la escribieras en la terminal. Daymoon no tiene su propia pantalla para entrar en Claude o ChatGPT, y no lee, guarda ni envía los tokens de tu suscripción. Las peticiones gastan los límites de tu suscripción.</p>
+    <p>Tu configuración personal de Claude Code no interviene en estas peticiones: ni <code>CLAUDE.md</code>, ni hooks, ni plugins. Con Codex eso no se puede: él mismo añade a cada petición tus reglas personales de <code>~/.codex/AGENTS.md</code>, y no hay forma de desactivarlo. La app pide al modelo que no las tenga en cuenta, pero puede que no haga caso. Si tienes ese archivo, mira primero qué mensajes salen y activa después el piloto automático.</p>
     <table>
       <thead><tr><th>Programa</th><th>Qué hace falta</th><th>Cómo entrar</th></tr></thead>
       <tbody>
@@ -205,7 +206,7 @@
     <p>Abajo, en Inicio, hay un campo. Escribe una regla con palabras normales: «nada de cripto», «solo remoto», «sin guardias de noche». Una oferta que incumpla alguna recibe como mucho un 3 de 10. Si el anuncio no dice nada al respecto, la regla no cuenta como incumplida.</p>
     <p>Una regla nueva funciona al momento: lo que el piloto automático iba a enviar se vuelve a puntuar antes.</p>
     <p>El sueldo mínimo puede estar en cualquiera de 41 monedas, y si la oferta está en otra, el modelo la convierte solo de forma aproximada.</p>
-    <p>Las reglas activas se ven encima del campo y en Ajustes, pestaña «Envío automático». La cruz quita una regla. En el mismo campo puedes pegar el enlace de una oferta: la app la lee y la puntúa, salvo en las páginas de LinkedIn, hh.ru y Habr Career.</p>
+    <p>Las reglas activas se ven encima del campo y en Ajustes, pestaña «Envío automático». La cruz quita una regla. En el mismo campo puedes pegar el enlace de una oferta: la app la lee y la puntúa. Las páginas de LinkedIn, hh.ru y Habr Career no las lee, tampoco con un enlace acortado.</p>
 
     <h2 id="tray">Barra de menús y salida</h2>
     <p>Cerrar la ventana no detiene el trabajo: la app sigue como icono en la barra de menús del Mac o junto al reloj en Windows. En el Mac, el número junto al icono indica cuántos reclutadores esperan respuesta.</p>
@@ -246,7 +247,7 @@
     <p>Estas ofertas casi nunca traen el contacto del reclutador: lo normal es presentarse en la web de la empresa o en el propio LinkedIn. La app prepara el mensaje y el CV, y tú los envías.</p>
 
     <h2 id="hackernews">Hacker News</h2>
-    <p>Cada mes hay en Hacker News un hilo «Who is hiring?» donde las empresas cuentan, en inglés, a quién buscan. La app lo mira cada seis horas y recoge las ofertas de tu profesión; no hay que iniciar sesión en ningún sitio. Esta búsqueda está activada desde el principio si buscas ofertas en inglés. Se apaga en la pestaña «Fuentes», con el interruptor «Buscar también en Hacker News».</p>
+    <p>Cada mes hay en Hacker News un hilo «Who is hiring?» donde las empresas cuentan, en inglés, a quién buscan. La app lo mira cada seis horas y recoge las ofertas de tu profesión de las dos últimas semanas; no hay que iniciar sesión en ningún sitio. Esta búsqueda está activada desde el principio si buscas ofertas en inglés. Se apaga en la pestaña «Fuentes», con el interruptor «Buscar también en Hacker News».</p>
     <p>La app prepara el mensaje y el CV, y tú los envías. El piloto automático nunca escribe allí: en el hilo piden que cada uno escriba personalmente y se quejan de los mensajes de programas.</p>
 
     <!--telegram--><h2 id="channels">Canales</h2>
@@ -262,7 +263,7 @@
     <p>Los canales se leen y las candidaturas salen solo para el perfil abierto. Cuando abras otro, la app se pondrá al día con sus canales de los últimos tres días.</p>
 
     <h2 id="programs">Otros programas</h2>
-    <p>Claude Desktop, Claude Code y Cursor pueden ver las ofertas y preparar mensajes desde el chat. Activa el modo «Pro», abre en Ajustes el apartado «Daymoon en otros programas» y pulsa «Conectar»; después reinicia el programa. Para los demás está ahí «Copiar la configuración»: sirve cualquier programa compatible con MCP.</p>
+    <p>Claude Desktop, Claude Code y Cursor pueden ver las ofertas y preparar mensajes desde el chat. Activa el modo «Pro», abre en Ajustes el apartado «Daymoon en otros programas» y pulsa «Conectar»; después reinicia el programa. Para los demás está ahí «Copiar la configuración»: sirve cualquier programa compatible con MCP. ¿Conectaste un programa antes de la versión 1.1? Pulsa «Actualizar» junto a él y reinícialo.</p>
     <p>El programa conectado ve las ofertas, los borradores, tu búsqueda y tu currículum con el teléfono y el correo, y puede cambiar todo menos las ofertas. No envía nada por su cuenta, y sus mensajes tampoco los toca el piloto automático: los envías tú.</p>
 
     <h2 id="update">Actualización</h2>
@@ -270,6 +271,8 @@
     <p>Después de actualizar, el Mac puede pedir la contraseña del llavero: para el sistema es un programa nuevo que quiere leer tu clave. Escribe la contraseña del ordenador y pulsa «Permitir siempre».</p>
     <p>El botón existe desde la versión 0.5.0. Si la tuya es anterior, descarga la nueva de la web e instálala.</p>
     <p>Antes de la versión 1.1 la app se llamaba Otklik. Es el mismo programa, y tus datos y ajustes siguen ahí después de actualizar. Si instalas Daymoon a mano, en el Mac y con AppImage queda junto al programa antiguo en vez de sustituirlo: antes sal de Otklik y bórralo. Tus datos se conservan. Mientras el programa antiguo esté en marcha, Daymoon no se abrirá. Y no vuelvas a abrir el programa antiguo con el piloto automático activo: no sabe que en LinkedIn y Hacker News no debe escribir por su cuenta.</p>
+    <p>Si conectaste Claude Desktop, Cursor o Claude Code a Otklik, actualiza la conexión: si no, el programa puede buscar Otklik donde ya no está. Activa el modo «Pro», abre en Ajustes el apartado «Daymoon en otros programas», pulsa «Actualizar» junto a cada uno y reinícialo. Si pegaste la configuración en otro programa por tu cuenta, cópiala de nuevo.</p>
+    <p>En Linux, si tenías la app anclada en el panel, ánclala otra vez: ahora se llama Daymoon.</p>
 
     <h2 id="data">Dónde están los datos</h2>
     <ul>
@@ -280,14 +283,15 @@
     <p>Ahí están la base de ofertas y candidaturas, el currículum, los CV hechos, las respuestas recordadas, la sesión de Telegram y el perfil de Chrome con tus sesiones en las webs. Los perfiles adicionales están en el mismo sitio, en la carpeta <code>profiles</code>. No le des esta carpeta a nadie: con el archivo de sesión se puede abrir tu Telegram.</p>
     <p>Las claves y la contraseña del correo las guarda el sistema: Llaveros en el Mac, Administrador de credenciales en Windows.</p>
     <p>Para borrarlo todo, desconecta Telegram y el correo en Ajustes, borra la clave del modelo, sal desde el icono y elimina esta carpeta y la propia app.</p>
+    <p>Si conectaste Codex antes de la versión 1.1, mira también en la carpeta <code>.codex</code> de tu carpeta personal. Codex guardaba ahí las peticiones de la app: ofertas, currículum y mensajes con reclutadores. Están en la carpeta <code>sessions</code> y en las bases de datos <code>state_*.sqlite</code> y <code>thread_history_*.sqlite</code>, junto con tu propio historial de Codex, así que tú decides si borrarlas. Desde la versión 1.1 las peticiones de la app ya no se quedan ahí.</p>
 
     <h2 id="privacy">Qué sale de tu ordenador</h2>
     <p>No tenemos servidor: no vemos quién eres ni a quién escribes. Esto es todo lo que sale, y a quién:</p>
     <ul>
-      <li><b>Al modelo que elegiste.</b> El texto de las ofertas, el currículum sin teléfono ni correo, las respuestas de los reclutadores. Al importar el currículum, lee el archivo entero. Si el modelo está en tu ordenador, no sale nada.</li>
+      <li><b>Al modelo que elegiste.</b> El texto de las ofertas, tu búsqueda y tus reglas, el currículum sin teléfono ni correo, los mensajes con los reclutadores. Al importar el currículum, lee el archivo entero. Si el modelo está en tu ordenador, no sale nada.</li>
       <li><b>Al reclutador.</b> Un mensaje y el CV desde tu cuenta de Telegram o tu correo.</li>
       <li><b>A la web de la empresa.</b> Las respuestas del formulario, si lo rellenas con la app. Para eso el modelo recibe también tu teléfono y tu correo.</li>
-      <li><b>A las webs de empleo.</b> La app abre por su cuenta los canales en t.me, el hilo de Hacker News (a través de hn.algolia.com) y las páginas de las ofertas enlazadas en los mensajes. Esas webs ven tu dirección IP y, a menudo, que la página la ha abierto Daymoon. Si activas la búsqueda en LinkedIn, LinkedIn verá también lo que buscas: tu profesión, tus habilidades principales y tu país.</li>
+      <li><b>A las webs de empleo.</b> La app abre por su cuenta los canales en t.me, el hilo de Hacker News (a través de hn.algolia.com) y las páginas de las ofertas, tanto las enlazadas en los mensajes como las que pegas tú. Para encontrar una oferta en la web de la propia empresa, pregunta por ella a Greenhouse, Lever, Ashby, Recruitee y SmartRecruiters, que ven el nombre de la empresa. Todas esas webs ven tu dirección IP y, a menudo, que la página la ha abierto Daymoon. Si activas la búsqueda en LinkedIn, LinkedIn verá también lo que buscas: tu profesión, tus habilidades principales y tu país.</li>
       <li><b>A Telegram y al servicio de correo.</b> Lo mismo que en una conversación normal. Solo se abren los chats con las personas a las que has escrito. En el correo, las respuestas se buscan por la dirección del reclutador, por el dominio o por el nombre de la empresa, así que el modelo puede leer también un correo de esa empresa, o que la mencione, sin relación con tu candidatura. Se apaga en Ajustes: «Envío automático», «Más opciones», «Seguir las respuestas».</li>
       <li><b>A otros programas.</b> Solo si conectas Daymoon con ellos. Entonces Claude, Cursor u otro programa verá las ofertas, los borradores, tu búsqueda y tu currículum con el teléfono y el correo.</li>
       <li><b>A GitHub.</b> Solo la consulta de si hay una versión nueva. De ti solo ve tu dirección IP.</li>
