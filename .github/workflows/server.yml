@@ -1,7 +1,7 @@
 # Проверка и сборка серверной версии. Место этого файла — открытый репозиторий Asada19/otklik, .github/workflows/server.yml, рядом с
 # build.yml: в закрытом кончаются бесплатные минуты, а запустить можно только то, что лежит в ветке по умолчанию.
 #   gh workflow run server.yml --repo Asada19/otklik -f ref=$(git rev-parse HEAD)                    # проверить, наружу только итоги
-#   gh workflow run server.yml --repo Asada19/otklik -f ref=$(git rev-parse HEAD) -f release=v1.1.0  # и архивы — в черновик релиза
+#   gh workflow run server.yml --repo Asada19/otklik -f ref=$(git rev-parse HEAD) -f release=vX.Y.Z  # и архивы — в черновик релиза
 # ref — полный номер коммита, а не имя ветки: проверяем и выпускаем одно и то же, а имя ветки незачем никому показывать.
 # Один раз до первого запуска: openssl rand -hex 32 | gh secret set SEAL_KEY --repo Asada19/otklik
 #
