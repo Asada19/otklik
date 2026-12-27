@@ -304,7 +304,7 @@ section { padding-block: var(--gap) 0; }
 .last h1, .last h2 { font-size: clamp(33px, 5.2vw, 68px); line-height: 1.06; letter-spacing: -.042em; max-width: 14ch; margin-inline: auto; }
 .last h1 + p, .last h2 + p { margin-top: 20px; font-size: 19px; }
 .last .get { justify-content: center; margin-top: 34px; }
-.last .fine { margin-top: 20px; } .last .fine + .fine { margin-top: 6px; }
+.last .fine { max-width: 44em; margin: 20px auto 0; text-wrap: balance; } .last .fine + .fine { margin-top: 6px; }
 
 .foot { font-size: 15px; } .foot .wrap { padding-block: 44px; border-top: 1px solid var(--line); }
 .foot .wrap { display: grid; grid-template-columns: 1fr auto auto; gap: 36px 80px; }
