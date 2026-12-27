@@ -113,7 +113,7 @@ section { padding-block: var(--gap) 0; }
 .quiet .t { font: 400 13px/1.4 var(--mono); }
 .ping { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; margin: -6px -14px 0 -30px; padding: 18px 22px 18px 18px; border-radius: 22px; background: var(--card-hi); color: var(--body);
   box-shadow: 0 0 0 1px var(--line), var(--shadow-win), var(--shadow-md); animation: ping .7s cubic-bezier(.2, 1.3, .4, 1) 2.5s both; }
-.ping .note-mark { width: 52px; height: 52px; border-radius: 13px; } .ping svg { width: 28px; height: 28px; }
+.ping .note-mark { width: 52px; height: 52px; border-radius: 13px; }
 .ping-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .ping b { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 .ping span { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
@@ -255,7 +255,7 @@ section { padding-block: var(--gap) 0; }
 .desk .note.on { transform: none; }
 .desk .note.past { transform: scale(.96); }
 .note-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--brand); color: var(--brand-fg); flex: none; }
-.note-mark svg { width: 21px; height: 21px; }
+.note-mark svg { width: 64%; height: 64%; }
 .under { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 34px; margin-top: 14px; }
 .under .textual { color: var(--muted); font-size: 14.5px; }
 .under .textual:hover { color: var(--ink); }
@@ -387,7 +387,7 @@ section { padding-block: var(--gap) 0; }
   .bit { height: 192px; }
   .models ul { grid-template-columns: 1fr 1fr; justify-content: stretch; } .quiet > :nth-child(-n+4) { display: none; } .hero .wrap { gap: 34px; padding-top: 34px; }
   .quiet > :nth-child(5) { animation-delay: .1s; } .quiet > :nth-child(6) { animation-delay: .38s; } .quiet > :nth-child(7) { animation-delay: .66s; } .ping { animation-delay: 1.2s; }
-  .ping { gap: 13px; padding: 15px 16px 15px 14px; } .ping .note-mark { width: 44px; height: 44px; border-radius: 11px; } .ping svg { width: 24px; height: 24px; } .ping b { font-size: 18px; } .ping .ping-top + p { font-size: 15.5px; }
+  .ping { gap: 13px; padding: 15px 16px 15px 14px; } .ping .note-mark { width: 44px; height: 44px; border-radius: 11px; } .ping b { font-size: 18px; } .ping .ping-top + p { font-size: 15.5px; }
   .flows > div { grid-template-columns: 1fr; gap: 4px; }
   .foot .wrap { grid-template-columns: 1fr 1fr; gap: 36px 24px; } .foot .wrap > div { grid-column: 1 / -1; }
   /* на телефоне три колонки не помещаются: сервис, ссылка и примечание встают друг под другом */
