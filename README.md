@@ -2,29 +2,29 @@
 
 A desktop app for Mac, Windows and Linux that hunts for jobs while you get on with your day. You set it up once: a model, a resume, your Telegram or email, a score threshold and a daily limit. Then it lives in the menu bar, reads public Telegram channels with jobs, scores each one against your resume and your rules, writes to recruiters with a tailored CV, and lets you know when they reply. Turn autopilot off and it only prepares the message; you send it.
 
-- Site: [English](https://asada19.github.io/otklik/en/), [Русский](https://asada19.github.io/otklik/), [Українська](https://asada19.github.io/otklik/uk/), [Español](https://asada19.github.io/otklik/es/), [Deutsch](https://asada19.github.io/otklik/de/)
+- Site: [English](https://asada19.github.io/otklik/), [Русский](https://asada19.github.io/otklik/ru/), [Українська](https://asada19.github.io/otklik/uk/), [Español](https://asada19.github.io/otklik/es/), [Deutsch](https://asada19.github.io/otklik/de/)
 - Download: https://github.com/Asada19/otklik/releases/latest
-- Guide: https://asada19.github.io/otklik/en/guide/
+- Guide: https://asada19.github.io/otklik/guide/
 
 Found a bug? [Tell us](https://github.com/Asada19/otklik/issues/new), in any language: what you did, what you saw, which system you use. Don’t attach your resume or model key, the page is public.
 
 ## По-русски
 
-«Отклик» ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, читает открытые Telegram-каналы с вакансиями, оценивает каждую по резюме и твоим правилам, пишет рекрутерам с CV под вакансию и зовёт тебя, когда ответили. Без автопилота только готовит письмо, отправляешь ты. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/guide/).
+«Отклик» ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, читает открытые Telegram-каналы с вакансиями, оценивает каждую по резюме и твоим правилам, пишет рекрутерам с CV под вакансию и зовёт тебя, когда ответили. Без автопилота только готовит письмо, отправляешь ты. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://asada19.github.io/otklik/ru/guide/).
 
 ## Сайт
 
 Посмотреть у себя: `python3 -m http.server` в этой папке.
 
-Руками правим только русские страницы: `index.html`, `guide/index.html` и `privacy/index.html`. Стили, шрифты, `site.js` и `stats.js` общие для всех языков, слов в них нет. Адрес сайта записан один раз, в `config.js`: поменяв его, пересобери страницы, скрипт поправит и `404.html`. Там же почта для вопросов о данных (`CONTACT`). Перевод лежит в `i18n/<язык>.json`, ключ там — русская фраза. Папки `en`, `uk`, `es`, `de` пишет скрипт:
+Руками правим только русские страницы, они в папке `ru`. Стили, шрифты, `site.js` и `stats.js` общие для всех языков, слов в них нет. Адрес сайта записан один раз, в `config.js`: поменяв его, пересобери страницы, скрипт поправит и `404.html`. Там же почта для вопросов о данных (`CONTACT`). Перевод лежит в `i18n/<язык>.json`, ключ там — русская фраза. Английские страницы лежат в корне, остальные в папках `uk`, `es`, `de`, и все их пишет скрипт:
 
 ```
 python3 i18n/build.py
 ```
 
-Если фразе не хватает перевода, он скажет какой. Он же пишет `sitemap.xml`. Новый язык: файл `i18n/<язык>.json` и строка в `LANGS` в начале скрипта.
+Если фразе не хватает перевода, он скажет какой. Он же пишет `sitemap.xml` и переадресацию в папке `en`: там английские страницы были до версии 1.1, на них ведут старые ссылки. Новый язык: файл `i18n/<язык>.json` и строка в `LANGS` в начале скрипта.
 
-Картинки для ссылок в мессенджерах, `media/og*.png`, снимаются с готовых страниц. Поменялся заголовок или сцена, обнови и их: `uv run --with playwright python i18n/og.py`.
+Картинки для ссылок в мессенджерах, `media/og-*.png`, снимаются с готовых страниц. Поменялся заголовок или сцена, обнови и их: `uv run --with playwright python i18n/og.py`.
 
 Сайт рассказывает о последней версии, а кнопки ведут на `releases/latest`. Поэтому сначала выходит версия приложения, потом выкладывается сайт.
 

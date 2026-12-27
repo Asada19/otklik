@@ -1,329 +1,328 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Инструкция: как установить и настроить Отклик</title>
-<meta name="description" content="Установка на Mac, Windows и Linux, первый запуск, подключение Telegram и почты, автопилот и правила, уведомления и что делать, если не работает.">
+<title>Guide: how to install and set up Otklik</title>
+<meta name="description" content="Installing on Mac, Windows and Linux, the first launch, connecting Telegram and email, autopilot and rules, notifications and what to do if something doesn’t work.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://asada19.github.io/otklik/guide/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Инструкция: как установить и настроить Отклик">
-<meta property="og:description" content="Установка на Mac, Windows и Linux, первый запуск, подключение Telegram и почты, автопилот и правила, уведомления и что делать, если не работает.">
+<meta property="og:title" content="Guide: how to install and set up Otklik">
+<meta property="og:description" content="Installing on Mac, Windows and Linux, the first launch, connecting Telegram and email, autopilot and rules, notifications and what to do if something doesn’t work.">
 <meta property="og:url" content="https://asada19.github.io/otklik/guide/">
-<meta property="og:image" content="https://asada19.github.io/otklik/media/og.png">
+<meta property="og:image" content="https://asada19.github.io/otklik/media/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <!--langs-head-->
-<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/guide/">
-<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/en/guide/">
+<link rel="alternate" hreflang="en" href="https://asada19.github.io/otklik/guide/">
+<link rel="alternate" hreflang="ru" href="https://asada19.github.io/otklik/ru/guide/">
 <link rel="alternate" hreflang="uk" href="https://asada19.github.io/otklik/uk/guide/">
 <link rel="alternate" hreflang="es" href="https://asada19.github.io/otklik/es/guide/">
 <link rel="alternate" hreflang="de" href="https://asada19.github.io/otklik/de/guide/">
-<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/en/guide/">
+<link rel="alternate" hreflang="x-default" href="https://asada19.github.io/otklik/guide/">
 <!--/langs-head-->
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script src="../site.js" defer></script>
 <script src="../stats.js" type="module"></script>
 </head>
 <body data-page="guide">
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Отклик</b></a>
-    <nav aria-label="Разделы">
-      <a href="../#how">Как работает</a>
-      <a href="../#privacy">Данные и риски</a>
-      <a href="../#faq">Вопросы</a>
-      <a href="./" aria-current="page">Инструкция</a>
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
+    <nav aria-label="Sections">
+      <a href="../#how">How it works</a>
+      <a href="../#privacy">Data and risks</a>
+      <a href="../#faq">Questions</a>
+      <a href="./" aria-current="page">Guide</a>
     </nav>
-    <!--langs--><details class="langs"><summary aria-label="Русский"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>RU</summary><div><a href="../guide/" hreflang="ru" lang="ru" aria-current=true>Русский</a><a href="../en/guide/" hreflang="en" lang="en">English</a><a href="../uk/guide/" hreflang="uk" lang="uk">Українська</a><a href="../es/guide/" hreflang="es" lang="es">Español</a><a href="../de/guide/" hreflang="de" lang="de">Deutsch</a></div></details><!--/langs-->
-    <a class="btn small" href="../#download">Скачать</a>
+    <!--langs--><details class="langs"><summary aria-label="English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>EN</summary><div><a href="../guide/" hreflang="en" lang="en" aria-current=true>English</a><a href="../ru/guide/" hreflang="ru" lang="ru">Русский</a><a href="../uk/guide/" hreflang="uk" lang="uk">Українська</a><a href="../es/guide/" hreflang="es" lang="es">Español</a><a href="../de/guide/" hreflang="de" lang="de">Deutsch</a></div></details><!--/langs-->
+    <a class="btn small" href="../#download">Download</a>
   </div>
 </header>
 <main id="main" class="wrap guide">
   <header>
-    <h1>Установить и настроить</h1>
-    <p>Настройка делается один раз. Больше всего времени уйдёт на ключи Telegram, поэтому их можно отложить и начать с почты.</p>
+    <h1>Install and set up</h1>
+    <p>You set it up once. The Telegram keys take the most time, so you can leave them for later and start with email.</p>
   </header>
-  <nav class="toc" aria-label="Содержание">
-    <p>Установка</p>
+  <nav class="toc" aria-label="Contents">
+    <p>Install</p>
     <a href="#mac">Mac</a>
     <a href="#windows">Windows</a>
     <a href="#linux">Linux</a>
-    <p>Настройка</p>
-    <a href="#start">Первый запуск</a>
-    <a href="#model">Модель</a>
-    <a href="#resume">Резюме</a>
+    <p>Setup</p>
+    <a href="#start">First launch</a>
+    <a href="#model">Model</a>
+    <a href="#resume">Resume</a>
     <a href="#telegram">Telegram</a>
-    <a href="#mail">Почта</a>
-    <p>Каждый день</p>
-    <a href="#autopilot">Автопилот</a>
-    <a href="#rules">Правила</a>
-    <a href="#tray">Строка меню и выход</a>
-    <a href="#notices">Уведомления</a>
-    <a href="#autostart">Автозапуск</a>
-    <p>Ещё</p>
-    <a href="#pro">Режим «Профи»</a>
-    <a href="#forms">Формы на сайтах</a>
-    <a href="#channels">Каналы</a>
+    <a href="#mail">Email</a>
+    <p>Every day</p>
+    <a href="#autopilot">Autopilot</a>
+    <a href="#rules">Rules</a>
+    <a href="#tray">Menu bar and quitting</a>
+    <a href="#notices">Notifications</a>
+    <a href="#autostart">Start with the computer</a>
+    <p>More</p>
+    <a href="#pro">Pro mode</a>
+    <a href="#forms">Forms on websites</a>
+    <a href="#channels">Channels</a>
     <a href="#linkedin">LinkedIn</a>
-    <a href="#profiles">Несколько профилей</a>
-    <a href="#programs">Другие программы</a>
-    <a href="#update">Обновление</a>
-    <a href="#data">Где лежат данные</a>
-    <a href="#privacy">Что уходит с компьютера</a>
-    <a href="#faq">Вопросы</a>
-    <a href="#trouble">Если не работает</a>
+    <a href="#profiles">Several profiles</a>
+    <a href="#programs">Other programs</a>
+    <a href="#update">Updates</a>
+    <a href="#data">Where your data is</a>
+    <a href="#privacy">What leaves your computer</a>
+    <a href="#faq">Questions</a>
+    <a href="#trouble">If something doesn’t work</a>
   </nav>
   <div class="text">
-    <h2 id="mac">Установка на Mac</h2>
-    <p>Нужен Mac на Apple Silicon (M1 и новее) и macOS 12 или новее.</p>
+    <h2 id="mac">Install on Mac</h2>
+    <p>You need a Mac with Apple Silicon (M1 or later) and macOS 12 or later.</p>
     <ol>
-      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Скачай файл DMG</a>, открой его и перетащи Otklik в папку «Программы».</li>
-      <li>Открой приложение. В первый раз macOS спросит, открыть ли программу из интернета. Нажми «Открыть».</li>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-mac-arm64.dmg">Download the DMG file</a>, open it and drag Otklik into the Applications folder.</li>
+      <li>Open the app. The first time, macOS asks whether to open an app from the internet. Click “Open”.</li>
     </ol>
-    <p>Приложение подписано сертификатом Apple и прошло её проверку на вредоносный код. Если сомневаешься, сравни контрольную сумму файла с той, что указана на <a href="https://github.com/Asada19/otklik/releases/latest">странице версии</a>:</p>
+    <p>The app is signed with an Apple certificate and has passed Apple’s check for malicious code. If in doubt, compare the file’s checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>:</p>
     <pre><code>shasum -a 256 ~/Downloads/Otklik-mac-arm64.dmg</code></pre>
 
-    <h2 id="windows">Установка на Windows</h2>
-    <p>Нужна Windows 10 или 11 на обычном процессоре x64. Права администратора не требуются.</p>
+    <h2 id="windows">Install on Windows</h2>
+    <p>You need Windows 10 or 11 on a regular x64 processor. Administrator rights are not required.</p>
     <ol>
-      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe">Скачай установщик</a> и открой его. Если браузер предупредит, что файл скачивают редко, выбери «Сохранить».</li>
-      <li>Windows покажет окно «Система Windows защитила ваш компьютер». Нажми «Подробнее», потом «Выполнить в любом случае».</li>
-      <li>Пройди установку. Otklik появится в меню «Пуск».</li>
+      <li><a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-windows-x64-setup.exe">Download the installer</a> and open it. If the browser warns that the file isn’t commonly downloaded, choose to keep it.</li>
+      <li>Windows shows a “Windows protected your PC” screen. Click “More info”, then “Run anyway”.</li>
+      <li>Go through the installer. Otklik appears in the Start menu.</li>
     </ol>
-    <p>Предупреждение есть, потому что версия для Windows ещё не подписана сертификатом. Если сомневаешься, сравни контрольную сумму с той, что указана на <a href="https://github.com/Asada19/otklik/releases/latest">странице версии</a>. Открой PowerShell и выполни:</p>
+    <p>The warning is there because the Windows version isn’t signed with a certificate yet. If in doubt, compare the checksum with the one on the <a href="https://github.com/Asada19/otklik/releases/latest">release page</a>. Open PowerShell and run:</p>
     <pre><code>Get-FileHash $HOME\Downloads\Otklik-windows-x64-setup.exe</code></pre>
 
-    <h2 id="linux">Установка на Linux</h2>
-    <p>Нужен процессор x86-64. Для Ubuntu 22.04 и новее, Debian 12 и новее, Mint 21 и новее бери <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb">пакет deb</a>:</p>
+    <h2 id="linux">Install on Linux</h2>
+    <p>You need an x86-64 processor. For Ubuntu 22.04 or later, Debian 12 or later and Mint 21 or later take the <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-amd64.deb">deb package</a>:</p>
     <pre><code>sudo apt install ~/Downloads/Otklik-linux-amd64.deb</code></pre>
-    <p>Приложение появится в меню под именем Otklik, из терминала запускается командой <code>otklik</code>.</p>
-    <p>Для остальных систем есть <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a>. Его не нужно устанавливать, только разрешить запуск:</p>
+    <p>The app appears in the menu as Otklik, and from a terminal you start it with <code>otklik</code>.</p>
+    <p>For other systems there is an <a href="https://github.com/Asada19/otklik/releases/latest/download/Otklik-linux-x86_64.AppImage">AppImage</a>. It needs no installation, just permission to run:</p>
     <pre><code>chmod +x ~/Downloads/Otklik-linux-x86_64.AppImage
 ~/Downloads/Otklik-linux-x86_64.AppImage</code></pre>
-    <p>Если AppImage пишет про FUSE, добавь к команде <code>--appimage-extract-and-run</code> или поставь пакет <code>libfuse2</code> (в Ubuntu 24.04 он называется <code>libfuse2t64</code>).</p>
-    <p>Ключи и пароль почты лежат в хранилище паролей системы. В GNOME и KDE оно уже есть. В остальных окружениях поставь <code>gnome-keyring</code>, иначе они не сохранятся.</p>
+    <p>If the AppImage complains about FUSE, add <code>--appimage-extract-and-run</code> to the command or install the <code>libfuse2</code> package (called <code>libfuse2t64</code> in Ubuntu 24.04).</p>
+    <p>Keys and the email password are kept in the system password store. GNOME and KDE already have one. In other environments install <code>gnome-keyring</code>, or they won’t be saved.</p>
 
-    <h2 id="start">Первый запуск</h2>
-    <p>Приложение открывается на языке компьютера и проводит по четырём шагам. К любому можно вернуться: пройденное собирается наверху окна.</p>
+    <h2 id="start">First launch</h2>
+    <p>The app opens in your computer’s language and takes you through four steps. You can go back to any of them: what’s done gathers at the top of the window.</p>
     <ol>
-      <li><b>Модель.</b> Чем оценивать вакансии и писать письма. <a href="#model">Что выбрать</a>.</li>
-      <li><b>Резюме.</b> Брось файл в окно. Пока он читается, появятся метки: профессия, навыки, формат. Нажми на метку, чтобы убрать лишнюю.</li>
-      <li><b>Telegram и почта.</b> Откуда уйдут отклики. Можно подключить что-то одно или пропустить: тогда приложение подготовит текст, а отправишь ты.</li>
-      <li><b>Порог и лимит.</b> С какой оценки писать без тебя, сколько откликов в день и запускать ли приложение вместе с компьютером.</li>
+      <li><b>Model.</b> What scores jobs and writes messages. <a href="#model">What to choose</a>.</li>
+      <li><b>Resume.</b> Drop the file into the window. While it’s being read, tags appear: profession, skills, work format. Click a tag to remove one you don’t need.</li>
+      <li><b>Telegram and email.</b> Where applications are sent from. Connect just one, or skip both: then the app prepares the text and you send it.</li>
+      <li><b>Threshold and limit.</b> The score from which it writes without you, how many applications a day, and whether to start with your computer.</li>
     </ol>
-    <p>Потом откроется Пульт: главный экран, где видно, что происходит. Каналы читаются сразу за последние три дня, дальше проверяются каждые полчаса.</p>
+    <p>Then Home opens: the main screen, where you see what’s going on. Channels are read right away for the last three days, then checked every half hour.</p>
 
-    <h2 id="model">Модель</h2>
-    <p>Модель читает каждую вакансию, сравнивает с твоим запросом и резюме, ставит оценку и пишет письма. Без неё вакансии отбираются только по словам, а автопилот не работает.</p>
-    <h3>По подписке, без ключа</h3>
-    <p>Если на компьютере стоит одна из этих программ и в ней выполнен вход, приложение найдёт её само и предложит подключить. Запросы идут через твою подписку и тратят её лимиты.</p>
+    <h2 id="model">Model</h2>
+    <p>The model reads every job, compares it with your search and resume, scores it and writes the message. Without one, jobs are picked only by keywords and autopilot doesn’t work.</p>
+    <h3>With a subscription, no key</h3>
+    <p>If one of these programs is on your computer and you’re logged in to it, the app finds it and offers to connect. Requests go through your subscription and count towards its limits.</p>
     <table>
-      <thead><tr><th>Программа</th><th>Что нужно</th><th>Как войти</th></tr></thead>
+      <thead><tr><th>Program</th><th>What you need</th><th>How to log in</th></tr></thead>
       <tbody>
-        <tr><td>Claude Code</td><td>Подписка Claude Pro или Max</td><td>Запусти <code>claude</code> в терминале</td></tr>
-        <tr><td>Codex CLI</td><td>Подписка ChatGPT Plus или Pro</td><td>Выполни <code>codex login</code></td></tr>
+        <tr><td>Claude Code</td><td>Claude Pro or Max subscription</td><td>Run <code>claude</code> in a terminal</td></tr>
+        <tr><td>Codex CLI</td><td>ChatGPT Plus or Pro subscription</td><td>Run <code>codex login</code></td></tr>
       </tbody>
     </table>
-    <h3>По ключу</h3>
-    <p>Ключ ты берёшь в сервисе сам и платишь ему напрямую. Приложение проверит ключ коротким запросом и включит недорогую модель. Другую можно выбрать в настройках.</p>
+    <h3>With a key</h3>
+    <p>You get the key from the service yourself and pay it directly. The app checks the key with a short request and turns on an inexpensive model. You can pick another one in Settings.</p>
     <table>
-      <thead><tr><th>Сервис</th><th>Где взять ключ</th><th>Что учесть</th></tr></thead>
+      <thead><tr><th>Service</th><th>Where to get a key</th><th>Good to know</th></tr></thead>
       <tbody>
-        <tr><td>Gemini</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com</a></td><td>Есть бесплатный лимит, карта не нужна. На бесплатном уровне Google может использовать запросы, чтобы улучшать свои продукты.</td></tr>
-        <tr><td>DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys">platform.deepseek.com</a></td><td>Недорогой, сначала нужно пополнить счёт.</td></tr>
-        <tr><td>Claude</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td>У ключа отдельный счёт. Чтобы работала подписка, подключай Claude Code.</td></tr>
-        <tr><td>ChatGPT</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td>У ключа отдельный счёт. Чтобы работала подписка, подключай Codex CLI.</td></tr>
-        <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/settings/keys">openrouter.ai</a></td><td>Один ключ для сотен моделей. Запросы идут через него к компании, чью модель ты выбрал.</td></tr>
-        <tr><td>Другой сервис</td><td>У самого сервиса</td><td>Подойдёт любой, совместимый с API OpenAI: Mistral, Groq, Grok или свой сервер. Нужны адрес и название модели.</td></tr>
+        <tr><td>Gemini</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com</a></td><td>There is a free tier, no card needed. On the free tier Google may use your requests to improve its products.</td></tr>
+        <tr><td>DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys">platform.deepseek.com</a></td><td>Cheap, but you need to top up the balance first.</td></tr>
+        <tr><td>Claude</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td>The key has a separate balance. To use your subscription, connect Claude Code.</td></tr>
+        <tr><td>ChatGPT</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td>The key has a separate balance. To use your subscription, connect Codex CLI.</td></tr>
+        <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/settings/keys">openrouter.ai</a></td><td>One key for hundreds of models. Requests go through it to the company whose model you chose.</td></tr>
+        <tr><td>Another service</td><td>From the service itself</td><td>Anything compatible with the OpenAI API works: Mistral, Groq, Grok or your own server. You need the address and the model name.</td></tr>
       </tbody>
     </table>
-    <p>Gemini, Claude и ChatGPT по ключу не работают из России и Беларуси.</p>
-    <h3 id="local">На своём компьютере</h3>
-    <p>Бесплатно и без ключа, вакансии и резюме не уходят никуда. Нужно от 8 ГБ памяти, лучше 16.</p>
+    <p>Gemini, Claude and ChatGPT keys don’t work in every country. Each service lists the countries it supports.</p>
+    <h3 id="local">On your own computer</h3>
+    <p>Free and with no key; jobs and your resume don’t go anywhere. You need at least 8 GB of memory, 16 is better.</p>
     <ol>
-      <li>Установи <a href="https://ollama.com/download">Ollama</a>, бесплатную программу для запуска моделей, и открой её.</li>
-      <li>В приложении выбери модель на этом компьютере. Список появится сам, подходящая будет отмечена.</li>
-      <li>Нажми «Скачать». Самая лёгкая, <code>gemma4:e2b</code>, весит 4,6 ГБ. Пока она загружается, можно идти дальше.</li>
+      <li>Install <a href="https://ollama.com/download">Ollama</a>, a free program for running models, and open it.</li>
+      <li>In the app, choose a model on this computer. The list appears by itself, with a suitable one marked.</li>
+      <li>Click “Download”. The lightest one, <code>gemma4:e2b</code>, is 4.6 GB. You can carry on while it downloads.</li>
     </ol>
-    <p>Маленькая модель ошибается чаще больших и работает медленнее: на двух ядрах без видеокарты уходило около 40 секунд на вакансию. С ней лучше сначала отправлять самому, а автопилот включить, когда увидишь, как она оценивает.</p>
-    <p>Если у тебя LM Studio, включи в ней локальный сервер: её модели появятся в том же списке.</p>
+    <p>A small model makes more mistakes than the big ones and is slower: on two cores with no graphics card it took about 40 seconds per job. With it, start by sending applications yourself and turn autopilot on once you’ve seen how it scores.</p>
+    <p>If you use LM Studio, turn on its local server and its models will appear in the same list.</p>
 
-    <h2 id="resume">Резюме</h2>
-    <p>Подойдёт PDF, DOCX или текст до 10 МБ. Модель разложит его по полям, а ты проверишь. Если в её ответе окажется цифра, компания или навык, которых в файле нет, поле останется пустым и появится предупреждение. Скан без текста не подойдёт.</p>
-    <p>Файла нет? Можно заполнить поля вручную или попросить ChatGPT, Claude либо другой чат, где о тебе уже многое известно: приложение даст текст для чата и разберёт ответ. Ключ для этого не нужен.</p>
-    <p>Дальше из этого резюме собираются все CV, поэтому ошибку в нём увидит каждый рекрутер. Поправить можно в разделе «Профиль».</p>
+    <h2 id="resume">Resume</h2>
+    <p>A PDF, DOCX or text file up to 10 MB will do. The model sorts it into fields and you check them. If its answer contains a number, a company or a skill that isn’t in the file, the field stays empty and you see a warning. A scan without text won’t work.</p>
+    <p>No file? Fill in the fields by hand or ask ChatGPT, Claude or another chat that already knows a lot about you: the app gives you the text for the chat and reads its answer. No key needed for this.</p>
+    <p>Every CV is then built from this resume, so every recruiter would see a mistake in it. You can fix it under “Profile”.</p>
 
     <h2 id="telegram">Telegram</h2>
-    <p>Чтобы писать рекрутерам с твоего аккаунта, приложению нужны ключи, которые Telegram выдаёт самому владельцу номера. Это бесплатно.</p>
+    <p>To write to recruiters from your account, the app needs keys that Telegram gives to the owner of the number. It’s free.</p>
     <ol>
-      <li>Открой <a href="https://my.telegram.org/apps">my.telegram.org</a> и войди по номеру телефона. Код придёт сообщением в сам Telegram, не в SMS.</li>
-      <li>Открой раздел «API development tools». В форме хватит двух полей, App title и Short name: впиши любое слово латиницей, например <code>myjobs</code>. Остальное не меняй и нажми «Create application».</li>
-      <li>На странице появятся App api_id, это число, и App api_hash, это 32 буквы и цифры. Выдели страницу целиком, скопируй и вставь в поле «Ключи» в приложении: оно само найдёт нужное.</li>
-      <li>Впиши телефон с кодом страны и нажми «Получить код». Код снова придёт в чат Telegram.</li>
-      <li>Если включена двухэтапная проверка, приложение спросит облачный пароль. Он нужен один раз и не сохраняется.</li>
+      <li>Open <a href="https://my.telegram.org/apps">my.telegram.org</a> and log in with your phone number. The code arrives as a message in Telegram itself, not by SMS.</li>
+      <li>Open “API development tools”. Two fields are enough, App title and Short name: type any word in Latin letters, for example <code>myjobs</code>. Leave the rest as is and click “Create application”.</li>
+      <li>The page now shows App api_id, a number, and App api_hash, 32 letters and digits. Select the whole page, copy it and paste it into the “Keys” field in the app: it finds what it needs.</li>
+      <li>Enter your phone number with the country code and click “Get code”. The code arrives in Telegram again.</li>
+      <li>If two-step verification is on, the app asks for your cloud password. It’s needed once and isn’t stored.</li>
     </ol>
-    <p>Ключи никому не пересылай: на номер выдают одну пару. Если форма на my.telegram.org отвечает просто «ERROR», отключи VPN и блокировщик рекламы или попробуй в другом браузере.</p>
-    <p>В списке устройств Telegram появится новый сеанс. Завершить его можно там же или кнопкой «Отключить» в приложении.</p>
-    <p>Telegram следит за аккаунтами, которые входят через сторонние программы, и не любит сообщений незнакомым. Поэтому приложение пишет не больше 10 незнакомым в день, а если Telegram просит подождать, останавливается. Новый аккаунт лучше не подключать: у таких ограничения строже.</p>
+    <p>Don’t send the keys to anyone: there is one pair per number. If the form at my.telegram.org just says “ERROR”, turn off your VPN and ad blocker or try another browser.</p>
+    <p>A new session appears in your Telegram device list. You can end it there or with the “Disconnect” button in the app.</p>
+    <p>Telegram keeps an eye on accounts that log in through third-party programs and dislikes messages to strangers. So the app writes to no more than 10 new people a day and stops when Telegram asks it to wait. Better not to connect a brand-new account: the limits for those are stricter.</p>
 
-    <h2 id="mail">Почта</h2>
-    <p>Обычный пароль от почты не подойдёт. Нужен пароль приложения: отдельный, его можно отозвать, не меняя основной.</p>
+    <h2 id="mail">Email</h2>
+    <p>Your usual email password won’t work. You need an app password: a separate one you can revoke without changing the main one.</p>
     <table>
-      <thead><tr><th>Почта</th><th>Где создать</th><th>Что учесть</th></tr></thead>
+      <thead><tr><th>Email</th><th>Where to create one</th><th>Good to know</th></tr></thead>
       <tbody>
-        <tr><td>Gmail</td><td><a href="https://myaccount.google.com/apppasswords">myaccount.google.com</a></td><td>Сначала включи двухэтапную аутентификацию. Google покажет 16 букв один раз. Сменишь пароль аккаунта, понадобится новый.</td></tr>
-        <tr><td>Яндекс</td><td><a href="https://id.yandex.ru/security/app-passwords">id.yandex.ru</a></td><td>Выбери тип «Почта». В настройках ящика, в разделе «Почтовые программы», разреши доступ по IMAP и проверь, что включены «Пароли приложений и OAuth-токены». Пароль покажут один раз, сохрани его: заработать он может только через 2–3 часа.</td></tr>
-        <tr><td>Outlook</td><td>Не получится</td><td>С 2024 года Microsoft пускает почтовые программы в личные ящики Outlook и Hotmail только через свою страницу входа, а приложение так не умеет. Возьми Gmail или Яндекс.</td></tr>
-        <tr><td>Другая</td><td>В настройках почты</td><td>Нужны адреса серверов SMTP и IMAP. Для многих ящиков приложение подставит их само.</td></tr>
+        <tr><td>Gmail</td><td><a href="https://myaccount.google.com/apppasswords">myaccount.google.com</a></td><td>Turn on 2-Step Verification first. Google shows the 16 letters only once. If you change your account password, you’ll need a new one.</td></tr>
+        <tr><td>Yandex</td><td><a href="https://id.yandex.ru/security/app-passwords">id.yandex.ru</a></td><td>Choose the “Mail” type. In your mailbox settings, under email clients, allow access over IMAP and check that “App passwords and OAuth tokens” is on. The password is shown only once, so save it: it may take 2–3 hours to start working.</td></tr>
+        <tr><td>Outlook</td><td>Not possible</td><td>Since 2024, Microsoft has only let mail apps into personal Outlook and Hotmail mailboxes through its own sign-in page, and the app can’t do that. Use Gmail instead.</td></tr>
+        <tr><td>Other</td><td>In your mailbox settings</td><td>You need the SMTP and IMAP server addresses. For many mailboxes the app fills them in.</td></tr>
       </tbody>
     </table>
-    <p>Впиши адрес, имя для писем и пароль приложения, нажми «Подключить почту». Приложение проверит вход, но ничего не отправит.</p>
-    <p>Ответы на письма оно ищет по адресу, куда ты писал, или по всему домену компании, а на отклики через Telegram и формы по её названию. Найденное читает модель, чтобы понять, ответ ли это, поэтому к ней могут попасть и посторонние письма от этой компании или с её названием. Прочитанными письма не помечаются. Выключить поиск ответов можно в настройках, вкладка «Автоотправка», блок «Подробнее», переключатель «Следить за ответами».</p>
+    <p>Enter your address, the name for your emails and the app password, then click “Connect email”. The app checks that it can log in but sends nothing.</p>
+    <p>It looks for replies to emails by the address you wrote to or across the company’s whole domain, and for replies to Telegram and form applications by the company’s name. The model reads what it finds to tell whether it’s a reply, so unrelated emails from that company or with its name can reach it too. Emails aren’t marked as read. To turn this off, open Settings, the “Auto-send” tab, expand “Details” and switch off “Watch for replies”.</p>
 
-    <h2 id="autopilot">Автопилот</h2>
-    <p>Каждые полчаса приложение читает новые посты, оценивает их, собирает письмо и CV и отправляет, если сошлось всё:</p>
+    <h2 id="autopilot">Autopilot</h2>
+    <p>Every half hour the app reads new posts, scores them, puts together a message and a CV and sends them if all of this is true:</p>
     <ul>
-      <li>оценка не ниже порога, сначала это 8 из 10;</li>
-      <li>в вакансии есть Telegram или почта рекрутера, и этот канал у тебя подключён;</li>
-      <li>в письме ничего не пропущено: ни один вопрос из вакансии не остался без ответа;</li>
-      <li>дневной лимит не кончился: сначала это 6 откликов, больше 20 не поставить, незнакомым в Telegram не больше 10.</li>
+      <li>the score is at or above your threshold, 8 out of 10 at first;</li>
+      <li>the job has the recruiter’s Telegram or email, and you’ve connected that channel;</li>
+      <li>nothing is missing from the message: no question in the post is left unanswered;</li>
+      <li>the daily limit isn’t used up: it’s 6 applications at first, you can set it to 20 at most, and on Telegram no more than 10 go to people you don’t know.</li>
     </ul>
-    <p>Остальные сильные вакансии ждут тебя на Пульте, рядом написано почему. Автопилот спросит тебя и тогда, когда мог бы написать, но есть сомнение. Например, этому рекрутеру или в эту компанию ты уже писал, в посте сразу несколько вакансий, контакт может быть чужим, ты поправил письмо сам или отправка дважды не удалась.</p>
-    <p>Порог и лимиты меняются в настройках, вкладка «Автоотправка». Остановить автопилот можно переключателем на Пульте или в меню значка. На паузе вакансии собираются дальше, а отклик уходит, только когда ты нажмёшь «Отправить».</p>
-    <p>Когда рекрутер ответит, приложение подготовит ответ. Отправляешь его всегда ты.</p>
+    <p>Other strong jobs wait for you on Home, with the reason next to them. Autopilot also leaves the decision to you when it could write but isn’t sure. For example, you’ve already written to this recruiter or company, the post has several jobs in it, the contact may be someone else’s, you edited the message yourself, or sending failed twice.</p>
+    <p>You change the threshold and limits in Settings, on the “Auto-send” tab. Stop autopilot with the switch on Home or in the icon’s menu. While it’s paused, jobs keep coming in, and an application goes out only when you click “Send”.</p>
+    <p>When a recruiter replies, the app drafts an answer. You’re always the one who sends it.</p>
 
-    <h2 id="rules">Правила</h2>
-    <p>Внизу Пульта есть поле. Впиши туда правило обычными словами: «не слать в крипту», «только удалённо», «без ночных дежурств». Вакансия, которая нарушает хоть одно, получит не больше 3 из 10. Если в посте об этом ничего не сказано, правило не считается нарушенным.</p>
-    <p>Новое правило работает сразу: всё, что автопилот собрался отправить, он сначала оценит по нему заново.</p>
-    <p>Действующие правила видны над полем и в настройках, вкладка «Автоотправка». Крестик убирает правило. В то же поле можно вставить ссылку на вакансию: приложение прочитает её и оценит.</p>
+    <h2 id="rules">Rules</h2>
+    <p>There is a field at the bottom of Home. Type a rule in plain words: “no crypto”, “remote only”, “no night shifts”. A job that breaks even one gets no more than 3 out of 10. If the post doesn’t mention it, the rule isn’t considered broken.</p>
+    <p>A new rule works at once: anything autopilot was about to send is scored again first.</p>
+    <p>Active rules are shown above the field and in Settings, on the “Auto-send” tab. The cross removes a rule. You can also paste a link to a job into the same field: the app reads and scores it.</p>
 
-    <h2 id="tray">Строка меню и выход</h2>
-    <p>Закрытое окно не останавливает работу: приложение остаётся значком в строке меню на Mac и рядом с часами на Windows. Число возле значка на Mac показывает, сколько рекрутеров ждут ответа.</p>
-    <p>На Mac нажми на значок, на Windows щёлкни по нему правой кнопкой: в меню можно открыть окно, выключить автопилот или проверить каналы сейчас. Левая кнопка на Windows сразу открывает окно. Чтобы закрыть приложение совсем, выбери в меню «Выйти» или нажми «Выйти из Отклика» внизу настроек: после этого ничего не ищется и не отправляется.</p>
-    <p>Если хочешь, чтобы закрытие окна завершало приложение, выключи в настройках «Продолжать после закрытия окна». На Linux значок показывает не каждый рабочий стол: в GNOME нужно расширение AppIndicator. Если значка нет, закрытое окно закрывает и приложение.</p>
+    <h2 id="tray">Menu bar and quitting</h2>
+    <p>Closing the window doesn’t stop the work: the app stays as an icon in the menu bar on a Mac and next to the clock on Windows. On a Mac, the number beside the icon shows how many recruiters are waiting for your answer.</p>
+    <p>On a Mac, click the icon; on Windows, right-click it. The menu lets you open the window, turn off autopilot or check the channels now. On Windows a left click opens the window straight away. To close the app completely, choose “Quit” in the menu or “Quit Otklik” at the bottom of Settings: after that nothing is searched or sent.</p>
+    <p>If you want closing the window to quit the app, turn off “Keep running after the window is closed” in Settings. On Linux not every desktop shows the icon: GNOME needs the AppIndicator extension. Without the icon, closing the window quits the app too.</p>
 
-    <h2 id="notices">Уведомления</h2>
-    <p>Они приходят в трёх случаях:</p>
+    <h2 id="notices">Notifications</h2>
+    <p>They arrive in three cases:</p>
     <ul>
-      <li>рекрутер ответил по делу: задал вопрос, позвал на собеседование, прислал оффер;</li>
-      <li>нашлась вакансия на 9 или 10 из 10, которую автопилот не отправит сам, не чаще двух раз в день;</li>
-      <li>автопилот остановился: Telegram просит войти снова, почта не приняла пароль или не отвечает модель, не чаще раза в день.</li>
+      <li>a recruiter replied with something real: a question, an interview, an offer;</li>
+      <li>there’s a job scored 9 or 10 out of 10 that autopilot won’t send by itself, twice a day at most;</li>
+      <li>autopilot stopped: Telegram asks you to log in again, the mailbox rejected the password or the model doesn’t respond, once a day at most.</li>
     </ul>
-    <p>Ещё одно придёт, когда ты впервые закроешь окно: напомнит, где искать значок. Нажатие на уведомление открывает нужное место. Выключить их все можно в настройках, раздел «Работа в фоне».</p>
-    <p>Пока ты в окне приложения, уведомлений нет: всё и так на Пульте. Если они не приходят и с закрытым окном, проверь, разрешены ли они для Otklik в настройках системы. На Mac разрешение спрашивают перед первым из них.</p>
+    <p>One more arrives the first time you close the window, to remind you where the icon is. Clicking a notification opens the right place. You can turn them all off in Settings, under “Running in the background”.</p>
+    <p>While you’re in the app window there are no notifications: it’s all on Home anyway. If they don’t arrive with the window closed either, check that they’re allowed for Otklik in your system settings. On a Mac, permission is requested before the first one.</p>
 
-    <h2 id="autostart">Автозапуск</h2>
-    <p>На последнем шаге первого запуска он уже включён, там же его можно выключить. Потом он меняется в настройках, раздел «Работа в фоне». Приложение запускается вместе с компьютером и сразу живёт в значке, без окна. На Mac сначала перетащи его в «Программы»: из образа DMG автозапуск не сработает.</p>
+    <h2 id="autostart">Start with the computer</h2>
+    <p>At the last step of the first launch it’s already on, and you can turn it off there. Later you change it in Settings, under “Running in the background”. The app starts with your computer and lives in its icon, with no window. On a Mac, drag it to Applications first: it can’t start by itself from the DMG.</p>
 
-    <h2 id="pro">Режим «Профи»</h2>
-    <p>Переключатель вверху окна. В простом режиме хватает Пульта. В «Профи» появляются ещё два раздела: «Вакансии», весь список с оценками и причинами, и «Формы».</p>
-    <p>В списке вакансий удобно работать с клавиатуры: стрелки листают, <code>X</code> убирает вакансию, <code>L</code> откладывает.</p>
+    <h2 id="pro">Pro mode</h2>
+    <p>The switch is at the top of the window. In Simple mode Home is all you need. Pro adds two sections: “Jobs”, the full list with scores and reasons, and “Forms”.</p>
+    <p>The list of jobs is handy from the keyboard: arrows move through it, <code>X</code> dismisses a job, <code>L</code> puts it off.</p>
 
-    <h2 id="forms">Формы на сайтах</h2>
-    <p>Если отклик принимают через форму, приложение заполнит её, а отправишь ты. Нужны подключённая модель, резюме и Chrome на компьютере, на Windows подойдёт и Edge.</p>
+    <h2 id="forms">Forms on websites</h2>
+    <p>If a company takes applications through a form, the app fills it in and you submit it. You need a connected model, a resume and Chrome on your computer; on Windows, Edge works too.</p>
     <ol>
-      <li>Подготовь отклик и нажми «Заполнить форму». Откроется отдельное окно Chrome со своим профилем: войти на сайт или пройти капчу там нужно тебе.</li>
-      <li>Если в анкете есть вопрос, на который нет ответа в резюме, он появится в разделе «Формы». Ответ запомнится для следующих анкет, там же его можно удалить.</li>
-      <li>Проверь ответы и нажми «Отправить отклик». Модель может ошибиться, поэтому смотри внимательно.</li>
+      <li>Prepare the application and click “Fill in the form”. A separate Chrome window with its own profile opens: signing in to a site or passing a captcha there is up to you.</li>
+      <li>If a form asks something your resume doesn’t answer, the question shows up under “Forms”. The answer is remembered for the next forms, and you can delete it there.</li>
+      <li>Check the answers and click “Send the application”. The model can be wrong, so look carefully.</li>
     </ol>
-    <p>Внизу раздела «Формы» есть два переключателя, сначала оба выключены: отправка без просмотра и Easy Apply на LinkedIn. Правила LinkedIn запрещают такие программы, аккаунт могут ограничить или закрыть. Реши, подходит ли тебе такой риск. На hh.ru и Хабр Карьере приложение формы не заполняет.</p>
+    <p>At the bottom of “Forms” there are two switches, both off at first: sending without review and Easy Apply on LinkedIn. LinkedIn’s rules forbid such programs, and your account may be restricted or closed. Decide whether you accept that risk. The app doesn’t fill in forms on hh.ru and Habr Career.</p>
 
-    <h2 id="channels">Каналы</h2>
-    <p>Каналы подбираются под профессию. Они лежат в настройках, вкладка «Источники»: там любой можно выключить. Чтобы добавить свои, нажми «Добавить свои каналы» и вставь имена или ссылки, до 50 за раз. Приложение проверит каждый: открыт ли он, когда был последний пост и сколько постов подходит под твою профессию. Группы, закрытые каналы и ссылки-приглашения так не добавить. Если у канала из списка нет открытой веб-страницы, приложение читает его с твоего аккаунта, когда Telegram подключён.</p>
+    <h2 id="channels">Channels</h2>
+    <p>Channels are matched to your profession. You’ll find them in Settings, on the “Sources” tab, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
 
     <h2 id="linkedin">LinkedIn</h2>
-    <p>На вкладке «Источники» есть переключатель «Искать и на LinkedIn», сначала он выключен. Если включить, приложение каждые три часа ищет новые вакансии по твоей профессии: удалённые по всему миру и в твоей стране. Дальше с ними всё как с вакансиями из каналов: оценка, письмо и CV.</p>
-    <p>Входить в LinkedIn не нужно: приложение смотрит страницы, открытые всем, твой аккаунт не участвует. Но правила LinkedIn запрещают программам собирать вакансии даже так, поэтому включать или нет, решаешь ты. Если LinkedIn просит подождать, приложение делает паузу на несколько часов и продолжает само.</p>
-    <p>Контакт рекрутера в таких вакансиях бывает редко, обычно откликаются на сайте компании или на самом LinkedIn. Письмо и CV приложение подготовит, а отправишь ты.</p>
+    <p>On the “Sources” tab there is a switch called “Search LinkedIn too”, off at first. Turn it on, and every three hours the app looks for new jobs in your profession: remote ones worldwide and those in your country. From there they are handled like jobs from channels: a score, a message and a CV.</p>
+    <p>You don’t need to sign in to LinkedIn: the app looks at pages open to everyone, and your account is not involved. But LinkedIn’s rules forbid programs from collecting jobs even this way, so it’s up to you whether to turn it on. If LinkedIn asks to wait, the app pauses for a few hours and carries on by itself.</p>
+    <p>These jobs rarely include a recruiter’s contact: people usually apply on the company’s website or on LinkedIn itself. The app prepares the message and the CV, and you send them.</p>
 
-    <h2 id="profiles">Несколько профилей</h2>
-    <p>Если ищешь работу в двух направлениях или хочешь попробовать другое резюме, заведи ещё один профиль. У каждого своё резюме, запрос и правила, свои вакансии, оценки и отклики. Модель, язык, Telegram, почта, дневные лимиты, вход и поиск в LinkedIn общие.</p>
+    <h2 id="profiles">Several profiles</h2>
+    <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, daily limits, LinkedIn login and LinkedIn search are shared.</p>
     <ol>
-      <li>Открой раздел «Профиль», вкладку «Все профили».</li>
-      <li>Впиши название и нажми «Копия этого профиля» или «Пустой профиль». Копия берёт резюме, запрос, правила и твои каналы, но вакансии в ней собираются заново.</li>
-      <li>Когда профилей станет два, в верхней панели появится название открытого: нажми на него, чтобы переключиться. Переименовать или удалить профиль можно на вкладке «Все профили».</li>
+      <li>Open “Profile”, the “All profiles” tab.</li>
+      <li>Type a name and click “Copy of this profile” or “Empty profile”. A copy takes the resume, search, rules and your channels, but collects jobs from scratch.</li>
+      <li>With a second profile, the name of the open one appears in the top bar: click it to switch. You can rename or delete a profile on the “All profiles” tab.</li>
     </ol>
-    <p>Каналы читаются и отклики уходят только для открытого профиля. Когда откроешь другой, приложение догонит его каналы за последние три дня.</p>
+    <p>Channels are read and applications are sent only for the open profile. When you open another one, the app catches up on its channels for the last three days.</p>
 
-    <h2 id="programs">Другие программы</h2>
-    <p>Claude Desktop, Claude Code и Cursor могут смотреть вакансии и готовить письма прямо из чата. Включи режим «Профи», открой в настройках раздел «Отклик в других программах» и нажми «Подключить», потом перезапусти программу. Для остальных там же есть «Скопировать настройку»: подойдёт любая программа с поддержкой MCP.</p>
-    <p>Подключённая программа увидит вакансии, черновики, запрос и резюме вместе с телефоном и почтой и сможет поправить всё, кроме вакансий. Сама она ничего не отправляет, и автопилот её письма тоже не трогает: отправляешь ты.</p>
+    <h2 id="programs">Other programs</h2>
+    <p>Claude Desktop, Claude Code and Cursor can look through your jobs and prepare messages right from the chat. Switch to “Pro” mode, open “Otklik in other programs” in Settings and click “Connect”, then restart the program. For anything else there’s “Copy the configuration” in the same place: any program that supports MCP will do.</p>
+    <p>A connected program sees jobs, drafts, your search and your resume, including phone and email, and can change everything except the jobs. It doesn’t send anything itself, and autopilot leaves its messages alone too: you send them.</p>
 
-    <h2 id="update">Обновление</h2>
-    <p>Когда выходит новая версия, в верхней панели появляется кнопка «Обновить до…» с её номером. Приложение само скачает файл, проверит его подпись, установит и откроется снова. Данные останутся. Проверить вручную можно в настройках, раздел «О приложении».</p>
-    <p>После обновления Mac может спросить пароль от связки ключей: для системы это новая программа, которая просит прочитать твой ключ. Введи пароль от компьютера и нажми «Всегда разрешать».</p>
-    <p>Кнопка есть начиная с версии 0.5.0. Если у тебя версия старше, скачай новую с сайта и поставь поверх.</p>
+    <h2 id="update">Updates</h2>
+    <p>When a new version is out, an “Update to…” button with its number appears in the top bar. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About the app”.</p>
+    <p>After an update your Mac may ask for the keychain password: to the system this is a new program that wants to read your key. Enter your computer password and click “Always Allow”.</p>
+    <p>The button has been there since version 0.5.0. If yours is older, download the latest version from the site and install it over the old one.</p>
 
-    <h2 id="data">Где лежат данные</h2>
+    <h2 id="data">Where your data is</h2>
     <ul>
       <li><b>Mac:</b> <code>~/Library/Application Support/JobHuntDesktop</code></li>
       <li><b>Windows:</b> <code>%LOCALAPPDATA%\JobHuntDesktop</code></li>
       <li><b>Linux:</b> <code>~/.local/share/JobHuntDesktop</code></li>
     </ul>
-    <p>Там база вакансий и откликов, резюме, готовые CV, запомненные ответы, вход в Telegram и профиль Chrome, в котором сохранены твои входы на сайты. Дополнительные профили лежат там же, в папке <code>profiles</code>. Не отдавай эту папку никому: с файлом входа можно открыть твой Telegram.</p>
-    <p>Ключи и пароль почты хранит система: Связка ключей на Mac, диспетчер учётных данных на Windows.</p>
-    <p>Чтобы удалить всё, отключи Telegram и почту в настройках, удали ключ модели, выйди через значок, сотри эту папку и само приложение.</p>
+    <p>It holds the database of jobs and applications, your resume, finished CVs, remembered answers, the Telegram login and the Chrome profile with your logins to websites. Extra profiles are in the same place, in the <code>profiles</code> folder. Don’t give this folder to anyone: the login file can open your Telegram.</p>
+    <p>Keys and the email password are kept by the system: Keychain on a Mac, Credential Manager on Windows.</p>
+    <p>To delete everything, disconnect Telegram and email in Settings, delete the model key, quit from the icon, then delete this folder and the app itself.</p>
 
-    <h2 id="privacy">Что уходит с компьютера</h2>
-    <p>Своего сервера у нас нет: мы не видим, кто ты и кому пишешь. Вот всё, что уходит, и кому:</p>
+    <h2 id="privacy">What leaves your computer</h2>
+    <p>We don’t have a server: we don’t see who you are or who you write to. Here is everything that leaves your computer, and who gets it:</p>
     <ul>
-      <li><b>Модели, которую ты выбрал.</b> Тексты вакансий, резюме без телефона и почты, ответы рекрутеров. При импорте она читает файл резюме целиком. Если модель на твоём компьютере, не уходит ничего.</li>
-      <li><b>Рекрутеру.</b> Сообщение и CV с твоего аккаунта Telegram или твоей почты.</li>
-      <li><b>Сайту работодателя.</b> Ответы в форме, если заполняешь её через приложение. Для этого модель получает и телефон с почтой.</li>
-      <li><b>Сайтам с вакансиями.</b> Приложение само открывает каналы на t.me и страницы вакансий по ссылкам из постов. Там видны твой адрес в сети и то, что страницу открыл Отклик. Если включишь поиск на LinkedIn, он увидит ещё и то, что ты ищешь: профессию, главные навыки и страну.</li>
-      <li><b>Telegram и почтовому сервису.</b> То же, что при обычной переписке. Открываются только чаты с теми, кому ты написал. В почте ответы ищутся по адресу рекрутера, домену или названию компании, поэтому модель может прочитать и постороннее письмо от этой компании или с её названием. Выключается в настройках: «Автоотправка», «Подробнее», «Следить за ответами».</li>
-      <li><b>Другим программам.</b> Только если сам подключишь к ним Отклик. Тогда Claude, Cursor или другая программа увидит вакансии, черновики, запрос и резюме вместе с телефоном и почтой.</li>
-      <li><b>GitHub.</b> Вопрос, не вышла ли новая версия. О тебе там только адрес в сети.</li>
-      <li><b>Нам, если согласишься.</b> Статистика без имени: чем пользуешься и что ломается. Хранится в сервисе PostHog, на серверах в США. Без согласия не уходит ничего. <a href="../privacy/#app">Полный список</a>.</li>
+      <li><b>To the model you chose.</b> Job posts, your resume without phone and email, recruiters’ replies. On import it reads the whole resume file. If the model is on your computer, nothing leaves it.</li>
+      <li><b>To the recruiter.</b> A message and a CV from your Telegram account or your email.</li>
+      <li><b>To the employer’s website.</b> The answers in a form, if you fill it in through the app. For this the model also gets your phone and email.</li>
+      <li><b>To job sites.</b> The app itself opens channels on t.me and the job pages linked in posts. These sites see your IP address and that Otklik opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
+      <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings: “Auto-send”, “Details”, “Watch for replies”.</li>
+      <li><b>To other programs.</b> Only if you connect Otklik to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
+      <li><b>To GitHub.</b> A check for a new version. All it says about you is your IP address.</li>
+      <li><b>Us, if you agree.</b> Statistics without your name: what you use and what breaks. They are stored in PostHog, on servers in the USA. Without your consent nothing is sent. <a href="../privacy/#app">Full list</a>.</li>
     </ul>
 
-    <h2 id="faq">Вопросы</h2>
-    <h3>Нужно ли входить в Telegram?</h3>
-    <p>Чтобы искать, нет: каналы читаются через страницы t.me, которые открыты всем в браузере. Чтобы писать рекрутерам из Telegram, да: со своими ключами с my.telegram.org. После входа с твоего аккаунта читаются и каналы, у которых такой страницы нет. Если не хочешь входить, подключи только почту. Тогда вакансии с контактом в Telegram останутся тебе.</p>
-    <h3>Не напишет ли оно одному человеку дважды?</h3>
-    <p>Сам нет. Одну вакансию из нескольких каналов приложение считает одной. Если у того же рекрутера или той же компании появилась другая, автопилот её не тронет: она подождёт тебя на Пульте с пометкой, когда ты им писал.</p>
-    <h3>Какую модель выбрать?</h3>
-    <p>Если у тебя есть Claude Code или Codex, бери их: ключ не нужен, работает подписка Claude Pro, Max или ChatGPT. Нет подписки, начни с Gemini: у него есть бесплатный лимит, карта не нужна, но на бесплатном уровне Google может использовать запросы для улучшения своих продуктов. Из России и Беларуси Gemini не работает, там подойдёт DeepSeek: он недорогой, счёт пополняют заранее. Если резюме не должно уходить с компьютера, запусти модель у себя. <a href="#model">Как подключить</a>.</p>
-    <h3>Можно ли без модели?</h3>
-    <p>Искать можно: вакансии отберутся по словам, с зарплатой и контактом, если они указаны. Оценок, писем, CV под вакансию и автопилота без модели нет.</p>
-    <h3>На каких языках работает?</h3>
-    <p>Приложение говорит на русском, английском, украинском, испанском и немецком. Письмо рекрутеру пишется на языке вакансии, а CV остаётся на языке твоего резюме.</p>
-    <h3>Можно ли искать работу в двух направлениях?</h3>
-    <p>Да. Заведи второй профиль: у него будут своё резюме, правила, вакансии и отклики. Работает тот профиль, который открыт. <a href="#profiles">Как это сделать</a>.</p>
-    <h3>Не припишет ли CV лишнего?</h3>
-    <p>Меняются порядок и акценты. Цифры и названия технологий сверяются с резюме. Формулировки пишет модель, поэтому первые CV посмотри сам.</p>
+    <h2 id="faq">Questions</h2>
+    <h3>Do I need to log in to Telegram?</h3>
+    <p>To search, no: channels are read through t.me pages that anyone can open in a browser. To write to recruiters from Telegram, yes, with your own keys from my.telegram.org. Once you’re logged in, channels without such a page are read from your account too. If you’d rather not log in, connect only email. Jobs with a Telegram contact will then be left to you.</p>
+    <h3>Will it write to the same person twice?</h3>
+    <p>Not on its own. A job posted in several channels counts as one. If the same recruiter or the same company has another opening, autopilot leaves it: it waits for you on Home with a note of when you wrote to them.</p>
+    <h3>Which model should I choose?</h3>
+    <p>If you have Claude Code or Codex, use them: no key needed, your Claude Pro, Max or ChatGPT subscription does the work. No subscription? Start with Gemini: it has a free tier and needs no card, but on the free tier Google may use your requests to improve its products. If Gemini isn’t available in your country, take DeepSeek: it’s cheap, and you top up the balance in advance. If your resume must not leave your computer, run a model there. <a href="#model">How to connect one</a>.</p>
+    <h3>Can I use it without a model?</h3>
+    <p>You can search: jobs are picked by keywords, with salary and contact if the post gives them. There are no scores, messages, tailored CVs or autopilot without a model.</p>
+    <h3>Which languages does it speak?</h3>
+    <p>The app speaks English, Russian, Ukrainian, Spanish and German. The message to a recruiter is written in the language of the job post, while the CV stays in the language of your resume.</p>
+    <h3>Can I look for two kinds of work?</h3>
+    <p>Yes. Create a second profile with its own resume, rules, jobs and applications. The profile that’s open is the one that works. <a href="#profiles">How to do it</a>.</p>
+    <h3>Will the CV claim things I haven’t done?</h3>
+    <p>The order and emphasis change. Numbers and technology names are checked against your resume. The wording is the model’s, so look through the first few CVs yourself.</p>
 
-    <h2 id="trouble">Если не работает</h2>
-    <h3>Автопилот включён, но ничего не уходит</h3>
-    <p>Посмотри на полосу вверху Пульта: там написано, чего не хватает. Если всё в порядке, возможно, сильных вакансий с прямым контактом сегодня не было. Попробуй порог 7 или добавь ещё одну профессию.</p>
-    <h3>Вакансий мало или нет</h3>
-    <p>В настройках, на вкладке «Источники», у каждого канала видно, когда его читали и что пошло не так. Если каналы в порядке, убери лишние навыки из запроса или включи поиск на LinkedIn.</p>
-    <h3>Telegram просит войти снова</h3>
-    <p>Сеанс завершили на другом устройстве или его закрыл сам Telegram. Подключи его заново в настройках, вкладка «Автоотправка»: ключи уже сохранены, нужен только код.</p>
-    <h3>Telegram запретил писать первым</h3>
-    <p>Напиши боту <a href="https://t.me/SpamBot">@SpamBot</a>: он скажет, есть ли ограничение и до какого числа. На это время переключись на почту или отправляй вручную.</p>
-    <h3>Почта не принимает пароль</h3>
-    <p>Проверь, что это пароль приложения, а не обычный. В Gmail он перестаёт действовать, когда меняешь пароль аккаунта: создай новый. В Яндексе новый пароль может заработать только через 2–3 часа: подожди и введи его же, другой не создавай.</p>
-    <h3>Модель не отвечает</h3>
-    <p>Приложение напишет, что случилось. Чаще всего кончились деньги на счёте или лимит подписки, либо ключ скопирован не целиком. Claude Code и Codex проверь в терминале: там мог потеряться вход. Если модель на компьютере, проверь, что открыта Ollama.</p>
-    <h3>Что-то другое</h3>
-    <p><a href="https://github.com/Asada19/otklik/issues/new">Напиши об ошибке</a>: что делал, что увидел, какая система. Резюме и ключ не прикладывай, страница открыта всем.</p>
+    <h2 id="trouble">If something doesn’t work</h2>
+    <h3>Autopilot is on, but nothing goes out</h3>
+    <p>Look at the bar at the top of Home: it says what’s missing. If everything is fine, there may have been no strong jobs with a direct contact today. Try a threshold of 7 or add another profession.</p>
+    <h3>Few jobs or none</h3>
+    <p>In Settings, on the “Sources” tab, each channel shows when it was last read and what went wrong. If the channels are fine, remove a few skills from your search or turn on LinkedIn search.</p>
+    <h3>Telegram asks you to log in again</h3>
+    <p>The session was ended on another device or closed by Telegram itself. Connect it again in Settings, on the “Auto-send” tab: the keys are already saved, you only need a code.</p>
+    <h3>Telegram won’t let you write first</h3>
+    <p>Write to <a href="https://t.me/SpamBot">@SpamBot</a>: it tells you whether there is a restriction and until when. Meanwhile switch to email or send by hand.</p>
+    <h3>Email doesn’t accept the password</h3>
+    <p>Make sure it’s an app password, not your usual one. In Gmail it stops working when you change the account password: create a new one. In Yandex a new password may take 2–3 hours to start working: wait and enter the same one, don’t create another.</p>
+    <h3>The model doesn’t respond</h3>
+    <p>The app tells you what happened. Most often the balance or the subscription limit has run out, or the key wasn’t copied in full. Check Claude Code and Codex in a terminal: you may have been logged out. If the model is on your computer, check that Ollama is open.</p>
+    <h3>Something else</h3>
+    <p><a href="https://github.com/Asada19/otklik/issues/new">Report a bug</a>: what you did, what you saw and which system you use. Don’t attach your resume or key, the page is public.</p>
   </div>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div><a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Отклик</b></a>
-      <p>Ищет работу в фоне, пока ты занят своим. Для Mac, Windows и Linux.</p></div>
-    <nav aria-label="Приложение"><h2>Приложение</h2><a href="../#how">Как работает</a><a href="../#privacy">Данные и риски</a><a href="../#faq">Вопросы</a><a href="./">Инструкция</a><a href="../privacy/">Приватность</a></nav>
-    <nav aria-label="Связь"><h2>Связь</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>
-    <p class="legal">© 2026 Отклик. Не связан с Telegram, LinkedIn и с сервисами, чьи модели можно подключить. Сайт считает посещения без cookie: <a href="../privacy/#site">что именно</a>.</p>
+    <div><a class="brand" href="../"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.500a9.300 9.300 0 1 1-3.800 17.800L3.400 22l1.700-4.800A9.300 9.300 0 0 1 12 2.500Zm0 5.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400Z"/></svg></span><b>Otklik</b></a>
+      <p>Hunts for jobs in the background while you get on with your day. For Mac, Windows and Linux.</p></div>
+    <nav aria-label="App"><h2>App</h2><a href="../#how">How it works</a><a href="../#privacy">Data and risks</a><a href="../#faq">Questions</a><a href="./">Guide</a><a href="../privacy/">Privacy</a></nav>
+    <nav aria-label="Contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Report a bug</a><a href="https://github.com/Asada19/otklik/releases">All versions</a></nav>
+    <p class="legal">© 2026 Otklik. Not affiliated with Telegram, LinkedIn or with the services whose models you can connect. The site counts visits without cookies: <a href="../privacy/#site">what exactly</a>.</p>
   </div>
 </footer>
 </body>

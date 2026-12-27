@@ -1,10 +1,11 @@
-"""Собрать страницы на других языках из русских: index.html, guide/index.html и privacy/index.html.
+"""Собрать страницы на других языках из русских: ru/index.html, ru/guide/index.html и ru/privacy/index.html.
 
     python3 i18n/build.py          собрать; чего не хватает в переводе — напечатать и остановиться
     python3 i18n/build.py keys     напечатать все русские фразы
 
-Русские страницы правим руками, /en/, /uk/, /es/, /de/ — никогда: их пишет этот скрипт. Перевод лежит в i18n/<язык>.json,
-ключ — русская фраза с тегами без атрибутов. Атрибуты (ссылки, классы) берутся из русской страницы по порядку.
+Руками правим только папку ru. Английские страницы лежат в корне, остальные в /uk/, /es/, /de/, и все их пишет этот скрипт.
+Перевод лежит в i18n/<язык>.json, ключ — русская фраза с тегами без атрибутов. Атрибуты (ссылки, классы) берутся из русской
+страницы по порядку.
 """
 import json
 import re
@@ -15,7 +16,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = (ROOT / "config.js").read_text(encoding="utf-8")  # адрес сайта и почта записаны один раз, там
 URL, CONTACT = (re.search(rf'{name} = "([^"]*)"', CONFIG)[1] for name in ("SITE", "CONTACT"))
-LANGS = {"ru": ("Русский", "RU", "ru_RU"), "en": ("English", "EN", "en_GB"), "uk": ("Українська", "UA", "uk_UA"),
+LANGS = {"en": ("English", "EN", "en_GB"), "ru": ("Русский", "RU", "ru_RU"), "uk": ("Українська", "UA", "uk_UA"),
          "es": ("Español", "ES", "es_ES"), "de": ("Deutsch", "DE", "de_DE")}
 PAGES = ("", "guide/", "privacy/")
 INLINE = ("a", "b", "code", "span", "i")
@@ -84,14 +85,18 @@ def page(html: str, table: dict, lang: str) -> str:
     return "".join(out)
 
 
+def folder(lang: str) -> str:
+    return "" if lang == "en" else f"{lang}/"
+
+
 def address(lang: str, path: str) -> str:
-    return f"{URL}{'' if lang == 'ru' else lang + '/'}{path}"
+    return URL + folder(lang) + path
 
 
 def switch(html: str, lang: str, path: str) -> str:
     """Выбор языка в шапке и ссылки на другие языки для поисковиков."""
-    up = "../" * ((lang != "ru") + path.count("/"))
-    items = "".join(f'<a href="{up or "./"}{"" if c == "ru" else c + "/"}{path}" hreflang="{c}" lang="{c}"'
+    up = "../" * (folder(lang) + path).count("/")
+    items = "".join(f'<a href="{up or "./"}{folder(c)}{path}" hreflang="{c}" lang="{c}"'
                     f'{" aria-current=true" if c == lang else ""}>{name}</a>' for c, (name, *_) in LANGS.items())
     menu = (f'<details class="langs"><summary aria-label="{LANGS[lang][0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
             f'<path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>{LANGS[lang][1]}</summary><div>{items}</div></details>')
@@ -105,41 +110,49 @@ def settle(html: str, path: str) -> str:
     """Адрес сайта в шапке русской страницы, как в config.js."""
     html = re.sub(r'((?:rel="canonical" href|property="og:url" content)=")[^"]*', rf"\g<1>{address('ru', path)}", html)
     html = re.sub(r'<a class="contact"[^>]*>[^<]*</a>', '<a class="contact" href="mailto:@">@</a>', html)  # адрес подставим в конце: от него не зависит перевод
-    return re.sub(r'(property="og:image" content=")[^"]*', rf"\g<1>{URL}media/og.png", html)
+    return re.sub(r'(property="og:image" content=")[^"]*', rf"\g<1>{URL}media/og-ru.png", html)
 
 
 def lost(html: str) -> str:
     """404.html открывается по любому адресу, поэтому ссылки в ней от корня домена."""
-    return re.sub(r'href="/(?:[^"/]+/)??((?:mark\.svg|style\.css|(?:en|uk|es|de)/)?)"', rf'href="{urlsplit(URL).path}\1"', html)
+    return re.sub(r'href="/(?:[^"/]+/)??((?:mark\.svg|style\.css|(?:ru|uk|es|de)/)?)"', rf'href="{urlsplit(URL).path}\1"', html)
 
 
 def rebase(html: str, lang: str, path: str) -> str:
-    """Общие файлы остаются в корне; свои у языка — страница и картинка для соцсетей."""
-    up = "../" * path.count("/")
-    html = re.sub(rf'((?:href|src)="){re.escape(up)}(mark\.svg|style\.css|site\.js|stats\.js|fonts/)', rf"\g<1>{up}../\2", html)
-    html = html.replace(f"{URL}media/og.png", f"{URL}media/og-{lang}.png").replace('<html lang="ru">', f'<html lang="{lang}">')
-    html = re.sub(rf'((?:rel="canonical" href|property="og:url" content)="){re.escape(URL)}', rf"\g<1>{URL}{lang}/", html)
+    """Чем страница отличается от русской, кроме слов: адрес, картинка для соцсетей, шрифты, а английская лежит на папку выше."""
+    html = html.replace(address("ru", path), address(lang, path)).replace(f"{URL}media/og-ru.png", f"{URL}media/og-{lang}.png")
+    html = html.replace('<html lang="ru">', f'<html lang="{lang}">')
+    if lang == "en":
+        html = re.sub(r'((?:href|src)=")\.\./((?:\.\./)*(?:mark\.svg|style\.css|site\.js|stats\.js|fonts/))', r"\1\2", html)
     # кириллица этим языкам не нужна: заранее её не грузим
     return html if lang == "uk" else re.sub(r'<link rel="preload"[^>]*-cyrillic\.woff2[^>]*>\n', "", html)
 
 
+def moved(path: str) -> str:
+    """Страница на прежнем месте английской, /en/: ведёт в корень, метки из ссылки и якорь сохраняет."""
+    to = "../" * (path.count("/") + 1) + path
+    return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Otklik</title><meta name="robots" content="noindex">'
+            f'<link rel="canonical" href="{address("en", path)}"><script>location.replace("{to}" + location.search + location.hash)</script>'
+            f'<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript></head>\n<body><a href="{to}">Otklik</a></body></html>\n')
+
+
 def main() -> None:
-    sources = {path: settle((ROOT / path / "index.html").read_text(encoding="utf-8"), path) for path in PAGES}
+    sources = {path: settle((ROOT / "ru" / path / "index.html").read_text(encoding="utf-8"), path) for path in PAGES}
     if sys.argv[1:] == ["keys"]:
         for html in sources.values():
             page(re.sub(r"<!--langs-->.*?<!--/langs-->", "", html, flags=re.S), {}, "keys")
         print(json.dumps(sorted(used), ensure_ascii=False, indent=1))
         return
-    made = {}
+    made = {f"en/{path}index.html": moved(path) for path in PAGES}
     for lang in LANGS:
         if lang == "ru":
-            made |= {f"{path}index.html": switch(html, lang, path) for path, html in sources.items()}
+            made |= {f"ru/{path}index.html": switch(html, lang, path) for path, html in sources.items()}
             continue
         table = json.loads((ROOT / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
         used.clear()
         for path, html in sources.items():
             bare = re.sub(r"<!--langs-->.*?<!--/langs-->", "<!--langs--><!--/langs-->", html, flags=re.S)
-            made[f"{lang}/{path}index.html"] = switch(rebase(page(bare, table, lang), lang, path), lang, path)
+            made[f"{folder(lang)}{path}index.html"] = switch(rebase(page(bare, table, lang), lang, path), lang, path)
         if extra := table.keys() - used:
             sys.exit(f"{lang}: лишние переводы: {sorted(extra)}")
     if missing:

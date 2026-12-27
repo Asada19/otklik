@@ -22,7 +22,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ("", "en/", "uk/", "es/", "de/")
+LANGS = ("", "ru/", "uk/", "es/", "de/")
 # что может быть в событии: общий список, у каждого события ещё свои поля
 WIRE = {"token", "distinct_id", "$cookieless_mode", "$process_person_profile", "$raw_user_agent", "$host", "$lib", "$lib_version", "$insert_id", "$time"}
 ALWAYS = {"page", "lang", "$current_url", "$pathname", "$referring_domain", "$browser", "$browser_version", "$os", "$device_type", "$browser_language", "$timezone"}
@@ -140,7 +140,7 @@ def stored(page):
 
 def test_a_visit_from_start_to_finish(chrome):
     with visit(chrome, locale="ru-RU") as v:
-        v.open("?utm_source=habr&utm_campaign=launch&gclid=SECRET1&email=me%40mail.ru#how", referer="https://www.google.com/search?q=SECRET2")
+        v.open("ru/?utm_source=habr&utm_campaign=launch&gclid=SECRET1&email=me%40mail.ru#how", referer="https://www.google.com/search?q=SECRET2")
         p = v.page
         for block in ("models", "how", "control", "privacy", "faq", "download"):
             p.locator(f"#{block}").evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})")
@@ -150,7 +150,7 @@ def test_a_visit_from_start_to_finish(chrome):
         p.locator("#download [data-get] a").first.click()
         p.locator("#download .needs a").click()
         p.locator("#download a[href='guide/']").click()
-        p.wait_for_url("**/guide/")
+        p.wait_for_url("**/ru/guide/")
         p.wait_for_load_state("networkidle")
         p.locator(".langs summary").click()
         p.locator(".langs a[hreflang=de]").click()
@@ -164,7 +164,7 @@ def test_a_visit_from_start_to_finish(chrome):
         assert [x[1]["id"] for x in got if x[0] == "section"] == ["models", "how", "control", "privacy", "faq", "download"]
         assert [(e["properties"]["page"], e["properties"]["lang"]) for e in v.events(0) if e["event"] == "$pageview"] == [("home", "ru"), ("guide", "ru"), ("guide", "de")]
         first = v.events(0)[0]["properties"]
-        assert (first["utm_source"], first["utm_campaign"], first["$referring_domain"], first["$current_url"]) == ("habr", "launch", "www.google.com", v.site)
+        assert (first["utm_source"], first["utm_campaign"], first["$referring_domain"], first["$current_url"]) == ("habr", "launch", "www.google.com", v.site + "ru/")
         for e in v.events(0):
             assert set(e) <= {"uuid", "event", "timestamp", "properties", "offset"}, e
             assert set(e["properties"]) <= WIRE | ALWAYS | UTM | OWN[e["event"]], set(e["properties"]) - WIRE - ALWAYS - UTM - OWN[e["event"]]
@@ -194,14 +194,14 @@ def test_phone(chrome):
     phone = {"viewport": {"width": 390, "height": 844}, "is_mobile": True, "has_touch": True, "locale": "en-GB",
              "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"}
     with visit(chrome, script="navigator.share = async () => {};", **phone) as v:
-        v.open("en/").page.locator(".hero [data-share]").tap()
+        v.open().page.locator(".hero [data-share]").tap()
         assert v.said("open_on_computer", "copy_link") == [("open_on_computer", {"place": "hero"})]
         assert v.events(0)[0]["properties"]["$device_type"] == "Mobile" and stored(v.page) == ["", {}, {}, []]
     with visit(chrome, script="Object.defineProperty(navigator, 'share', {value: undefined});", **phone) as v:
-        v.open().page.locator(".hero [data-copy]").tap()
+        v.open("ru/").page.locator(".hero [data-copy]").tap()
         assert v.said("open_on_computer", "copy_link") == [("copy_link", {"place": "hero"})]
         v.page.locator(".offer a").tap()
-        v.page.wait_for_url("**/en/")
+        v.page.wait_for_url(v.site)
         assert v.said("language") == [("language", {"to": "en", "via": "offer"})]
 
 
@@ -228,15 +228,15 @@ def test_nothing_leaves(chrome, why):
 
 def test_opt_out_button(chrome):
     with visit(chrome, locale="ru-RU") as v:
-        p = v.open("privacy/").page
+        p = v.open("ru/privacy/").page
         box = p.locator("[data-stats]")
         assert box.inner_text().strip() == "Не считать меня на этом сайте"
         assert [e["event"] for e in v.events()] == ["$pageview"]
         box.locator("button").click()
         assert "Снова считать" in box.inner_text() and "Больше не считаем" in box.inner_text()
-        v.open("privacy/").open().page.locator(".faq summary").first.click()
+        v.open("ru/privacy/").open("ru/").page.locator(".faq summary").first.click()
         assert len(v.events()) == 1 and stored(p)[1] == {"no-stats": "1"}
-        v.open("privacy/").page.locator("[data-stats] button").click()
+        v.open("ru/privacy/").page.locator("[data-stats] button").click()
         assert stored(p)[1] == {}
         v.open()
         assert len(v.events()) == 2
@@ -244,7 +244,7 @@ def test_opt_out_button(chrome):
 
 def test_opt_out_works_even_when_it_cannot_be_saved(chrome):
     with visit(chrome, script="Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };", locale="ru-RU") as v:
-        p = v.open("privacy/").page
+        p = v.open("ru/privacy/").page
         p.locator("[data-stats] button").click()
         assert "Больше не считаем" in p.locator("[data-stats]").inner_text()
         p.locator(".langs summary").click()
@@ -254,7 +254,7 @@ def test_opt_out_works_even_when_it_cannot_be_saved(chrome):
 
 def test_quiet_browser_sees_why(chrome):
     with visit(chrome, script=SILENT["Do Not Track"]["script"], locale="ru-RU") as v:
-        box = v.open("privacy/").page.locator("[data-stats]")
+        box = v.open("ru/privacy/").page.locator("[data-stats]")
         assert box.inner_text().strip() == "Браузер просит не следить, поэтому мы тебя не считаем."
 
 
@@ -277,6 +277,21 @@ def test_pages_fit_and_links_work(chrome, lang, width):
         assert errors == []
 
 
+@pytest.mark.parametrize("script", [True, False])
+@pytest.mark.parametrize("path", ["", "guide/", "privacy/"])
+def test_old_english_addresses(chrome, path, script):
+    """До 1.1 английские страницы лежали в en/. Ссылка оттуда приводит на место вместе с меткой и якорем, посещение одно."""
+    with visit(chrome, java_script_enabled=script) as v:
+        v.page.goto(f"{v.site}en/{path}?utm_source=old#windows")
+        v.page.wait_for_url(v.site + path + ("?utm_source=old#windows" if script else ""))
+        v.page.wait_for_load_state("networkidle")
+        assert v.page.locator("html").get_attribute("lang") == "en" and v.page.locator("main").is_visible()
+        if script:
+            assert [(e["event"], e["properties"]["utm_source"], e["properties"]["$current_url"]) for e in v.events()] == [("$pageview", "old", v.site + path)]
+    page = (ROOT / "en" / path / "index.html").read_text(encoding="utf-8")
+    assert 'content="noindex"' in page and f'otklik/{path}">' in re.search(r'<link rel="canonical"[^>]*>', page)[0]
+
+
 def test_privacy_page_names_every_event():
     """Новое событие в stats.js — повод дописать страницу о приватности и этот список."""
     listed = re.search(r"const EVENTS = \{(.*?)\n\};", (ROOT / "stats.js").read_text(encoding="utf-8"), re.S)[1]
@@ -285,7 +300,7 @@ def test_privacy_page_names_every_event():
 
 @pytest.mark.parametrize("site, root", [("https://example.org/", "/"), ("https://example.org/app/", "/app/")])
 def test_moving_the_site_is_one_line(tmp_path, site, root):
-    for name in ("config.js", "404.html", "index.html", "guide", "privacy", "i18n"):
+    for name in ("config.js", "404.html", "ru", "i18n"):
         (shutil.copytree if (ROOT / name).is_dir() else shutil.copy)(ROOT / name, tmp_path / name)
     config = (tmp_path / "config.js").read_text(encoding="utf-8")
     old = re.search(r'SITE = "([^"]+)"', config)[1]
@@ -294,7 +309,7 @@ def test_moving_the_site_is_one_line(tmp_path, site, root):
     for _ in range(2):  # второй раз ничего не портит
         subprocess.run([sys.executable, tmp_path / "i18n" / "build.py"], check=True, capture_output=True)
     pages = {p.relative_to(tmp_path).as_posix(): p.read_text(encoding="utf-8") for p in tmp_path.rglob("*.html")} | {"sitemap.xml": (tmp_path / "sitemap.xml").read_text(encoding="utf-8")}
-    assert len(pages) == 17 and not [name for name, text in pages.items() if old in text]
-    assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [root + x for x in ("mark.svg", "style.css", "en/", "", "uk/", "es/", "de/")]
+    assert len(pages) == 20 and not [name for name, text in pages.items() if old in text]
+    assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [root + x for x in ("mark.svg", "style.css", *LANGS)]
     assert f'<link rel="canonical" href="{site}de/privacy/">' in pages["de/privacy/index.html"]
     assert all('<a class="contact" href="mailto:data@example.org">data@example.org</a>' in pages[f"{x}privacy/index.html"] for x in LANGS)

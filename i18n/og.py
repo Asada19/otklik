@@ -1,4 +1,4 @@
-"""Картинки для ссылок в мессенджерах, media/og*.png: первый экран собранных страниц: заголовок, три тихих дня и ответ.
+"""Картинки для ссылок в мессенджерах, media/og-*.png: первый экран собранных страниц: заголовок, три тихих дня и ответ.
 
     uv run --with playwright python i18n/og.py     после build.py, нужен установленный Chrome
 
@@ -6,7 +6,7 @@
 """
 from playwright.sync_api import sync_playwright
 
-from build import LANGS, ROOT
+from build import LANGS, ROOT, folder
 
 CSS = """
 body > :not(.top, main), main > :not(.hero), .top nav, .top .langs, .top .btn, .lead, .act, .quiet > :nth-child(-n+3) { display: none !important; }
@@ -24,8 +24,8 @@ with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome")
     page = browser.new_page(viewport={"width": 1200, "height": 630}, color_scheme="dark", reduced_motion="reduce")
     for lang in LANGS:
-        page.goto((ROOT / ("" if lang == "ru" else lang) / "index.html").as_uri())
+        page.goto((ROOT / folder(lang) / "index.html").as_uri())
         page.add_style_tag(content=CSS)
         page.evaluate("document.fonts.ready")
-        page.screenshot(path=ROOT / "media" / f"og{'' if lang == 'ru' else '-' + lang}.png")
+        page.screenshot(path=ROOT / "media" / f"og-{lang}.png")
     browser.close()
