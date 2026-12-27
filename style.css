@@ -11,7 +11,7 @@
   --seg-bg: #212121; --seg-active: #2f2f2f; --track-on: #ececec; --knob: #171717;
   --scan-a: rgb(255 255 255 / .52); --scan-b: rgb(255 255 255 / .08);
   --shadow-sm: 0 2px 8px rgb(0 0 0 / .34); --shadow-md: 0 10px 26px rgb(0 0 0 / .44); --shadow-win: 0 30px 70px -18px rgb(0 0 0 / .62);
-  --brand: #f7b23b; --brand-edge: #f7b23b; --brand-fg: #1c1203; /* медовый: логотип и «тебе ответили», больше нигде; для текста на белом слишком бледный */
+  --brand: #f7b23b; --brand-edge: #f7b23b; --brand-fg: #fff6e0; /* медовый: логотип и «тебе ответили», больше нигде; для текста на белом слишком бледный */
   --sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.16, 1, .3, 1);
