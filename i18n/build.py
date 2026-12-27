@@ -160,10 +160,17 @@ def main() -> None:
     made["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                            + "".join(f"<url><loc>{address(lang, path)}</loc></url>\n" for path in PAGES for lang in LANGS) + "</urlset>\n")
     made["404.html"] = lost((ROOT / "404.html").read_text(encoding="utf-8"))
+    was = re.search(r"<loc>([^<]*)", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))[1]  # прежний адрес сайта: корень в карте первый
+    made["README.md"] = (ROOT / "README.md").read_text(encoding="utf-8").replace(was, URL)
     for name, text in made.items():
         text = text.replace('href="mailto:@">@</a>', f'href="mailto:{CONTACT}">{CONTACT or "…"}</a>')
         (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / name).write_text(text, encoding="utf-8")
+    host = urlsplit(URL).hostname
+    if host.endswith("github.io"):
+        (ROOT / "CNAME").unlink(missing_ok=True)
+    else:  # по этому файлу GitHub Pages узнаёт, на каком домене показывать сайт
+        (ROOT / "CNAME").write_text(host + "\n", encoding="utf-8")
     print(f"Страниц: {sum(n.endswith('.html') for n in made)}, фраз: {len(used)}")
     if not CONTACT:
         print("Почта для вопросов о данных не указана (CONTACT в config.js): публиковать рано.")

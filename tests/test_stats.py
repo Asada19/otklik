@@ -16,7 +16,7 @@ import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import pytest
 from playwright.sync_api import sync_playwright
@@ -59,8 +59,8 @@ class Stub(BaseHTTPRequestHandler):
     """Сайт и PostHog на разных портах: для браузера это чужие друг другу адреса, как и в жизни."""
     protocol_version = "HTTP/1.1"
 
-    def answer(self, body=b"", kind="application/json"):
-        self.send_response(200)
+    def answer(self, body=b"", kind="application/json", status=200):
+        self.send_response(status)
         for name, value in (("Content-Type", kind), ("Content-Length", str(len(body))), ("Access-Control-Allow-Origin", self.headers.get("Origin", "*")),
                             ("Access-Control-Allow-Credentials", "true"), ("Access-Control-Allow-Headers", "content-type")):
             self.send_header(name, value)
@@ -72,10 +72,12 @@ class Stub(BaseHTTPRequestHandler):
         if not self.server.config:
             self.server.sent.append({"url": self.path, "headers": dict(self.headers), "events": []})
             return self.answer(b"{}")
-        if not path.startswith("/otklik/"):
-            return self.answer()  # значок сайта в корне
-        file = ROOT / path.removeprefix("/otklik/")
+        if path == "/favicon.ico":
+            return self.answer()
+        file = self.server.folder / path.removeprefix(self.server.base)
         file = file / "index.html" if file.is_dir() else file
+        if not path.startswith(self.server.base) or not file.is_file():  # как GitHub Pages
+            return self.answer((self.server.folder / "404.html").read_bytes(), "text/html", 404)
         self.answer(self.server.config.encode() if file.name == "config.js" else file.read_bytes(), mimetypes.guess_type(file.name)[0] or "application/octet-stream")
 
     def do_OPTIONS(self):
@@ -100,9 +102,10 @@ def chrome():
 
 
 @contextlib.contextmanager
-def listening(config=""):
+def listening(config="", folder=ROOT, base="/"):
     server = ThreadingHTTPServer(("127.0.0.1", 0), Stub)
     server.sent, server.config, server.address = [], config, f"http://127.0.0.1:{server.server_port}"
+    server.folder, server.base = folder, base
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         yield server
@@ -112,17 +115,17 @@ def listening(config=""):
 
 
 @contextlib.contextmanager
-def visit(chrome, key="phc_test", site="", script="", **look):
+def visit(chrome, key="phc_test", site="", script="", folder=ROOT, base="/otklik/", **look):
     browser, agent = chrome
-    with listening() as hog, listening((ROOT / "config.js").read_text(encoding="utf-8")) as web:
-        for name, value in (("SITE = ", site or f"{web.address}/otklik/"), ("key: ", key), ("host: ", hog.address)):
+    with listening() as hog, listening((ROOT / "config.js").read_text(encoding="utf-8"), folder, base) as web:
+        for name, value in (("SITE = ", site or web.address + base), ("key: ", key), ("host: ", hog.address)):
             web.config = re.sub(rf'{name}"[^"]*"', f'{name}"{value}"', web.config)
         context = browser.new_context(**({"viewport": {"width": 1280, "height": 800}, "user_agent": agent} | look))
         context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => false});" + script)
         other = []
         context.route(re.compile("^https://"), lambda route: (other.append(route.request.url), route.fulfill(status=204)))  # ссылки «Скачать»
         try:
-            yield Visit(context.new_page(), f"{web.address}/otklik/", hog.sent, other)
+            yield Visit(context.new_page(), web.address + base, hog.sent, other)
         finally:
             context.close()
 
@@ -298,18 +301,56 @@ def test_privacy_page_names_every_event():
     assert {n: set(re.findall(r'"([^"]+)"', f)) for n, f in re.findall(r"([$\w]+): \[(.*?)\]", listed)} == OWN
 
 
-@pytest.mark.parametrize("site, root", [("https://example.org/", "/"), ("https://example.org/app/", "/app/")])
-def test_moving_the_site_is_one_line(tmp_path, site, root):
-    for name in ("config.js", "404.html", "ru", "i18n"):
-        (shutil.copytree if (ROOT / name).is_dir() else shutil.copy)(ROOT / name, tmp_path / name)
-    config = (tmp_path / "config.js").read_text(encoding="utf-8")
-    old = re.search(r'SITE = "([^"]+)"', config)[1]
-    config = re.sub(r'CONTACT = "[^"]*"', 'CONTACT = "data@example.org"', config.replace(old, site))
-    (tmp_path / "config.js").write_text(config, encoding="utf-8")
-    for _ in range(2):  # второй раз ничего не портит
-        subprocess.run([sys.executable, tmp_path / "i18n" / "build.py"], check=True, capture_output=True)
-    pages = {p.relative_to(tmp_path).as_posix(): p.read_text(encoding="utf-8") for p in tmp_path.rglob("*.html")} | {"sitemap.xml": (tmp_path / "sitemap.xml").read_text(encoding="utf-8")}
-    assert len(pages) == 20 and not [name for name, text in pages.items() if old in text]
-    assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [root + x for x in ("mark.svg", "style.css", *LANGS)]
-    assert f'<link rel="canonical" href="{site}de/privacy/">' in pages["de/privacy/index.html"]
-    assert all('<a class="contact" href="mailto:data@example.org">data@example.org</a>' in pages[f"{x}privacy/index.html"] for x in LANGS)
+def move(folder, site):
+    """Переезд: поменять адрес в config.js и пересобрать."""
+    config = (folder / "config.js").read_text(encoding="utf-8")
+    for name, value in (("SITE", site), ("CONTACT", "data@example.org")):
+        config = re.sub(rf'{name} = "[^"]*"', f'{name} = "{value}"', config)
+    (folder / "config.js").write_text(config, encoding="utf-8")
+    subprocess.run([sys.executable, folder / "i18n" / "build.py"], check=True, capture_output=True)
+    return {p.relative_to(folder).as_posix(): p.read_text(encoding="utf-8") for p in folder.rglob("*") if p.suffix in (".html", ".xml", ".md") or p.name == "CNAME"}
+
+
+@pytest.fixture
+def copy(tmp_path):
+    return shutil.copytree(ROOT, tmp_path / "site", ignore=shutil.ignore_patterns(".*", "tests"))
+
+
+def test_moving_the_site_is_one_line(copy):
+    home, folder = "https://daymoon.site/", "https://asada19.github.io/otklik/"
+    first = move(copy, folder)
+    there = move(copy, home)
+    assert there["CNAME"] == "daymoon.site\n" and "CNAME" not in first
+    assert len(there) == 22 and not [name for name, text in there.items() if folder in text]
+    for site, pages in ((home, there), (folder, first)):
+        assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [urlsplit(site).path + x for x in ("mark.svg", "style.css", *LANGS)]
+        assert re.findall("<loc>(.*)</loc>", pages["sitemap.xml"]) == [site + x + path for path in ("", "guide/", "privacy/") for x in LANGS]
+        for lang in LANGS:
+            for path in ("", "guide/", "privacy/"):
+                page = pages[f"{lang}{path}index.html"]
+                assert f'<link rel="canonical" href="{site}{lang}{path}">' in page and f'<meta property="og:url" content="{site}{lang}{path}">' in page
+                assert f'hreflang="x-default" href="{site}{path}">' in page and f'content="{site}media/og-{lang.strip("/") or "en"}.png">' in page
+            assert '<a class="contact" href="mailto:data@example.org">data@example.org</a>' in pages[f"{lang}privacy/index.html"]
+    assert move(copy, home) == there and move(copy, folder) == first  # второй раз ничего не портит, и вернуться можно так же
+
+
+@pytest.mark.parametrize("base", ["/", "/otklik/"])
+def test_works_on_a_domain_and_in_a_folder(chrome, copy, base):
+    with visit(chrome, folder=copy, base=base, locale="ru-RU") as v:
+        pages = move(copy, v.site)
+        links = {urljoin(v.site + name.removesuffix("index.html"), x) for name, text in pages.items() if name.endswith(("html", "xml"))
+                 for x in re.findall(r'(?:(?:href|src)="|<loc>|content="(?=http))([^"#<]+)', text)}
+        own = {x for x in links if x.startswith(v.site)}
+        assert len(own) == 26 and not [x for x in links - own if x.startswith("http://127")]  # 15 страниц, 5 картинок и 6 общих файлов
+        assert [x for x in own if v.page.request.get(x).status != 200] == []
+        p = v.page
+        assert p.goto(f"{v.site}guide/nothing/here").status == 404
+        assert p.locator("h1").evaluate("e => getComputedStyle(e).fontFamily").startswith("Onest")
+        p.locator("a[lang=ru]").click()
+        p.wait_for_url(v.site + "ru/")
+        assert p.locator(".offer").count() == 0
+        v.open("guide/").page.locator(".offer a").click()
+        p.wait_for_url(v.site + "ru/guide/")
+        p.wait_for_load_state("networkidle")
+        assert [(e["event"], e["properties"]["$current_url"]) for e in v.events()] == [
+            ("$pageview", v.site + "ru/"), ("$pageview", v.site + "guide/"), ("language", v.site + "guide/"), ("$pageview", v.site + "ru/guide/")]
