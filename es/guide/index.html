@@ -74,6 +74,7 @@
     <!--telegram--><a href="#channels">Canales</a>
     <!--/sources--><a href="#profiles">Varios perfiles</a>
     <a href="#programs">Otros programas</a>
+    <a href="#server">Tu propio servidor</a>
     <a href="#update">Actualización</a>
     <a href="#data">Dónde están los datos</a>
     <a href="#privacy">Qué sale de tu ordenador</a>
@@ -265,6 +266,16 @@
     <h2 id="programs">Otros programas</h2>
     <p>Claude Desktop, Claude Code y Cursor pueden ver las ofertas y preparar mensajes desde el chat. Activa el modo «Pro», abre en Ajustes el apartado «Daymoon en otros programas» y pulsa «Conectar»; después reinicia el programa. Para los demás está ahí «Copiar la configuración»: sirve cualquier programa compatible con MCP. ¿Conectaste un programa antes de la versión 1.1? Pulsa «Actualizar» junto a él y reinícialo.</p>
     <p>El programa conectado ve las ofertas, los borradores, tu búsqueda y tu currículum con el teléfono y el correo, y puede cambiar todo menos las ofertas. No envía nada por su cuenta, y sus mensajes tampoco los toca el piloto automático: los envías tú.</p>
+
+    <h2 id="server">Tu propio servidor</h2>
+    <p>Con el ordenador apagado, la app no funciona. Para que busque y envíe candidaturas las 24 horas, instálala en tu propio servidor con Linux. Allí no hay ventana: la manejas desde tu propio bot de Telegram. Los límites, las pausas y las reglas son los mismos que en el ordenador.</p>
+    <ul>
+      <li><b>Qué necesitas.</b> Ubuntu 22.04 o Debian 12 o más recientes, 1 GB de memoria, 2 GB de espacio y acceso por SSH. No hace falta dominio. Se instala con comandos en la terminal.</li>
+      <li><b>El modelo, solo con clave.</b> Claude Code y Codex no funcionan en el servidor.</li>
+      <li><b>Los formularios quedan para ti.</b> El servidor no rellena formularios en webs ni Easy Apply: el bot te enviará esas ofertas como enlace.</li>
+      <li><b>Solo funciona uno a la vez.</b> Cuando pasas los datos al servidor, en el ordenador se apagan la búsqueda y el envío: juntos escribirían dos veces al mismo reclutador.</li>
+      <li><b>Cuida el acceso.</b> Quien entre en el servidor como administrador tendrá tu Telegram, tu correo y tus claves. Entra con una clave SSH e instala las actualizaciones del sistema.</li>
+    </ul>
 
     <h2 id="update">Actualización</h2>
     <p>Cuando sale una versión nueva, en la barra superior aparece el botón «Actualizar a…» con su número. La app descarga el archivo, comprueba su firma, lo instala y se abre de nuevo. Los datos se quedan. Para mirarlo a mano, entra en Ajustes, apartado «Acerca de la app».</p>

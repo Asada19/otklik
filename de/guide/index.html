@@ -74,6 +74,7 @@
     <!--telegram--><a href="#channels">Kanäle</a>
     <!--/sources--><a href="#profiles">Mehrere Profile</a>
     <a href="#programs">Andere Programme</a>
+    <a href="#server">Eigener Server</a>
     <a href="#update">Aktualisierung</a>
     <a href="#data">Wo die Daten liegen</a>
     <a href="#privacy">Was deinen Computer verlässt</a>
@@ -265,6 +266,16 @@
     <h2 id="programs">Andere Programme</h2>
     <p>Claude Desktop, Claude Code und Cursor können direkt aus dem Chat Stellen ansehen und Nachrichten vorbereiten. Schalte auf „Pro“ um, öffne in den Einstellungen „Daymoon in anderen Programmen“ und klick auf „Verbinden“, dann starte das Programm neu. Für alle anderen gibt es dort „Konfiguration kopieren“: Es geht jedes Programm, das MCP unterstützt. Hast du ein Programm vor Version 1.1 verbunden? Klick daneben auf „Aktualisieren“ und starte es neu.</p>
     <p>Ein verbundenes Programm sieht Stellen, Entwürfe, deine Suche und deinen Lebenslauf samt Telefon und E-⁠Mail und kann alles außer den Stellen ändern. Es verschickt selbst nichts, und auch der Autopilot rührt seine Nachrichten nicht an: Verschicken musst du sie.</p>
+
+    <h2 id="server">Eigener Server</h2>
+    <p>Ist der Computer aus, arbeitet die App nicht. Damit sie rund um die Uhr sucht und sich bewirbt, installiere sie auf deinem eigenen Linux-Server. Ein Fenster gibt es dort nicht: Du steuerst sie über deinen eigenen Telegram-Bot. Limits, Pausen und Regeln sind dieselben wie auf dem Computer.</p>
+    <ul>
+      <li><b>Was du brauchst.</b> Ubuntu 22.04 oder Debian 12 oder neuer, 1 GB Arbeitsspeicher, 2 GB Speicherplatz und SSH-Zugang. Eine Domain ist nicht nötig. Installiert wird mit Befehlen im Terminal.</li>
+      <li><b>Modelle nur per Schlüssel.</b> Claude Code und Codex funktionieren auf dem Server nicht.</li>
+      <li><b>Formulare bleiben bei dir.</b> Formulare auf Websites und Easy Apply füllt der Server nicht aus, solche Stellen schickt dir der Bot als Link.</li>
+      <li><b>Es arbeitet immer nur eins.</b> Hast du deine Daten auf den Server übertragen, sind Suche und Senden auf dem Computer aus: Zusammen würden sie einem Recruiter zweimal schreiben.</li>
+      <li><b>Schütze den Zugang.</b> Wer sich auf dem Server als Administrator anmeldet, bekommt dein Telegram, deine E-⁠Mails und deine Schlüssel. Melde dich mit einem SSH-Schlüssel an und installiere Systemupdates.</li>
+    </ul>
 
     <h2 id="update">Aktualisierung</h2>
     <p>Gibt es eine neue Version, erscheint in der oberen Leiste der Knopf „Auf … aktualisieren“ mit ihrer Nummer. Die App lädt die Datei, prüft die Signatur, installiert sie und öffnet sich wieder. Deine Daten bleiben. Von Hand prüfen kannst du in den Einstellungen unter „Über die App“.</p>
