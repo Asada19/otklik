@@ -20,9 +20,12 @@ const WIRE = ["token", "distinct_id", "$cookieless_mode", "$process_person_profi
 const FILES = { dmg: "mac", exe: "windows", deb: "linux", AppImage: "linux" };
 
 const page = document.body.dataset.page, lang = document.documentElement.lang;
-const quiet = navigator.globalPrivacyControl || navigator.doNotTrack === "1";  // браузер просит не следить
 const OFF = "no-stats";
-const off = () => { try { return localStorage.getItem(OFF) !== null; } catch { return false; } };
+let refused = false;
+const off = () => refused || localStorage.getItem(OFF) !== null;
+const forgets = () => { try { off(); return false; } catch { return true; } };
+// браузер просит не следить или не даёт сайту запомнить отказ: тогда не считаем вовсе
+const quiet = navigator.globalPrivacyControl || navigator.doNotTrack === "1" || forgets();
 const allowed = () => Boolean(POSTHOG.key) && location.href.startsWith(SITE) && !quiet && !off();
 
 // ---------- отправка: только эта часть знает о PostHog ----------
@@ -37,7 +40,7 @@ function clean(event) {
 async function connect() {
   const { default: posthog } = await import("./vendor/posthog-1.467.13.js");
   posthog.init(POSTHOG.key, {
-    api_host: POSTHOG.host, cookieless_mode: "always", person_profiles: "never", before_send: clean,
+    api_host: POSTHOG.host, cookieless_mode: "always", persistence: "memory", person_profiles: "never", before_send: clean,
     autocapture: false, capture_pageview: false, capture_pageleave: false, capture_performance: false, capture_heatmaps: false,
     capture_dead_clicks: false, capture_exceptions: false, rageclick: false, disable_session_recording: true, disable_surveys: true,
     disable_product_tours: true, disable_conversations: true, disable_web_experiments: true, disable_external_dependency_loading: true,
@@ -73,16 +76,18 @@ function start() {
   addEventListener("click", clicked, true);
   addEventListener("auxclick", clicked, true);  // средняя кнопка: в новой вкладке
   addEventListener("toggle", (e) => { if (e.target.open && e.target.dataset?.ask) track("question", { id: e.target.dataset.ask }); }, true);
-  if (page === "home") {  // раздел виден, когда дошёл до середины экрана; каждый считаем один раз
+  if (page === "home") {  // раздел прочитан, если простоял посреди экрана секунду, а не пролетел мимо; каждый считаем один раз
+    const timers = new Map();
     const eye = new IntersectionObserver((all) => {
-      for (const { isIntersecting, target } of all) if (isIntersecting) { eye.unobserve(target); track("section", { id: target.id }); }
+      for (const { isIntersecting, target } of all) {
+        clearTimeout(timers.get(target));
+        if (isIntersecting) timers.set(target, setTimeout(() => { eye.unobserve(target); track("section", { id: target.id }); }, 1000));
+      }
     }, { rootMargin: "-45% 0px -45% 0px" });
     for (const section of document.querySelectorAll("main > section[id]")) eye.observe(section);
   }
-  // Библиотека грузится последней: страница её не ждёт, а нажатия до этого лежат в очереди
-  const load = () => connect().then((ready) => { send = ready; for (const event of waiting.splice(0)) send(...event); }).catch(() => { /* закрыт блокировщиком */ });
-  const later = () => (window.requestIdleCallback ?? setTimeout)(load);
-  if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
+  // Этот файл выполняется после разбора страницы, показать её библиотека не мешает. События до её загрузки лежат в очереди
+  connect().then((ready) => { send = ready; for (const event of waiting.splice(0)) send(...event); }).catch(() => { /* закрыт блокировщиком */ });
 }
 if (allowed()) {
   if (document.prerendering) document.addEventListener("prerenderingchange", start, { once: true }); else start();
@@ -94,7 +99,8 @@ if (box && POSTHOG.key) {
   const draw = () => { box.dataset.stats = quiet ? "quiet" : off() ? "off" : "on"; };
   box.hidden = false;
   box.querySelector("button").addEventListener("click", () => {
-    try { if (off()) localStorage.removeItem(OFF); else localStorage.setItem(OFF, "1"); } catch { /* браузер запрещает хранить */ }
+    refused = !off();
+    try { if (refused) localStorage.setItem(OFF, "1"); else localStorage.removeItem(OFF); } catch { /* места нет: отказ действует, пока страница открыта */ }
     draw();
   });
   draw();

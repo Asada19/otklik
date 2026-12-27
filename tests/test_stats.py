@@ -10,6 +10,9 @@ import gzip
 import json
 import mimetypes
 import re
+import shutil
+import subprocess
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -124,6 +127,13 @@ def visit(chrome, key="phc_test", site="", script="", **look):
             context.close()
 
 
+# всё, что страница пишет на устройство, даже если тут же стирает
+WRITES = """window.writes = [];
+const cookie = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie'), put = Storage.prototype.setItem;
+Object.defineProperty(Document.prototype, 'cookie', {...cookie, set(v) { writes.push('cookie ' + v); cookie.set.call(this, v); }});
+Storage.prototype.setItem = function (k, v) { writes.push(k); put.call(this, k, v); };"""
+
+
 def stored(page):
     return page.evaluate("async () => [document.cookie, {...localStorage}, {...sessionStorage}, (await indexedDB.databases()).map(d => d.name)]")
 
@@ -134,7 +144,7 @@ def test_a_visit_from_start_to_finish(chrome):
         p = v.page
         for block in ("models", "how", "control", "privacy", "faq", "download"):
             p.locator(f"#{block}").evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})")
-            p.wait_for_timeout(120)
+            p.wait_for_timeout(1200)
         p.locator(".faq summary").nth(2).click()
         p.locator(".faq summary").nth(2).click()  # закрыл: второй раз не считаем
         p.locator("#download [data-get] a").first.click()
@@ -165,6 +175,21 @@ def test_a_visit_from_start_to_finish(chrome):
         assert stored(p) == ["", {"lang-offer": "no"}, {}, []]  # это выбор языка из меню, статистика не пишет ничего
 
 
+def test_sections_flown_past_are_not_read(chrome):
+    """«Скачать» в шапке прокручивает всю страницу: прочитан только последний раздел."""
+    with visit(chrome) as v:
+        v.open().page.locator("header.top a[href='#download']").first.click()
+        assert v.said("section") == [("section", {"id": "download"})]
+
+
+@pytest.mark.parametrize("storage", ["", "Object.defineProperty(window, 'localStorage', {get: () => null});"])
+def test_nothing_is_written_to_the_device(chrome, storage):
+    with visit(chrome, script=WRITES + storage) as v:
+        p = v.open("guide/").page
+        assert [e["event"] for e in v.events()] == ([] if storage else ["$pageview"])
+        assert set(p.evaluate("writes")) <= {"__mplssupport__"}  # проба самой библиотеки: записала, стёрла, и больше ничего
+
+
 def test_phone(chrome):
     phone = {"viewport": {"width": 390, "height": 844}, "is_mobile": True, "has_touch": True, "locale": "en-GB",
              "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"}
@@ -186,6 +211,7 @@ SILENT = {
     "Global Privacy Control": {"script": "Object.defineProperty(navigator, 'globalPrivacyControl', {get: () => true});"},
     "Do Not Track": {"script": "Object.defineProperty(navigator, 'doNotTrack', {get: () => '1'});"},
     "отказался": {"script": "localStorage.setItem('no-stats', '1');"},
+    "отказ некуда записать": {"script": "Object.defineProperty(window, 'localStorage', {get: () => { throw new DOMException('no', 'SecurityError'); }});"},
 }
 
 
@@ -214,6 +240,16 @@ def test_opt_out_button(chrome):
         assert stored(p)[1] == {}
         v.open()
         assert len(v.events()) == 2
+
+
+def test_opt_out_works_even_when_it_cannot_be_saved(chrome):
+    with visit(chrome, script="Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };", locale="ru-RU") as v:
+        p = v.open("privacy/").page
+        p.locator("[data-stats] button").click()
+        assert "Больше не считаем" in p.locator("[data-stats]").inner_text()
+        p.locator(".langs summary").click()
+        p.locator(".langs a[hreflang=de]").click(modifiers=["Alt"])
+        assert "language" not in [e["event"] for e in v.events()]
 
 
 def test_quiet_browser_sees_why(chrome):
@@ -245,3 +281,18 @@ def test_privacy_page_names_every_event():
     """Новое событие в stats.js — повод дописать страницу о приватности и этот список."""
     listed = re.search(r"const EVENTS = \{(.*?)\n\};", (ROOT / "stats.js").read_text(encoding="utf-8"), re.S)[1]
     assert {n: set(re.findall(r'"([^"]+)"', f)) for n, f in re.findall(r"([$\w]+): \[(.*?)\]", listed)} == OWN
+
+
+@pytest.mark.parametrize("site, root", [("https://example.org/", "/"), ("https://example.org/app/", "/app/")])
+def test_moving_the_site_is_one_line(tmp_path, site, root):
+    for name in ("config.js", "404.html", "index.html", "guide", "privacy", "i18n"):
+        (shutil.copytree if (ROOT / name).is_dir() else shutil.copy)(ROOT / name, tmp_path / name)
+    config = (tmp_path / "config.js").read_text(encoding="utf-8")
+    old = re.search(r'SITE = "([^"]+)"', config)[1]
+    (tmp_path / "config.js").write_text(config.replace(old, site), encoding="utf-8")
+    for _ in range(2):  # второй раз ничего не портит
+        subprocess.run([sys.executable, tmp_path / "i18n" / "build.py"], check=True, capture_output=True)
+    pages = {p.relative_to(tmp_path).as_posix(): p.read_text(encoding="utf-8") for p in tmp_path.rglob("*.html")} | {"sitemap.xml": (tmp_path / "sitemap.xml").read_text(encoding="utf-8")}
+    assert len(pages) == 17 and not [name for name, text in pages.items() if old in text]
+    assert re.findall(r'href="([^"]+)"', pages["404.html"]) == [root + x for x in ("mark.svg", "style.css", "en/", "", "uk/", "es/", "de/")]
+    assert f'<link rel="canonical" href="{site}de/privacy/">' in pages["de/privacy/index.html"]

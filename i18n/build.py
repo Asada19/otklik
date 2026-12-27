@@ -10,6 +10,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 URL = re.search(r'SITE = "([^"]+)"', (ROOT / "config.js").read_text(encoding="utf-8"))[1]  # адрес сайта записан один раз, там
@@ -105,6 +106,11 @@ def settle(html: str, path: str) -> str:
     return re.sub(r'(property="og:image" content=")[^"]*', rf"\g<1>{URL}media/og.png", html)
 
 
+def lost(html: str) -> str:
+    """404.html открывается по любому адресу, поэтому ссылки в ней от корня домена."""
+    return re.sub(r'href="/(?:[^"/]+/)??((?:mark\.svg|style\.css|(?:en|uk|es|de)/)?)"', rf'href="{urlsplit(URL).path}\1"', html)
+
+
 def rebase(html: str, lang: str, path: str) -> str:
     """Общие файлы остаются в корне; свои у языка — страница и картинка для соцсетей."""
     up = "../" * path.count("/")
@@ -138,6 +144,7 @@ def main() -> None:
         sys.exit("\n".join(f"{lang}: нет перевода: {x}" for lang, keys in missing.items() for x in sorted(keys)))
     made["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                            + "".join(f"<url><loc>{address(lang, path)}</loc></url>\n" for path in PAGES for lang in LANGS) + "</urlset>\n")
+    made["404.html"] = lost((ROOT / "404.html").read_text(encoding="utf-8"))
     for name, text in made.items():
         (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / name).write_text(text, encoding="utf-8")
