@@ -85,6 +85,11 @@ def page(html: str, table: dict, lang: str) -> str:
     return "".join(out)
 
 
+def order(html: str, lang: str) -> str:
+    """Откуда вакансии: русским и украинцам сначала Telegram, остальным сначала LinkedIn и Hacker News. Куски отмечены в разметке."""
+    return html if lang == "uk" else re.sub(r"(<!--telegram-->.*?)(<!--sites-->.*?)(?=<!--/sources-->)", r"\2\1", html, flags=re.S)
+
+
 def folder(lang: str) -> str:
     return "" if lang == "en" else f"{lang}/"
 
@@ -152,7 +157,7 @@ def main() -> None:
         used.clear()
         for path, html in sources.items():
             bare = re.sub(r"<!--langs-->.*?<!--/langs-->", "<!--langs--><!--/langs-->", html, flags=re.S)
-            made[f"{folder(lang)}{path}index.html"] = switch(rebase(page(bare, table, lang), lang, path), lang, path)
+            made[f"{folder(lang)}{path}index.html"] = switch(rebase(order(page(bare, table, lang), lang), lang, path), lang, path)
         if extra := table.keys() - used:
             sys.exit(f"{lang}: лишние переводы: {sorted(extra)}")
     if missing:

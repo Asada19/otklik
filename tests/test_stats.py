@@ -334,6 +334,18 @@ def test_moving_the_site_is_one_line(copy):
     assert move(copy, home) == there and move(copy, folder) == first  # второй раз ничего не портит, и вернуться можно так же
 
 
+@pytest.mark.parametrize("lang", LANGS)
+def test_sources_go_in_the_order_of_the_language(lang):
+    """Русским и украинцам сначала Telegram-каналы, остальным сначала LinkedIn и Hacker News."""
+    first = ["channels", "linkedin", "hackernews"] if lang in ("ru/", "uk/") else ["linkedin", "hackernews", "channels"]
+    guide = (ROOT / lang / "guide" / "index.html").read_text(encoding="utf-8")
+    for mark in ('href="#', '<h2 id="'):
+        assert re.findall(mark + "(channels|linkedin|hackernews)\"", guide) == first
+    home = (ROOT / lang / "index.html").read_text(encoding="utf-8")
+    names = {"channels": "Telegram", "linkedin": "LinkedIn", "hackernews": "Hacker News"}
+    assert re.findall(r"<p><b>(Telegram|LinkedIn|Hacker News)\.</b>", home) == [names[x] for x in first]
+
+
 def test_claude_line_goes_with_one_line(copy):
     """Строку «Работает с твоим Claude Code» на главной можно убрать, удалив её в ru/index.html: переводы трогать не нужно."""
     home = copy / "ru" / "index.html"
