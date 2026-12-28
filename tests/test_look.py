@@ -43,6 +43,15 @@ def test_three_cards_are_equally_long(chrome, lang):  # noqa: F811
             size(p, width)
             got = p.evaluate(lines)
             assert len(got) == 3 and max(got) - min(got) <= (0 if width in WIDE else 1), (width, got)
+        size(p, 1024)
+        assert lang != "" or len(set(p.evaluate(lines))) == 1  # планшет лёжа: по-английски там было 5, 4 и 4
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_third_card_calls_only_for_what_needs_you(chrome, lang):  # noqa: F811
+    """Вакансию на 9 или 10 автопилот отправляет сам: писать на карточке, что она ждёт человека, нельзя. Оговорка об этом есть в инструкции."""
+    with still(chrome, lang) as v:
+        assert not re.search(r"\d", v.open(lang).page.locator("#call > p").inner_text())
 
 
 @pytest.mark.parametrize("lang", LANGS)
