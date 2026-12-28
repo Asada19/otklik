@@ -1,6 +1,6 @@
 # Daymoon
 
-A desktop app for Mac, Windows and Linux that hunts for jobs while you get on with your day. You set it up once: a model, a resume, your Telegram or email, a score threshold and a daily limit. Then it lives in the menu bar, looks for jobs on LinkedIn, in the monthly “Who is hiring?” thread on Hacker News and in public Telegram channels, scores each one against your resume and your rules, and prepares a message with a tailored CV. On autopilot it writes by itself to recruiters from Telegram channels and from job links you paste; everything else, you send. It lets you know when a recruiter replies, when a rare match turns up and when something breaks.
+A desktop app for Mac, Windows and Linux that hunts for jobs while you get on with your day. You set it up once: a model, a resume, your Telegram or email, a score threshold and a daily limit. Then it lives in the menu bar, looks for jobs in public Telegram channels and in the monthly “Who is hiring?” thread on Hacker News, scores each one against your resume and your rules, and prepares a message with a tailored CV. You send them, or turn on autopilot: it writes by itself to recruiters from Telegram channels and from job links you paste. LinkedIn search is there too, but it’s off until you turn it on. It lets you know when a recruiter replies, when a rare match turns up and when something breaks.
 
 Before version 1.1 the app was called Otklik, so the repository still carries the old name.
 
@@ -13,7 +13,7 @@ Found a bug? [Tell us](https://github.com/Asada19/otklik/issues/new), in any lan
 
 ## По-русски
 
-Daymoon ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, ищет вакансии в открытых Telegram-каналах, на LinkedIn и в ежемесячной теме «Who is hiring?» на Hacker News, оценивает каждую по резюме и твоим правилам и готовит письмо с CV под вакансию. На автопилоте сам пишет рекрутерам из Telegram-каналов и по ссылкам, которые ты вставил, остальное отправляешь ты. Зовёт, когда рекрутер ответил, нашлась редкая вакансия или что-то сломалось. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://daymoon.site/ru/guide/), а [здесь](https://daymoon.site/ru/server/) про версию для своего сервера.
+Daymoon ищет работу в фоне, пока ты занят своим. Настраиваешь один раз: модель, резюме, Telegram или почта, порог оценки и лимит в день. Дальше он живёт в строке меню, ищет вакансии в открытых Telegram-каналах и в ежемесячной теме «Who is hiring?» на Hacker News, оценивает каждую по резюме и твоим правилам и готовит письмо с CV под вакансию. Отправляешь ты, а если включишь автопилот, он сам пишет рекрутерам из Telegram-каналов и по ссылкам, которые ты вставил. Поиск на LinkedIn тоже есть, но выключен, пока не включишь его сам. Зовёт, когда рекрутер ответил, нашлась редкая вакансия или что-то сломалось. Здесь лежат сайт и файлы для скачивания, [инструкция тут](https://daymoon.site/ru/guide/), а [здесь](https://daymoon.site/ru/server/) про версию для своего сервера.
 
 ## Сайт
 

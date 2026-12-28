@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daymoon: ищет работу в фоне, пока ты занят своим</title>
-<meta name="description" content="Приложение для Mac, Windows и Linux. Ищет вакансии в Telegram-каналах, на LinkedIn и Hacker News, выбирает под твоё резюме, собирает CV и пишет рекрутерам с твоего Telegram или почты.">
+<meta name="description" content="Ищет работу в фоне: оценивает вакансии по твоему резюме, готовит письмо и CV. Бесплатно для Mac, Windows и Linux.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://daymoon.site/ru/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daymoon: ищет работу в фоне, пока ты занят своим">
-<meta property="og:description" content="Ищет вакансии в Telegram-каналах, на LinkedIn и Hacker News, выбирает под твоё резюме, собирает CV, пишет рекрутерам и зовёт, когда нужен ты.">
+<meta property="og:description" content="Ищет работу в фоне: оценивает вакансии по твоему резюме, готовит письмо и CV. Бесплатно для Mac, Windows и Linux.">
 <meta property="og:url" content="https://daymoon.site/ru/">
 <meta property="og:image" content="https://daymoon.site/media/og-ru.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,7 +68,7 @@
   <div class="wrap">
     <div class="say">
       <h1>Ищет работу в&nbsp;фоне, пока&nbsp;ты занят своим</h1>
-      <p class="lead">Daymoon ищет вакансии в&nbsp;Telegram-каналах, на&nbsp;LinkedIn и&nbsp;Hacker&nbsp;News, пишет рекрутерам с&nbsp;твоего Telegram или почты и&nbsp;зовёт, когда нужен ты.</p>
+      <p class="lead">Daymoon читает Telegram-каналы с&nbsp;вакансиями и&nbsp;Hacker&nbsp;News, оценивает каждую по&nbsp;твоему резюме, готовит письмо и&nbsp;CV. Отправляешь ты или&nbsp;автопилот, если&nbsp;его включишь.</p>
       <div class="act">
         <div class="get" data-get>
           <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Скачать для Mac</a>
@@ -76,8 +76,7 @@
           <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Скачать для Linux</a>
         </div>
         <div class="phone" hidden><button type="button" class="btn" data-share><svg aria-hidden="true"><use href="#i-screen"/></svg>Открыть на компьютере</button><button type="button" class="btn" data-copy><span>Скопировать ссылку</span><span role="status">Ссылка скопирована</span></button><p class="fine">Для Mac, Windows и&nbsp;Linux. Бесплатно.</p><p class="fine" data-here></p></div>
-        <p class="fine free">Бесплатно. Без карты и регистрации.</p>
-        <p class="fine needs">macOS 12 и новее на Apple Silicon, Windows&nbsp;10&nbsp;и&nbsp;11, Linux</p>
+        <p class="fine free">Бесплатно. Для Mac нужен Apple&nbsp;Silicon.</p>
       </div>
     </div>
     <div class="story" id="days" role="img" aria-label="Три дня работы Daymoon: прочитал 44 канала, написал в Acme, Northwind, Globex и Initech, одну вакансию пропустил по правилу, один отказ отметил молча. Уведомление пришло одно: Acme ответили и спрашивают, когда удобно созвониться.">
@@ -100,13 +99,13 @@
 
 <section class="models" id="models">
   <div class="wrap">
-    <h2>Читает и&nbsp;пишет модель, которую выберешь&nbsp;ты</h2>
+    <h2>Работает с</h2>
     <ul>
-      <li><span>Работает с твоим</span> <b>Claude Code</b></li>
-      <li><span>Работает с твоим</span> <b>Codex</b></li>
-      <li><span>Есть бесплатный лимит</span> <b>Gemini</b></li>
-      <li><span>По ключу, недорого</span> <b>DeepSeek</b></li>
-      <li><span>На твоём компьютере</span> <b>Ollama</b></li>
+      <li><picture><source srcset="../media/models/claude-code-dark.svg" media="(prefers-color-scheme: dark)"><img class="claude-code" src="../media/models/claude-code.svg" width="182" height="25" alt="Claude Code"></picture></li>
+      <li><picture><source srcset="../media/models/codex-dark.svg" media="(prefers-color-scheme: dark)"><img class="codex" src="../media/models/codex.svg" width="145" height="54" alt="Codex"></picture></li>
+      <li><picture><source srcset="../media/models/gemini-dark.svg" media="(prefers-color-scheme: dark)"><img class="gemini" src="../media/models/gemini.svg" width="98" height="22" alt="Gemini"></picture></li>
+      <li><picture><source srcset="../media/models/deepseek-dark.svg" media="(prefers-color-scheme: dark)"><img class="deepseek" src="../media/models/deepseek.svg" width="149" height="24" alt="DeepSeek"></picture></li>
+      <li><picture><source srcset="../media/models/ollama-dark.png" media="(prefers-color-scheme: dark)"><img class="ollama" src="../media/models/ollama.png" width="30" height="30" alt=""></picture>Ollama</li>
     </ul>
   </div>
 </section>
@@ -117,7 +116,7 @@
       <p>Модель, резюме, Telegram или почта, порог оценки. Потом окно можно закрыть.</p></header>
     <!-- Сцена. data-on — в каких кадрах элемент виден; class="on" стоит у того, что видно в последнем: его и показываем без скрипта -->
     <div class="desk" id="desk">
-      <div class="desk-in" role="img" aria-label="Пример работы: окно собирает модель, резюме и Telegram, запускает автопилот и закрывается в строку меню. Через два дня приходит уведомление, что рекрутер ответил, и окно открывается на Пульте.">
+      <div class="desk-in" role="img" aria-label="Пример работы: окно собирает модель, резюме и Telegram, запускает автопилот и закрывается в строку меню. Через два дня приходит уведомление, что рекрутер ответил, и окно открывается на главной.">
         <div class="menubar">
           <div class="tray"><svg><use href="#i-mark"/></svg><b class="on" data-on="14-">1</b></div>
           <div class="clock">
@@ -136,8 +135,8 @@
         <div class="win on" data-on="0-10,15-">
           <div class="win-top">
             <div class="dots"><i></i><i></i><i></i></div>
-            <div class="win-name">Daymoon</div>
-            <div class="nav on" data-on="9-"><p>Пульт</p><p>Отклики</p><p>Профиль</p><p>Настройки</p></div>
+            <div class="win-name"><span class="logo"><svg><use href="#i-mark"/></svg></span>Daymoon</div>
+            <div class="nav on" data-on="9-"><p>Главная</p><p>Отклики</p><p>Профиль</p><p>Настройки</p></div>
             <div class="pile" data-on="0-7">
               <div class="pill" data-on="1-"><svg><use href="#i-check"/></svg>Claude Code</div>
               <div class="pill" data-on="4-"><svg><use href="#i-check"/></svg>Senior Backend</div>
@@ -153,7 +152,7 @@
               <p class="sub">Он же напишет письма. Проверил компьютер: можно подключиться в один клик, без ключа.</p>
               <div class="pick">
                 <div class="ico"><svg><use href="#i-terminal"/></svg></div>
-                <div class="pick-text"><b>Claude Code найден на этом Mac</b><p>Тратятся лимиты твоей подписки, отдельно платить не нужно</p></div>
+                <div class="pick-text"><b>Claude Code найден на этом Mac</b><p>Тратятся лимиты твоей подписки</p></div>
                 <div class="cta sm">Подключить</div>
               </div>
               <div class="alts"><p>Codex CLI</p><p>Вставить API-ключ</p><p>Модель на этом компьютере</p></div>
@@ -190,11 +189,11 @@
             <div class="panel" data-on="7-8">
               <p class="step">04 / 04</p>
               <p class="ask">Последние штрихи перед запуском</p>
-              <p class="group">Отправлять без тебя</p>
+              <p class="group">Какие вакансии считать сильными</p>
               <div class="opts"><p>оценка от 7</p><p class="sel">оценка от 8</p><p>оценка от 9</p></div>
-              <p class="group">Лимит в день</p>
+              <p class="group">Лимит автопилота в день</p>
               <div class="opts"><p>до 3</p><p class="sel">до 6 откликов</p><p>до 10</p></div>
-              <div class="cta launch">Запустить автопилот в фоне</div>
+              <div class="launch"><div class="cta">Запустить автопилот в фоне</div></div>
             </div>
             <div class="panel board" data-on="9-14">
               <div class="pulse"><div class="pulse-main"><p class="pulse-title"><i class="live"></i>Автопилот запущен и живёт в строке меню</p><div class="pulse-sub"><p>оценка от 8</p><div class="flip"><p data-on="0-9">1 из 6 сегодня</p><p data-on="10-">2 из 6 сегодня</p></div><p>отобрано 2 из 14 новых</p><p>проверка в 11:08</p></div></div><div class="switch"><i></i></div></div>
@@ -240,7 +239,7 @@
       <div class="bit" aria-hidden="true"><div class="cmd big"><p>без ночных дежурств</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
         <div class="said"><p>не слать в крипту</p><p>от $5 000</p></div></div>
       <h3>Выбирает по твоим правилам</h3>
-      <p>Каждую вакансию сравнивает с резюме и ставит оценку до 10. Правила пишешь обычными словами: нарушит хоть одно, отклика не будет.</p>
+      <p>Ставит вакансии оценку до 10. Если увидит, что нарушено твоё правило, поставит не больше 3, и автопилот туда не напишет.</p>
     </div>
     <div>
       <div class="bit" aria-hidden="true"><div class="mail"><p>Здравствуйте, Анна! Увидел вакансию Senior Backend в Acme. Последние пять лет делаю платёжные сервисы на Go.</p><p class="cv"><svg><use href="#i-file"/></svg>Иван_Петров_Резюме.pdf</p></div></div>
@@ -250,7 +249,7 @@
     <div id="call">
       <div class="bit" aria-hidden="true"><div class="menu"><p class="off">Автопилот включён · 1 из 6 сегодня</p><hr><p class="hot">Acme ответили</p><p>Открыть Daymoon</p><p>Выключить автопилот</p></div></div>
       <h3>Зовёт, когда нужен ты</h3>
-      <p>Рекрутер ответил по делу, автопилот остановился или нашлась вакансия на 9 или 10, на которую он сам не откликнется. Отказы отмечает молча. Ответ подготовит, а отправишь его ты.</p>
+      <p>Рекрутер ответил или автопилот остановился: придёт уведомление. Отказы отмечает молча. Ответ подготовит, а отправишь ты.</p>
     </div>
   </div>
 </section>
@@ -260,10 +259,10 @@
     <header><h2>Данные и&nbsp;риски</h2>
       <p>Приложение просит доступ к твоему Telegram или почте. Вот что важно знать до установки.</p></header>
     <dl class="flows" id="limits">
-      <div><dt>Данные</dt><dd>Резюме, вакансии и письма лежат на твоём компьютере, своего сервера у нас нет. Модель, которую ты выбрал, получает тексты вакансий, резюме и ответы рекрутеров. Нам приложение отправляет только статистику без имени, и то если согласишься. <a href="guide/#privacy">Что и кому уходит</a></dd></div>
-      <!--telegram--><div><dt>Telegram</dt><dd>За сообщения незнакомым он иногда запрещает писать первым, за рассылку блокирует. Поэтому лимиты маленькие. Риск от этого меньше, но не нулевой. С почтой спокойнее.</dd></div>
-      <!--sites--><div><dt>LinkedIn</dt><dd>Поиск там выключен, пока не включишь его сам. В твой аккаунт приложение не входит, но правила LinkedIn запрещают программам собирать вакансии даже с открытых страниц. Решаешь ты.</dd></div>
-      <!--/sources--><div><dt>Ошибки модели</dt><dd>На автопилоте ты видишь письмо уже после отправки. Хочешь читать заранее, выключи его: письмо и CV будут готовы, отправишь одной кнопкой.</dd></div>
+      <div><dt>Данные</dt><dd>Резюме, вакансии и письма лежат на твоём компьютере, своего сервера у нас нет. Выбранная модель получает тексты вакансий, резюме, твои ответы для анкет, например зарплату, и ответы рекрутеров. Телефон и почту она видит, когда читает файл резюме и когда готовит ответы для форм. Нам приложение отправляет только статистику без имени, и то если согласишься. <a href="guide/#privacy">Что и кому уходит</a></dd></div>
+      <div><dt>Telegram</dt><dd>За сообщения незнакомым он иногда запрещает писать первым, за рассылку блокирует. Поэтому лимиты маленькие. Риск от этого меньше, но не нулевой. С почтой спокойнее.</dd></div>
+      <div><dt>LinkedIn</dt><dd>Поиск там выключен, пока не включишь его сам. В твой аккаунт приложение не входит, но правила LinkedIn запрещают программам собирать вакансии даже с открытых страниц. Решаешь ты.</dd></div>
+      <div><dt>Ошибки модели</dt><dd>На автопилоте ты видишь письмо уже после отправки. Хочешь читать заранее, выключи его: письмо и CV будут готовы, отправишь одной кнопкой.</dd></div>
       <div><dt>Компьютер</dt><dd>Закрыл ноутбук, и поиск ждёт. Откроешь, и приложение дочитает каналы с того места, где остановилось. Чтобы искало круглые сутки, <a href="server/">поставь его на свой сервер</a>.</dd></div>
     </dl>
   </div>
@@ -276,8 +275,8 @@
     <div class="faq">
       <details data-ask="autopilot"><summary>Приложение само отправляет отклики?</summary><p>Да, если включён автопилот. Он пишет по вакансиям из Telegram-каналов и по ссылкам, которые ты вставил сам, когда в них есть Telegram или почта рекрутера, оценка не ниже твоего порога и дневной лимит не кончился. Без автопилота приложение готовит письмо и CV, а отправляешь ты, одной кнопкой. По вакансиям с LinkedIn и Hacker News автопилот не пишет никогда. Ответы рекрутерам приложение только предлагает: их всегда отправляешь ты.</p></details>
       <details data-ask="recruiter"><summary>Что увидит рекрутер?</summary><p>Обычное сообщение от тебя и PDF с CV. Подписи приложения там нет. Обычно в тексте есть ссылка на пост с вакансией, чтобы было понятно, на что отклик.</p></details>
-      <details id="price" data-ask="price"><summary>Сколько это стоит?</summary><p>Само приложение бесплатно. Модель отдельно. Если на компьютере уже есть Claude Code или Codex, приложение работает с ними: тратятся лимиты твоей подписки, сверху платить не нужно. По ключу платишь сервису по его тарифу, у Gemini есть бесплатный лимит. Модель на своём компьютере бесплатна, но медленнее и ошибается чаще.</p></details>
-      <details data-ask="sources"><summary>Откуда берутся вакансии?</summary><!--telegram--><p><b>Telegram.</b> В каталоге 97 открытых каналов: 76 на русском и 21 на английском. Каждый проверен: живой и больше чем наполовину состоит из вакансий. Включаются только подходящие под твою профессию, для backend-разработчика это 44. Свои каналы можно добавить.</p><!--sites--><p><b>LinkedIn.</b> Сначала выключен, включается при первом запуске или в настройках. Приложение смотрит страницы, открытые всем, и не входит в твой аккаунт.</p><p><b>Hacker News.</b> Раз в месяц там выходит тема «Who is hiring?»: компании сами пишут, кого ищут. Она на английском, поэтому читается, только если ты ищешь и такие вакансии.</p><!--/sources--></details>
+      <details id="price" data-ask="price"><summary>Сколько это стоит?</summary><p>Само приложение бесплатно. Модель отдельно. С ключом платишь сервису по его тарифу, у Gemini есть бесплатный лимит. Модель на своём компьютере бесплатна, но медленнее и ошибается чаще. С Claude Code или Codex тратятся лимиты твоей подписки.</p></details>
+      <details data-ask="sources"><summary>Откуда берутся вакансии?</summary><p><b>Telegram.</b> В каталоге 97 открытых каналов: 76 на русском и 21 на английском. Каждый проверен: живой и больше чем наполовину состоит из вакансий. Включаются только подходящие под твою профессию, для backend-разработчика это 44. Свои каналы можно добавить.</p><p><b>Hacker News.</b> Раз в месяц там выходит тема «Who is hiring?»: компании сами пишут, кого ищут. Она на английском, поэтому читается, только если ты ищешь и такие вакансии.</p><p><b>LinkedIn.</b> Сначала выключен, включается при первом запуске или в настройках. Приложение смотрит страницы, открытые всем, и не входит в твой аккаунт.</p></details>
       <details data-ask="server"><summary>Работает ли приложение, когда компьютер выключен?</summary><p>На компьютере нет: он должен быть включён и не спать. Для работы круглые сутки есть версия для своего сервера с Linux. Она ставится командами, а управляешь ты ею из своего Telegram-бота. <a href="server/">Что для этого нужно</a>.</p></details>
       <details data-ask="roles"><summary>Для каких профессий подходит?</summary><p>В каталоге 31 профессия: разработка, тестирование, инфраструктура, данные и AI, аналитика, продукт, дизайн, маркетинг, тексты, продажи, найм и поддержка. Если твоей нет, впиши её своими словами. Лучше всего покрыты IT-профессии. Стран в настройках 56: приложение отмечает, возьмут ли на работу из твоей.</p></details>
       <details data-ask="windows"><summary>Почему Windows предупреждает при установке?</summary><p>Версия для Windows ещё не подписана сертификатом. Что нажать, показано <a href="guide/#windows">по шагам</a>. На Mac такого предупреждения нет: приложение подписано и проверено Apple.</p></details>
@@ -296,7 +295,6 @@
     </div>
     <div class="phone" hidden><button type="button" class="btn" data-share><svg aria-hidden="true"><use href="#i-screen"/></svg>Открыть на компьютере</button><button type="button" class="btn" data-copy><span>Скопировать ссылку</span><span role="status">Ссылка скопирована</span></button><p class="fine">Для Mac, Windows и&nbsp;Linux. Бесплатно.</p><p class="fine" data-here></p></div>
     <p class="fine needs"><span>macOS 12 и новее, Apple Silicon</span> <span>Windows 10 и 11, x64</span> <span>Linux x86-64: deb или <a href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-linux-x86_64.AppImage">AppImage</a></span></p>
-    <p class="fine needs">Уже стоит Otklik? Это та же программа: обнови её кнопкой в окне. Если ставишь вручную на Mac или AppImage, сначала выйди из Otklik и удали его, данные останутся.</p>
     <p class="fine"><a href="guide/">Как установить и настроить</a></p>
   </div>
 </section>
@@ -307,7 +305,7 @@
     <div><a class="brand" href="./"><span class="logo"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Daymoon</b></a>
       <p>Ищет работу в фоне, пока ты занят своим. Для Mac, Windows и Linux.</p></div>
     <nav aria-label="Приложение"><h2>Приложение</h2><a href="#how">Как работает</a><a href="#privacy">Данные и риски</a><a href="#faq">Вопросы</a><a href="guide/">Инструкция</a><a href="server/">Свой сервер</a><a href="privacy/">Приватность</a></nav>
-    <nav aria-label="Связь"><h2>Связь</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>
+    <nav aria-label="Связь"><h2>Связь</h2><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>
     <p class="legal">© 2026 Daymoon. Не связан с Telegram, LinkedIn, Hacker News, Anthropic, OpenAI и другими сервисами, с которыми работает. Сайт считает посещения без cookie: <a href="privacy/#site">что именно</a>.</p>
   </div>
 </footer>

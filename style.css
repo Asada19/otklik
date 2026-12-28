@@ -104,15 +104,14 @@ section { padding-block: var(--gap) 0; }
 .os .get .line { min-height: 32px; padding: 0; font-size: 15px; font-weight: 400; color: var(--muted); box-shadow: none; }
 .os .get .line svg { display: none; }
 .os .get .line:hover { background: none; color: var(--ink); text-decoration: underline; }
-.act .fine:not(.needs) { margin-top: 18px; color: var(--body); }
-.act .needs { margin-top: 2px; }
+.act .fine { margin-top: 18px; color: var(--body); }
 
 /* Три дня без тебя: тихие строки и одно уведомление. Высота у блока сразу полная, строки только проступают */
 .story { font-size: 16px; line-height: 1.4; user-select: none; }
-.quiet > div { display: grid; grid-template-columns: 82px 1fr; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--muted); animation: tick .5s var(--ease) both; }
+.quiet > div { display: grid; grid-template-columns: 82px 1fr; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--muted); animation: tick .5s var(--ease) both; }
 .quiet b { color: var(--ink); font-weight: 500; }
 .quiet .t { font: 400 13px/1.4 var(--mono); }
-.ping { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; margin: -6px -14px 0 -30px; padding: 18px 22px 18px 18px; border-radius: 22px; background: var(--card-hi); color: var(--body);
+.ping { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; margin-top: 24px; padding: 18px 22px 18px 18px; border-radius: 22px; background: var(--card-hi); color: var(--body);
   box-shadow: 0 0 0 1px var(--line), var(--shadow-win), var(--shadow-md); animation: ping .7s cubic-bezier(.2, 1.3, .4, 1) 2.5s both; }
 .ping .note-mark { width: 52px; height: 52px; border-radius: 13px; }
 .ping-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -125,11 +124,12 @@ section { padding-block: var(--gap) 0; }
 .quiet > :nth-child(5) { animation-delay: 1.42s; } .quiet > :nth-child(6) { animation-delay: 1.70s; } .quiet > :nth-child(7) { animation-delay: 1.98s; } 
 /* ---------- модели ---------- */
 .models { padding: 0; }
-.models .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 20px 48px; align-items: center; padding-block: 30px; border-block: 1px solid var(--line); }
-.models h2 { max-width: 15em; color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.45; letter-spacing: 0; }
-.models ul { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 16px 24px; }
-.models b { display: block; color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
-.models span { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.models .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 32px; border-block: 1px solid var(--line); white-space: nowrap; }
+.models h2 { color: var(--muted); font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+.models ul { display: contents; }
+.models li { display: flex; align-items: center; gap: .4em; color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
+/* Логотипы взяты у самих компаний, для тёмной и светлой темы свои, цвет и форма не тронуты. Размеры подобраны так, чтобы буквы были одной высоты; поля у Codex входят в файл, их не обрезаем */
+.models img { height: auto; } .claude-code { width: 7.4em; } .codex { width: 6em; } .gemini { width: 4.1em; } .deepseek { width: 6.2em; } .ollama { width: 1.3em; }
 
 .phone .btn { width: fit-content; } .act .phone .fine, .last .phone .fine { margin-top: 14px; } .phone [data-here] { user-select: all; }
 .on-phone .get, .on-phone .needs, .on-phone .free, .on-phone .top .btn { display: none; }
@@ -164,8 +164,9 @@ section { padding-block: var(--gap) 0; }
 .win-top > * { grid-row: 1; }
 .dots { grid-column: 1; display: flex; gap: 6px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
-.win-name { grid-column: 1; margin-left: 58px; color: var(--ink); font-weight: 600; letter-spacing: -.02em; }
-.pile { grid-column: 2; display: flex; }
+.win-name { grid-column: 1; display: flex; align-items: center; gap: 7px; margin-left: 58px; color: var(--ink); font-weight: 600; letter-spacing: -.02em; }
+.win-name .logo { width: 20px; height: 20px; border-radius: 5px; } .win-name .logo svg { width: 13px; height: 13px; stroke: none; }
+.pile, .nav { grid-column: 2; display: flex; justify-self: center; }
 .pile.past { transform: scale(.72) translateY(-8px); }
 .pill { display: flex; align-items: center; gap: 5px; max-width: 180px; height: 26px; margin-left: -9px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 99px; background: var(--card-hi); box-shadow: var(--shadow-sm);
   color: var(--ink); font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; transform: rotate(-1.6deg);
@@ -173,7 +174,7 @@ section { padding-block: var(--gap) 0; }
 .pill:nth-child(1) { margin-left: 0; } .pill:nth-child(2) { transform: rotate(1.4deg); } .pill:nth-child(3) { transform: rotate(-1deg); }
 .pill:not(.on) { max-width: 0; margin: 0; padding: 0; border-width: 0; transform: translateY(-12px) scale(.86); }
 .pill svg { width: 11px; height: 11px; stroke-width: 2.6; color: var(--live); }
-.nav { grid-column: 1 / 3; display: flex; gap: 2px; margin-left: 136px; color: var(--muted); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.nav { gap: 2px; color: var(--muted); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
 .nav p { padding: 4px 11px; border-radius: 99px; } .nav p:first-child { background: var(--line); color: var(--ink); }
 .ticker, .mode { grid-column: 3; justify-self: end; display: flex; align-items: center; }
 .ticker { gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
@@ -199,8 +200,9 @@ section { padding-block: var(--gap) 0; }
 .cta { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; border-radius: 99px; background: var(--cta-bg); color: var(--cta-fg); font-size: 14px; font-weight: 500; white-space: nowrap; flex: none; transition: transform .16s; }
 .cta.sm { height: 32px; padding: 0 15px; font-size: 13px; }
 .cta.plain { background: var(--line); color: var(--ink); }
-.launch { align-self: flex-start; margin-top: 26px; }
-[data-at="1"] .pick .cta, [data-at="8"] .launch { transform: scale(.95); }
+.launch { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+.launch .cta { max-width: 100%; height: auto; min-height: 40px; padding-block: 7px; line-height: 1.25; text-align: center; text-wrap: balance; white-space: normal; }
+[data-at="1"] .pick .cta, [data-at="8"] .launch .cta:first-child { transform: scale(.95); }
 .alts, .opts, .chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .alts { margin-top: 14px; }
 .alts p, .opts p, .chips p, .tags li { padding: 6px 13px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--body); font-size: 13px; line-height: 1.4; white-space: nowrap; }
@@ -330,6 +332,7 @@ section { padding-block: var(--gap) 0; }
 .text h3 { margin-top: 32px; }
 .text p { margin-top: 14px; }
 .text h3 + p { margin-top: 6px; }
+.shot { margin-top: 22px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong); }
 .text ol, .text ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 16px; }
 .text ol { counter-reset: n; }
 .text ol li { counter-increment: n; position: relative; padding-left: 36px; }
@@ -360,13 +363,19 @@ section { padding-block: var(--gap) 0; }
 
 @media (max-width: 960px) {
   .top nav { display: none; }
-  .split, .hero .wrap, .models .wrap { grid-template-columns: minmax(0, 1fr); }
-  .hero .wrap { min-height: 0; padding-block: 44px 64px; } .ping { margin-inline: -10px; }
+  .split, .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { min-height: 0; padding-block: 44px 64px; }
   .three { grid-template-columns: minmax(0, 1fr); gap: 44px; max-width: 520px; }
   .split > header { position: static; }
   .guide { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 32px; } .guide > header, .guide > .text { grid-column: auto; } .text h2:first-child { margin-top: 24px; }
   .toc { grid-area: auto; position: static; max-height: none; grid-template-columns: 1fr 1fr; gap: 0 28px; } .toc p { grid-column: 1 / -1; }
 }
+@media (max-width: 1100px) { .models li { font-size: 20px; } }
+@media (max-width: 900px) {
+  .models .wrap { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px 16px; padding-block: 18px; } .models li { min-height: 44px; font-size: clamp(13.5px, 4.1vw, 20px); }
+  .win-name { gap: 0; font-size: 0; }  /* в узком окне у программы тоже остаётся один знак, а вкладки стоят по середине */
+}
+@media (min-width: 641px) and (max-width: 770px) { .mode, .ticker { display: none; } }
 @media (max-width: 640px) {
   body { font-size: 16.5px; }
   .wrap { width: calc(100% - 40px); }
@@ -394,7 +403,7 @@ section { padding-block: var(--gap) 0; }
   /* кнопка своей строкой, и место под неё есть всегда: появится или сменит надпись, а текст ниже не сдвинется */
   .under { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 58px; } .under .textual { white-space: nowrap; }
   .bit { height: 192px; }
-  .models ul { grid-template-columns: 1fr 1fr; justify-content: stretch; } .quiet > :nth-child(-n+4) { display: none; } .hero .wrap { gap: 34px; padding-top: 34px; }
+  .quiet > div { padding: 12px 0; } .quiet > :nth-child(-n+4) { display: none; } .hero .wrap { gap: 34px; padding-top: 34px; }
   .quiet > :nth-child(5) { animation-delay: .1s; } .quiet > :nth-child(6) { animation-delay: .38s; } .quiet > :nth-child(7) { animation-delay: .66s; } .ping { animation-delay: 1.2s; }
   .ping { gap: 13px; padding: 15px 16px 15px 14px; } .ping .note-mark { width: 44px; height: 44px; border-radius: 11px; } .ping b { font-size: 18px; } .ping .ping-top + p { font-size: 15.5px; }
   .flows > div { grid-template-columns: 1fr; gap: 4px; }

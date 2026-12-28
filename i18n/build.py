@@ -87,11 +87,6 @@ def page(html: str, table: dict, lang: str) -> str:
     return "".join(out)
 
 
-def order(html: str, lang: str) -> str:
-    """Откуда вакансии: русским и украинцам сначала Telegram, остальным сначала LinkedIn и Hacker News. Куски отмечены в разметке."""
-    return html if lang == "uk" else re.sub(r"(<!--telegram-->.*?)(<!--sites-->.*?)(?=<!--/sources-->)", r"\2\1", html, flags=re.S)
-
-
 def folder(lang: str) -> str:
     return "" if lang == "en" else f"{lang}/"
 
@@ -127,10 +122,10 @@ def lost(html: str) -> str:
 
 def rebase(html: str, lang: str, path: str) -> str:
     """Чем страница отличается от русской, кроме слов: адрес, картинка для соцсетей, шрифты, а английская лежит на папку выше."""
-    html = html.replace(address("ru", path), address(lang, path)).replace(f"{URL}media/og-ru.png", f"{URL}media/og-{lang}.png")
+    html = html.replace(address("ru", path), address(lang, path)).replace(f"{URL}media/og-ru.png", f"{URL}media/og-{lang}.png").replace("media/setup-ru", f"media/setup-{lang}")
     html = html.replace('<html lang="ru">', f'<html lang="{lang}">')
     if lang == "en":
-        html = re.sub(r'((?:href|src)=")\.\./((?:\.\./)*(?:mark\.svg|style\.css|site\.js|stats\.js|fonts/))', r"\1\2", html)
+        html = re.sub(r'((?:href|src|srcset)=")\.\./((?:\.\./)*(?:mark\.svg|style\.css|site\.js|stats\.js|fonts/|media/))', r"\1\2", html)
     # кириллица этим языкам не нужна: заранее её не грузим
     return html if lang == "uk" else re.sub(r'<link rel="preload"[^>]*-cyrillic\.woff2[^>]*>\n', "", html)
 
@@ -159,7 +154,7 @@ def main() -> None:
         used.clear()
         for path, html in sources.items():
             bare = re.sub(r"<!--langs-->.*?<!--/langs-->", "<!--langs--><!--/langs-->", html, flags=re.S)
-            made[f"{folder(lang)}{path}index.html"] = switch(rebase(order(page(bare, table, lang), lang), lang, path), lang, path)
+            made[f"{folder(lang)}{path}index.html"] = switch(rebase(page(bare, table, lang), lang, path), lang, path)
         if extra := table.keys() - used:
             sys.exit(f"{lang}: лишние переводы: {sorted(extra)}")
     if missing:
