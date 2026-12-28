@@ -28,7 +28,7 @@ jobs:
         include:
           - { system: windows-latest, part: telegram }
     runs-on: ${{ matrix.system }}
-    timeout-minutes: 45
+    timeout-minutes: 30
     env: { LOG: "logs/tests-${{ matrix.system }}-${{ matrix.part }}.log" }
     steps:
       - run: mkdir logs

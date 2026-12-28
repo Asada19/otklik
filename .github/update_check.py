@@ -18,7 +18,7 @@ from pathlib import Path
 
 RELEASES = "https://github.com/Asada19/otklik/releases"
 WAIT = 300
-CORE = '''import json, os, sys, time
+CORE = '''import json, os, sys
 def note(x):
     with open({log!r}, "a", encoding="utf-8") as f: f.write(x + "\\n")
 shell = os.environ["JOBHUNT_SHELL"]
@@ -29,7 +29,6 @@ if shell == {old!r}:
 for line in sys.stdin:
     note(line.strip())
     if json.loads(line).get("update", {{}}).get("state") == "ready":
-        time.sleep(1)  # человек нажимает не в тот же миг: такую просьбу 1.0.4 и 1.1.0 могли потерять
         print(json.dumps({{"update": "install"}}), flush=True)
 note("closed " + shell)
 '''

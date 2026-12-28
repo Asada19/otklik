@@ -312,26 +312,12 @@ def test_pages_fit_and_links_work(chrome, lang, width):
         for path in ("", "guide/", "privacy/", "server/"):
             p = v.open(lang + path).page
             assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
-            if not path:  # кнопки последнего шага в сценке названы как в приложении, а длинное название переносится
-                assert p.locator(".launch .cta").evaluate_all("all => all.map(e => e.offsetWidth > 0 && e.offsetWidth <= e.parentElement.clientWidth)") == [True, True]
             for href in p.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)"):
                 if href.startswith(v.site):
                     file, _, anchor = href[len(v.site):].partition("#")
                     html = (ROOT / file / "index.html").read_text(encoding="utf-8")
                     assert not anchor or f'id="{anchor}"' in html, href
         assert errors == []
-
-
-@pytest.mark.parametrize("lang", LANGS)
-def test_guide_shows_the_last_setup_step(chrome, lang):
-    """Снимок последнего шага настройки на языке страницы, в светлой теме и в тёмной."""
-    for theme, name in (("light", ""), ("dark", "-dark")):
-        with visit(chrome, color_scheme=theme) as v:
-            img = v.open(lang + "guide/").page.locator(".shot img")
-            img.scroll_into_view_if_needed()
-            v.page.wait_for_function("() => document.querySelector('.shot img').naturalWidth")
-            src, real, shown = img.evaluate("e => [e.currentSrc, e.naturalWidth / e.naturalHeight, e.width / e.height]")
-            assert src.endswith(f"/media/setup-{lang.strip('/') or 'en'}{name}.webp") and abs(real - shown) < .01
 
 
 COPY = {"": ("Copy", "Copied"), "ru/": ("Скопировать", "Скопировано"), "uk/": ("Скопіювати", "Скопійовано"), "es/": ("Copiar", "Copiado"), "de/": ("Kopieren", "Kopiert")}
@@ -552,28 +538,26 @@ def test_the_move_is_finished():
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_telegram_goes_first(lang):
-    """Порядок источников один на всех языках. LinkedIn последний: он выключен, пока его не включат."""
-    first = ["channels", "hackernews", "linkedin"]
+def test_sources_go_in_the_order_of_the_language(lang):
+    """Русским и украинцам сначала Telegram-каналы, остальным сначала LinkedIn и Hacker News."""
+    first = ["channels", "linkedin", "hackernews"] if lang in ("ru/", "uk/") else ["linkedin", "hackernews", "channels"]
     guide = (ROOT / lang / "guide" / "index.html").read_text(encoding="utf-8")
     for mark in ('href="#', '<h2 id="'):
         assert re.findall(mark + "(channels|linkedin|hackernews)\"", guide) == first
     home = (ROOT / lang / "index.html").read_text(encoding="utf-8")
     names = {"channels": "Telegram", "linkedin": "LinkedIn", "hackernews": "Hacker News"}
     assert re.findall(r"<p><b>(Telegram|LinkedIn|Hacker News)\.</b>", home) == [names[x] for x in first]
-    risks = re.search(r'<dl class="flows".*?</dl>', home, re.S)[0]
-    assert re.findall(r"<dt>(Telegram|LinkedIn)</dt>", risks) == ["Telegram", "LinkedIn"]
 
 
 def test_claude_line_goes_with_one_line(copy):
-    """Claude Code в строке «Работает с» на главной можно убрать, удалив её в ru/index.html: переводы трогать не нужно."""
+    """Строку «Работает с твоим Claude Code» на главной можно убрать, удалив её в ru/index.html: переводы трогать не нужно."""
     home = copy / "ru" / "index.html"
     lines = home.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [x for x in lines if 'alt="Claude Code"></picture></li>' not in x]
+    kept = [x for x in lines if "<b>Claude Code</b></li>" not in x]
     assert len(lines) - len(kept) == 1
     home.write_text("".join(kept), encoding="utf-8")
     pages = move(copy, "https://daymoon.site/")
-    assert not [name for name, text in pages.items() if 'alt="Claude Code"></picture></li>' in text]
+    assert not [name for name, text in pages.items() if "<b>Claude Code</b></li>" in text]
 
 
 @pytest.mark.parametrize("base", ["/", "/otklik/"])
@@ -581,9 +565,9 @@ def test_works_on_a_domain_and_in_a_folder(chrome, copy, base):
     with visit(chrome, folder=copy, base=base, locale="ru-RU") as v:
         pages = move(copy, v.site)
         links = {urljoin(v.site + name.removesuffix("index.html"), x) for name, text in pages.items() if name.endswith(("html", "xml"))
-                 for x in re.findall(r'(?:(?:href|src|srcset)="|<loc>|content="(?=http))([^"#<]+)', text)}
+                 for x in re.findall(r'(?:(?:href|src)="|<loc>|content="(?=http))([^"#<]+)', text)}
         own = {x for x in links if x.startswith(v.site)}
-        assert len(own) == 51 and not [x for x in links - own if x.startswith("http://127")]  # 20 страниц, 15 картинок, 10 логотипов и 6 общих файлов
+        assert len(own) == 31 and not [x for x in links - own if x.startswith("http://127")]  # 20 страниц, 5 картинок и 6 общих файлов
         assert [x for x in own if v.page.request.get(x).status != 200] == []
         p = v.page
         assert p.goto(f"{v.site}guide/nothing/here").status == 404

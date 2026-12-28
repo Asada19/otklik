@@ -16,8 +16,8 @@ html, body { height: 630px; overflow: hidden; }
 .logo { width: 46px; height: 46px; border-radius: 12px; } .logo svg { width: 30px; height: 30px; }
 .hero .wrap { grid-template-columns: 1fr 520px; gap: 48px; min-height: 0; height: 440px; padding: 0; } .hero h1 { font-size: 62px; }
 .story { font-size: 20px; } .quiet > div { grid-template-columns: 104px 1fr; padding: 14px 0; } .quiet .t { font-size: 16px; }
-.ping { gap: 14px; padding: 24px 22px; } .ping .note-mark { width: 68px; height: 68px; border-radius: 17px; }
-.ping b { font-size: 26px; } .ping span { font-size: 17px; } .ping .ping-top + p { font-size: 18.5px; }
+.ping { padding: 24px 26px; } .ping .note-mark { width: 68px; height: 68px; border-radius: 17px; }
+.ping b { font-size: 26px; } .ping span { font-size: 17px; } .ping .ping-top + p { font-size: 20px; }
 """
 
 with sync_playwright() as p:
