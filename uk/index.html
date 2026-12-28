@@ -76,8 +76,7 @@
           <a class="btn" data-os="linux" href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-linux-amd64.deb"><svg aria-hidden="true"><use href="#i-linux"/></svg>Завантажити для Linux</a>
         </div>
         <div class="phone" hidden><button type="button" class="btn" data-share><svg aria-hidden="true"><use href="#i-screen"/></svg>Відкрити на комп’ютері</button><button type="button" class="btn" data-copy><span>Скопіювати посилання</span><span role="status">Посилання скопійовано</span></button><p class="fine">Для Mac, Windows і&nbsp;Linux. Безкоштовно.</p><p class="fine" data-here></p></div>
-        <p class="fine free">Безкоштовно. Без картки та реєстрації.</p>
-        <p class="fine needs">macOS 12 і новіші на Apple Silicon, Windows&nbsp;10&nbsp;та&nbsp;11, Linux</p>
+        <p class="fine free">Безкоштовно. Для Mac потрібен Apple&nbsp;Silicon.</p>
       </div>
     </div>
     <div class="story" id="days" role="img" aria-label="Три дні роботи Daymoon: прочитав 11 каналів, написав у Acme, Northwind, Globex та Initech, одну вакансію пропустив за правилом, одну відмову позначив мовчки. Сповіщення прийшло одне: Acme відповіли й питають, коли зручно зідзвонитися.">
@@ -100,13 +99,13 @@
 
 <section class="models" id="models">
   <div class="wrap">
-    <h2>Читає й&nbsp;пише модель, яку вибираєш&nbsp;ти</h2>
+    <h2>Працює з</h2>
     <ul>
-      <li><span>Працює з твоїм</span> <b>Claude Code</b></li>
-      <li><span>Працює з твоїм</span> <b>Codex</b></li>
-      <li><span>Є безкоштовний ліміт</span> <b>Gemini</b></li>
-      <li><span>За ключем, недорого</span> <b>DeepSeek</b></li>
-      <li><span>На твоєму комп’ютері</span> <b>Ollama</b></li>
+      <li>Claude Code</li>
+      <li>Codex</li>
+      <li>Gemini</li>
+      <li>DeepSeek</li>
+      <li>Ollama</li>
     </ul>
   </div>
 </section>
@@ -117,7 +116,7 @@
       <p>Модель, резюме, Telegram або пошта, поріг оцінки. Потім вікно можна закрити.</p></header>
     <!-- Сцена. data-on — в каких кадрах элемент виден; class="on" стоит у того, что видно в последнем: его и показываем без скрипта -->
     <div class="desk" id="desk">
-      <div class="desk-in" role="img" aria-label="Приклад роботи: вікно збирає модель, резюме і Telegram, запускає автопілот і закривається в рядок меню. За два дні приходить сповіщення, що рекрутер відповів, і вікно відкривається на Пульті.">
+      <div class="desk-in" role="img" aria-label="Приклад роботи: вікно збирає модель, резюме і Telegram, запускає автопілот і закривається в рядок меню. За два дні приходить сповіщення, що рекрутер відповів, і вікно відкривається на головній.">
         <div class="menubar">
           <div class="tray"><svg><use href="#i-mark"/></svg><b class="on" data-on="14-">1</b></div>
           <div class="clock">
@@ -136,8 +135,8 @@
         <div class="win on" data-on="0-10,15-">
           <div class="win-top">
             <div class="dots"><i></i><i></i><i></i></div>
-            <div class="win-name">Daymoon</div>
-            <div class="nav on" data-on="9-"><p>Пульт</p><p>Відгуки</p><p>Профіль</p><p>Налаштування</p></div>
+            <div class="win-name"><span class="logo"><svg><use href="#i-mark"/></svg></span>Daymoon</div>
+            <div class="nav on" data-on="9-"><p>Головна</p><p>Відгуки</p><p>Профіль</p><p>Налаштування</p></div>
             <div class="pile" data-on="0-7">
               <div class="pill" data-on="1-"><svg><use href="#i-check"/></svg>Claude Code</div>
               <div class="pill" data-on="4-"><svg><use href="#i-check"/></svg>Senior Backend</div>
@@ -240,7 +239,7 @@
       <div class="bit" aria-hidden="true"><div class="cmd big"><p>без нічних чергувань</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
         <div class="said"><p>не слати в крипту</p><p>від $5 000</p></div></div>
       <h3>Вибирає за твоїми правилами</h3>
-      <p>Кожну вакансію порівнює з резюме й ставить оцінку до 10. Правила пишеш звичайними словами. Якщо модель побачить, що вакансія порушує хоча б одне, поставить не більш ніж 3, і автопілот туди не напише.</p>
+      <p>Ставить вакансії оцінку до 10. Якщо побачить, що вона порушує твоє правило, поставить не більш ніж 3, і автопілот туди не напише.</p>
     </div>
     <div>
       <div class="bit" aria-hidden="true"><div class="mail"><p>Вітаю, Анно! Мене зацікавила вакансія Senior Backend у Acme. Останні п’ять років роблю платіжні сервіси на Go.</p><p class="cv"><svg><use href="#i-file"/></svg>Олена_Коваль_Резюме.pdf</p></div></div>
@@ -250,7 +249,7 @@
     <div id="call">
       <div class="bit" aria-hidden="true"><div class="menu"><p class="off">Автопілот увімкнено · 1 із 6 сьогодні</p><hr><p class="hot">Acme відповіли</p><p>Відкрити Daymoon</p><p>Вимкнути автопілот</p></div></div>
       <h3>Кличе, коли потрібна твоя участь</h3>
-      <p>Рекрутер відповів по суті, автопілот зупинився або знайшлася вакансія на 9 чи 10, на яку він сам не відгукнеться. Відмови позначає мовчки. Відповідь підготує, а надішлеш її ти.</p>
+      <p>Рекрутер відповів, автопілот зупинився або тебе чекає вакансія на 9–10. Відмови позначає мовчки. Відповідь підготує, надішлеш ти.</p>
     </div>
   </div>
 </section>
@@ -296,7 +295,6 @@
     </div>
     <div class="phone" hidden><button type="button" class="btn" data-share><svg aria-hidden="true"><use href="#i-screen"/></svg>Відкрити на комп’ютері</button><button type="button" class="btn" data-copy><span>Скопіювати посилання</span><span role="status">Посилання скопійовано</span></button><p class="fine">Для Mac, Windows і&nbsp;Linux. Безкоштовно.</p><p class="fine" data-here></p></div>
     <p class="fine needs"><span>macOS 12 і новіші, Apple Silicon</span> <span>Windows 10 і 11, x64</span> <span>Linux x86-64: deb або <a href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-linux-x86_64.AppImage">AppImage</a></span></p>
-    <p class="fine needs">Уже стоїть Otklik? Це та сама програма: онови її кнопкою у вікні. Якщо встановлюєш вручну на Mac або AppImage, спершу вийди з Otklik і видали його, дані залишаться.</p>
     <p class="fine"><a href="guide/">Як встановити й налаштувати</a></p>
   </div>
 </section>

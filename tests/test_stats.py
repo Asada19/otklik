@@ -566,14 +566,14 @@ def test_telegram_goes_first(lang):
 
 
 def test_claude_line_goes_with_one_line(copy):
-    """Строку «Работает с твоим Claude Code» на главной можно убрать, удалив её в ru/index.html: переводы трогать не нужно."""
+    """Claude Code в строке «Работает с» на главной можно убрать, удалив её в ru/index.html: переводы трогать не нужно."""
     home = copy / "ru" / "index.html"
     lines = home.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [x for x in lines if "<b>Claude Code</b></li>" not in x]
+    kept = [x for x in lines if "<li>Claude Code</li>" not in x]
     assert len(lines) - len(kept) == 1
     home.write_text("".join(kept), encoding="utf-8")
     pages = move(copy, "https://daymoon.site/")
-    assert not [name for name, text in pages.items() if "<b>Claude Code</b></li>" in text]
+    assert not [name for name, text in pages.items() if "<li>Claude Code</li>" in text]
 
 
 @pytest.mark.parametrize("base", ["/", "/otklik/"])
