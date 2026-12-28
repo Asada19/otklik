@@ -569,11 +569,11 @@ def test_claude_line_goes_with_one_line(copy):
     """Claude Code в строке «Работает с» на главной можно убрать, удалив её в ru/index.html: переводы трогать не нужно."""
     home = copy / "ru" / "index.html"
     lines = home.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [x for x in lines if "<li>Claude Code</li>" not in x]
+    kept = [x for x in lines if 'alt="Claude Code"></picture></li>' not in x]
     assert len(lines) - len(kept) == 1
     home.write_text("".join(kept), encoding="utf-8")
     pages = move(copy, "https://daymoon.site/")
-    assert not [name for name, text in pages.items() if "<li>Claude Code</li>" in text]
+    assert not [name for name, text in pages.items() if 'alt="Claude Code"></picture></li>' in text]
 
 
 @pytest.mark.parametrize("base", ["/", "/otklik/"])
@@ -583,7 +583,7 @@ def test_works_on_a_domain_and_in_a_folder(chrome, copy, base):
         links = {urljoin(v.site + name.removesuffix("index.html"), x) for name, text in pages.items() if name.endswith(("html", "xml"))
                  for x in re.findall(r'(?:(?:href|src|srcset)="|<loc>|content="(?=http))([^"#<]+)', text)}
         own = {x for x in links if x.startswith(v.site)}
-        assert len(own) == 41 and not [x for x in links - own if x.startswith("http://127")]  # 20 страниц, 15 картинок и 6 общих файлов
+        assert len(own) == 51 and not [x for x in links - own if x.startswith("http://127")]  # 20 страниц, 15 картинок, 10 логотипов и 6 общих файлов
         assert [x for x in own if v.page.request.get(x).status != 200] == []
         p = v.page
         assert p.goto(f"{v.site}guide/nothing/here").status == 404

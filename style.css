@@ -124,10 +124,12 @@ section { padding-block: var(--gap) 0; }
 .quiet > :nth-child(5) { animation-delay: 1.42s; } .quiet > :nth-child(6) { animation-delay: 1.70s; } .quiet > :nth-child(7) { animation-delay: 1.98s; } 
 /* ---------- модели ---------- */
 .models { padding: 0; }
-.models .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: 32px; border-block: 1px solid var(--line); white-space: nowrap; }
+.models .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 32px; border-block: 1px solid var(--line); white-space: nowrap; }
 .models h2 { color: var(--muted); font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
 .models ul { display: contents; }
-.models li { color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
+.models li { display: flex; align-items: center; gap: .4em; color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
+/* Логотипы взяты у самих компаний, для тёмной и светлой темы свои, цвет и форма не тронуты. Размеры подобраны так, чтобы буквы были одной высоты; поля у Codex входят в файл, их не обрезаем */
+.models img { height: auto; } .claude-code { width: 7.4em; } .codex { width: 6em; } .gemini { width: 4.1em; } .deepseek { width: 6.2em; } .ollama { width: 1.3em; }
 
 .phone .btn { width: fit-content; } .act .phone .fine, .last .phone .fine { margin-top: 14px; } .phone [data-here] { user-select: all; }
 .on-phone .get, .on-phone .needs, .on-phone .free, .on-phone .top .btn { display: none; }
@@ -368,8 +370,9 @@ section { padding-block: var(--gap) 0; }
   .guide { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 32px; } .guide > header, .guide > .text { grid-column: auto; } .text h2:first-child { margin-top: 24px; }
   .toc { grid-area: auto; position: static; max-height: none; grid-template-columns: 1fr 1fr; gap: 0 28px; } .toc p { grid-column: 1 / -1; }
 }
-@media (max-width: 800px) {
-  .models .wrap { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px 20px; padding-block: 26px; } .models li { font-size: 20px; }
+@media (max-width: 1100px) { .models li { font-size: 20px; } }
+@media (max-width: 900px) {
+  .models .wrap { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px 16px; padding-block: 18px; } .models li { min-height: 44px; font-size: clamp(13.5px, 4.1vw, 20px); }
   .win-name { gap: 0; font-size: 0; }  /* в узком окне у программы тоже остаётся один знак, а вкладки стоят по середине */
 }
 @media (min-width: 641px) and (max-width: 770px) { .mode, .ticker { display: none; } }

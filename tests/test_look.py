@@ -104,11 +104,12 @@ def test_first_screen_says_one_thing_under_the_button(chrome, lang):  # noqa: F8
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_models_strip(chrome, lang):  # noqa: F811
-    """Подпись и пять названий: на широком экране одной строкой с равными промежутками, на телефоне ровной сеткой три на два."""
+    """Подпись и пять логотипов с названиями: на широком экране одной строкой с равными промежутками, на телефоне ровной сеткой три на два."""
     with still(chrome, lang) as v:
         p = v.open(lang).page
         names = p.locator(".models li")
-        assert [x.strip() for x in names.all_inner_texts()] == ["Claude Code", "Codex", "Gemini", "DeepSeek", "Ollama"]
+        read = "all => all.map(e => (e.querySelector('img').alt + e.textContent).trim())"  # то, что услышит человек с программой чтения с экрана
+        assert names.evaluate_all(read) == ["Claude Code", "Codex", "Gemini", "DeepSeek", "Ollama"]
         cells = "() => [...document.querySelectorAll('.models h2, .models li')].map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.left, b.right, b.bottom]; })"
         for width in WIDE:
             size(p, width)
@@ -140,3 +141,15 @@ def test_drawn_window_looks_like_the_app(chrome, lang):  # noqa: F811
             if p.locator(".win .mode").is_visible():
                 assert p.evaluate(BOX, ".win .mode")["l"] >= nav["r"] + 6, width
             assert win["r"] - nav["r"] > 12 and p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+def test_logos_are_shown_as_the_companies_made_them(chrome, theme):  # noqa: F811
+    """Логотипы лежат у нас, для каждой темы свой файл, пропорции не изменены, цвет стилями не перебит."""
+    with still(chrome, "", color_scheme=theme) as v:
+        got = v.open("ru/").page.locator(".models img").evaluate_all("""all => all.map(e => [e.currentSrc, e.naturalWidth / e.naturalHeight, e.offsetWidth / e.offsetHeight, e.width,
+            getComputedStyle(e).filter + getComputedStyle(e).opacity + getComputedStyle(e).mixBlendMode])""")
+        assert len(got) == 5
+        for src, real, seen, width, paint in got:
+            assert src.startswith(v.site + "media/models/") and ("-dark." in src) == (theme == "dark"), src
+            assert abs(real - seen) / real < .04 and width > 20 and paint == "none1normal", (src, real, seen)
