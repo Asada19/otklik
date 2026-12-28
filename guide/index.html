@@ -119,6 +119,9 @@
       <li><b>Telegram and email.</b> Where applications are sent from. Connect just one, or skip both: then the app prepares the text and you send it.</li>
       <li><b>Threshold and limit.</b> The score from which it writes without you, how many applications a day, whether to search LinkedIn and whether to start with your computer.</li>
     </ol>
+    <figure class="shot"><picture><source srcset="../media/setup-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../media/setup-en.webp" width="660" height="652" alt="The last setup step: which jobs count as strong, autopilot’s daily limit and two buttons, “Start autopilot in the background” and “Show me the messages first”." loading="lazy"></picture></figure>
+    <p>There are two buttons at the end. “Start autopilot in the background”: messages and CVs go out in your name on their own. “Show me the messages first”: the app searches, scores and prepares messages and CVs just the same, but you send them. If a job needs a web form, open the job and press “Prepare the application”: the app puts together the message and CV, and you finish the form. The app remembers the threshold and the limit either way, and you can turn autopilot on or off on Home at any time. For the first few days, it’s better to pick “Show me the messages first” and see what the model writes. If the model runs on your computer, that button comes first: small models embellish more often.</p>
+    <p>If there is no model, no resume or nothing to send from, there is one button, “Search in the background”: autopilot won’t turn on yet.</p>
     <p>Then Home opens: the main screen, where you see what’s going on. Channels are read right away for the last three days, then checked every half hour.</p>
 
     <h2 id="model">Model</h2>
@@ -197,6 +200,7 @@
       <li>the job comes from a Telegram channel or a link you pasted: autopilot doesn’t write about jobs found on LinkedIn or Hacker News;</li>
       <li>the job has the recruiter’s Telegram or email, and you’ve connected that channel;</li>
       <li>nothing is missing from the message: no question in the post is left unanswered;</li>
+      <li>the message passed the check of numbers, years of experience and technology names against your resume, your answers for forms and the job post: <a href="#check">what it catches and what it misses</a>;</li>
       <li>the daily limit isn’t used up: it’s 6 applications at first, you can set it to 20 at most, and on Telegram no more than 10 go to people you don’t know.</li>
     </ul>
     <p>Other strong jobs wait for you on Home, with the reason next to them. Autopilot also leaves the decision to you when it could write but isn’t sure. For example, you’ve already written to this recruiter or company, the post has several jobs in it, the contact may be someone else’s, you edited the message yourself, or sending failed twice.</p>
@@ -241,6 +245,7 @@
       <li>Check the answers and click “Send the application”. The model can be wrong, so look carefully.</li>
     </ol>
     <p>At the bottom of “Forms” there are two switches, both off at first: sending without review and Easy Apply on LinkedIn. LinkedIn’s rules forbid such programs, and your account may be restricted or closed. Decide whether you accept that risk. The app doesn’t fill in forms on hh.ru and Habr Career.</p>
+    <p>Before sending a form without review, the app checks the message and long answers the same way as autopilot’s messages. If something doesn’t match, the form waits for you. <a href="#check">What the check catches</a>.</p>
 
     <h2 id="channels">Channels</h2>
     <p>Channels are matched to your profession. You’ll find them in Settings, on the “Sources” tab, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
@@ -316,12 +321,15 @@
     <p>The app speaks English, Russian, Ukrainian, Spanish and German. The message to a recruiter is written in the language of the job post, while the CV stays in the language of your resume unless you pick another one in your profile, under “CV language”.</p>
     <h3>Can I look for two kinds of work?</h3>
     <p>Yes. Create a second profile with its own resume, rules, jobs and applications. The profile that’s open is the one that works. <a href="#profiles">How to do it</a>.</p>
-    <h3>Will the CV claim things I haven’t done?</h3>
-    <p>The order and emphasis change. Numbers and technology names are checked against your resume. The wording is the model’s, so look through the first few CVs yourself.</p>
+    <h3 id="check">Will the model claim things I haven’t done?</h3>
+    <p>In the CV, the order and emphasis change. In every new line, the app checks the numbers and technology names against your resume: if there’s a new number or a technology you don’t have, your original line stays.</p>
+    <p>Before a message goes out, its numbers, years of experience and technology names are checked. Code does this, not the model: it looks for the numbers and names in your resume, your answers for forms and the job post, and works out your years of experience from the resume. If a number or a name isn’t in any of them, or the years don’t add up, autopilot won’t send the message. It also won’t if a technology is in the job post but not in your resume, and the message presents it as your skill: “I’ve worked with Kafka for years”. An honest “I haven’t worked with Kafka yet”, a question or a plain mention won’t stop it.</p>
+    <p>A message like that waits for you on Home, with a note on what to check. So does a message that couldn’t be checked, for example because the app can’t read your resume. In a form that goes out without review, the message and long answers are checked the same way.</p>
+    <p>The check doesn’t catch everything. It won’t notice a claim without a number or a name, such as “I run a department”, an employer you never worked for, a foreign language you don’t speak, or a rare name that isn’t on its list. It also doesn’t spot every technology wrongly credited to you. So it’s better to read the first few messages and CVs before they go out, and turn autopilot on after that. Sometimes a message gets held back even though everything in it is true: read it and send it with the button.</p>
 
     <h2 id="trouble">If something doesn’t work</h2>
     <h3>Autopilot is on, but nothing goes out</h3>
-    <p>Look at the bar at the top of Home: it says what’s missing. If everything is fine, there may have been no strong jobs with a direct contact today. Try a threshold of 7 or add another profession.</p>
+    <p>Look at the bar at the top of Home: it says what’s missing. The “Waiting for you” list below shows which jobs autopilot left to you and why. If it says “check this in the message”, read the message and send it with the button. If everything is fine, there may have been no strong jobs with a direct contact today. Try a threshold of 7 or add another profession.</p>
     <h3>Few jobs or none</h3>
     <p>In Settings, on the “Sources” tab, each channel shows when it was last read and what went wrong. If the channels are fine, remove a few skills from your search or turn on LinkedIn search.</p>
     <h3>Telegram asks you to log in again</h3>

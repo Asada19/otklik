@@ -122,10 +122,10 @@ def lost(html: str) -> str:
 
 def rebase(html: str, lang: str, path: str) -> str:
     """Чем страница отличается от русской, кроме слов: адрес, картинка для соцсетей, шрифты, а английская лежит на папку выше."""
-    html = html.replace(address("ru", path), address(lang, path)).replace(f"{URL}media/og-ru.png", f"{URL}media/og-{lang}.png")
+    html = html.replace(address("ru", path), address(lang, path)).replace(f"{URL}media/og-ru.png", f"{URL}media/og-{lang}.png").replace("media/setup-ru", f"media/setup-{lang}")
     html = html.replace('<html lang="ru">', f'<html lang="{lang}">')
     if lang == "en":
-        html = re.sub(r'((?:href|src)=")\.\./((?:\.\./)*(?:mark\.svg|style\.css|site\.js|stats\.js|fonts/))', r"\1\2", html)
+        html = re.sub(r'((?:href|src|srcset)=")\.\./((?:\.\./)*(?:mark\.svg|style\.css|site\.js|stats\.js|fonts/|media/))', r"\1\2", html)
     # кириллица этим языкам не нужна: заранее её не грузим
     return html if lang == "uk" else re.sub(r'<link rel="preload"[^>]*-cyrillic\.woff2[^>]*>\n', "", html)
 

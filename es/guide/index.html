@@ -119,6 +119,9 @@
       <li><b>Telegram y correo.</b> Desde dónde saldrán las candidaturas. Puedes conectar solo uno o saltártelo: entonces la app prepara el texto y lo envías tú.</li>
       <li><b>Nota mínima y límite.</b> A partir de qué nota escribir sin ti, cuántas candidaturas al día, si buscar en LinkedIn y si la app arranca con el ordenador.</li>
     </ol>
+    <figure class="shot"><picture><source srcset="../../media/setup-es-dark.webp" media="(prefers-color-scheme: dark)"><img src="../../media/setup-es.webp" width="660" height="652" alt="El último paso de la configuración: qué ofertas cuentan como fuertes, el límite diario del piloto automático y dos botones, «Activar el piloto automático en segundo plano» y «Enséñame primero los mensajes»." loading="lazy"></picture></figure>
+    <p>Al final hay dos botones. «Activar el piloto automático en segundo plano»: los mensajes y los CV salen solos en tu nombre. «Enséñame primero los mensajes»: la app busca, puntúa y prepara mensajes y CV de la misma forma, pero los envías tú. Si hay un formulario web, abre la oferta y pulsa «Preparar la candidatura»: la app prepara el mensaje y el CV, y tú terminas el formulario. La nota mínima y el límite se guardan en los dos casos, y el piloto automático se activa o se desactiva en Inicio cuando quieras. Los primeros días es mejor elegir «Enséñame primero los mensajes» y ver qué escribe el modelo. Si el modelo funciona en tu ordenador, ese botón va primero: los modelos pequeños adornan más.</p>
+    <p>Si falta el modelo, el currículum o una cuenta desde la que enviar, hay un solo botón, «Buscar en segundo plano»: el piloto automático todavía no se activa.</p>
     <p>Después se abre Inicio: la pantalla principal, donde ves qué está pasando. Los canales se leen enseguida desde hace tres días y luego se comprueban cada media hora.</p>
 
     <h2 id="model">Modelo</h2>
@@ -197,6 +200,7 @@
       <li>la oferta viene de un canal de Telegram o de un enlace que pegaste tú: por las de LinkedIn y Hacker News el piloto automático no escribe;</li>
       <li>la oferta tiene el Telegram o el correo del reclutador y ese canal está conectado;</li>
       <li>al mensaje no le falta nada: ninguna pregunta de la oferta queda sin respuesta;</li>
+      <li>el mensaje ha pasado la comprobación de cifras, años de experiencia y nombres de tecnologías con tu currículum, tus respuestas para formularios y la oferta: <a href="#check">qué detecta y qué no</a>;</li>
       <li>queda límite para hoy: al principio son 6 candidaturas, no se pueden poner más de 20 y en Telegram, como mucho 10 a desconocidos.</li>
     </ul>
     <p>Las demás ofertas fuertes te esperan en Inicio, con el motivo al lado. El piloto automático también te deja decidir cuando podría escribir pero tiene dudas. Por ejemplo, ya escribiste a ese reclutador o empresa, el mensaje trae varias ofertas, el contacto puede ser de otra persona, corregiste el texto o el envío falló dos veces.</p>
@@ -241,6 +245,7 @@
       <li>Revisa las respuestas y pulsa «Enviar la candidatura». El modelo puede equivocarse, así que míralas con atención.</li>
     </ol>
     <p>Al final de «Formularios» hay dos interruptores, al principio apagados: el envío sin revisión y Easy Apply en LinkedIn. Las normas de LinkedIn prohíben estos programas, y pueden limitar o cerrar tu cuenta. Decide si aceptas ese riesgo. En hh.ru y Habr Career la app no rellena formularios.</p>
+    <p>Antes de enviar un formulario sin revisión, la app comprueba el mensaje y las respuestas largas igual que los mensajes del piloto automático. Si algo no cuadra, el formulario te espera. <a href="#check">Qué detecta la comprobación</a>.</p>
 
     <h2 id="channels">Canales</h2>
     <p>Los canales se eligen según tu profesión. Están en Ajustes, pestaña «Fuentes», y allí puedes apagar cualquiera. Para añadir los tuyos pulsa «Añadir tus canales» y pega nombres o enlaces, hasta 50 de una vez. La app comprueba cada uno: si es público, cuándo publicó por última vez y cuántos mensajes encajan con tu profesión. Los grupos, los canales privados y los enlaces de invitación no se pueden añadir así. Si un canal de la lista no tiene página web pública, la app lo lee desde tu cuenta cuando Telegram está conectado.</p>
@@ -316,12 +321,15 @@
     <p>La app habla español, inglés, alemán, ucraniano y ruso. El mensaje al reclutador se escribe en el idioma de la oferta, y el CV se queda en el idioma de tu currículum, salvo que elijas otro en tu perfil, en «Idioma del CV».</p>
     <h3>¿Puedo buscar dos tipos de trabajo?</h3>
     <p>Sí. Crea un segundo perfil con su currículum, sus reglas, sus ofertas y sus candidaturas. Funciona el perfil que está abierto. <a href="#profiles">Cómo se hace</a>.</p>
-    <h3>¿El CV no se inventará nada?</h3>
-    <p>Cambian el orden y el énfasis. Las cifras y los nombres de tecnologías se comparan con tu currículum. La redacción es del modelo, así que revisa los primeros CV.</p>
+    <h3 id="check">¿Puede el modelo inventarse cosas sobre mí?</h3>
+    <p>En el CV cambian el orden y el énfasis. En cada línea nueva, la app compara las cifras y los nombres de tecnologías con tu currículum: si aparece una cifra nueva o una tecnología que no tienes, se queda tu línea original.</p>
+    <p>Antes de enviar un mensaje se comprueban las cifras, los años de experiencia y los nombres de tecnologías. Lo hace el código, no el modelo: busca las cifras y los nombres en tu currículum, en tus respuestas para formularios y en la oferta, y calcula los años de experiencia a partir del currículum. Si una cifra o un nombre no aparece en ningún sitio, o los años no cuadran, el piloto automático no envía el mensaje. Tampoco lo envía si una tecnología está en la oferta pero no en tu currículum y el mensaje la presenta como tuya: «llevo años trabajando con Kafka». Un sincero «todavía no he trabajado con Kafka», una pregunta o una simple mención no lo detienen.</p>
+    <p>Un mensaje así te espera en Inicio, con una nota sobre qué revisar. También te espera el que no se ha podido comprobar, por ejemplo porque la app no consigue leer tu currículum. En un formulario que sale sin revisión se comprueban igual el mensaje y las respuestas largas.</p>
+    <p>La comprobación no lo detecta todo. No detectará una invención sin cifras ni nombres, como «dirijo un departamento», ni una empresa en la que nunca trabajaste, ni un idioma que no hablas, ni un nombre poco común que no esté en su lista. Tampoco detecta siempre una tecnología que el mensaje te atribuye sin motivo. Por eso es mejor leer los primeros mensajes y CV antes de enviarlos y activar el piloto automático después. A veces también se queda retenido un mensaje en el que todo es cierto: léelo y envíalo con el botón.</p>
 
     <h2 id="trouble">Si algo no funciona</h2>
     <h3>El piloto automático está activo, pero no sale nada</h3>
-    <p>Mira la franja de arriba en Inicio: ahí pone qué falta. Si todo está bien, quizá hoy no hubo ofertas fuertes con contacto directo. Prueba con una nota mínima de 7 o añade otra profesión.</p>
+    <p>Mira la franja de arriba en Inicio: ahí pone qué falta. Debajo, en la lista «Te esperan», se ve qué ofertas te ha dejado el piloto automático y por qué. Si pone «revisa en el mensaje», lee el mensaje y envíalo con el botón. Si todo está bien, quizá hoy no hubo ofertas fuertes con contacto directo. Prueba con una nota mínima de 7 o añade otra profesión.</p>
     <h3>Pocas ofertas o ninguna</h3>
     <p>En Ajustes, pestaña «Fuentes», cada canal muestra cuándo se leyó y qué falló. Si los canales están bien, quita habilidades de la búsqueda o activa la búsqueda en LinkedIn.</p>
     <h3>Telegram pide entrar de nuevo</h3>

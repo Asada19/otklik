@@ -119,6 +119,9 @@
       <li><b>Telegram und E-⁠Mail.</b> Von hier gehen Bewerbungen raus. Eins von beiden reicht, du kannst den Schritt auch überspringen: Dann bereitet die App den Text vor und du schickst ihn ab.</li>
       <li><b>Schwelle und Limit.</b> Ab welcher Bewertung ohne dich geschrieben wird, wie viele Bewerbungen am Tag, ob auf LinkedIn gesucht wird und ob die App mit dem Computer startet.</li>
     </ol>
+    <figure class="shot"><picture><source srcset="../../media/setup-de-dark.webp" media="(prefers-color-scheme: dark)"><img src="../../media/setup-de.webp" width="660" height="652" alt="Der letzte Schritt der Einrichtung: welche Stellen als stark zählen, das Tageslimit für den Autopiloten und zwei Knöpfe, „Autopilot im Hintergrund starten“ und „Zeig mir die Nachrichten zuerst“." loading="lazy"></picture></figure>
+    <p>Am Ende gibt es zwei Knöpfe. „Autopilot im Hintergrund starten“: Nachrichten und CVs gehen von selbst in deinem Namen raus. „Zeig mir die Nachrichten zuerst“: Die App sucht und bewertet genauso und bereitet Nachrichten und CVs vor, abschicken musst du sie selbst. Bei Webformularen öffne die Stelle und drück auf „Bewerbung vorbereiten“: Nachricht und CV übernimmt die App, das Formular schließt du ab. Schwelle und Limit merkt sich die App in beiden Fällen, und den Autopiloten kannst du auf der Startseite jederzeit ein- und ausschalten. Für die ersten Tage nimm besser „Zeig mir die Nachrichten zuerst“ und sieh dir an, was das Modell schreibt. Läuft das Modell auf deinem Computer, steht dieser Knopf an erster Stelle: Kleine Modelle schmücken öfter aus.</p>
+    <p>Fehlt das Modell, der Lebenslauf oder ein Konto zum Senden, gibt es nur einen Knopf, „Suche im Hintergrund starten“: Der Autopilot geht dann noch nicht an.</p>
     <p>Dann öffnet sich die Startseite: der Hauptbildschirm, auf dem du siehst, was passiert. Die Kanäle werden sofort für die letzten drei Tage gelesen und danach alle halbe Stunde geprüft.</p>
 
     <h2 id="model">Modell</h2>
@@ -197,6 +200,7 @@
       <li>die Stelle kommt aus einem Telegram-Kanal oder von einem Link, den du eingefügt hast: Bei Funden auf LinkedIn und Hacker News schreibt der Autopilot nicht;</li>
       <li>bei der Stelle steht der Telegram-Kontakt oder die E-⁠Mail des Recruiters, und du hast diesen Weg verbunden;</li>
       <li>in der Nachricht fehlt nichts: Keine Frage aus der Anzeige bleibt offen;</li>
+      <li>Zahlen, Berufsjahre und Namen von Technologien in der Nachricht haben den Abgleich mit Lebenslauf, Antworten für Formulare und Anzeige bestanden: <a href="#check">was er findet und was nicht</a>;</li>
       <li>das Tageslimit ist nicht aufgebraucht: am Anfang 6 Bewerbungen, mehr als 20 lassen sich nicht einstellen, auf Telegram höchstens 10 an Unbekannte.</li>
     </ul>
     <p>Die übrigen starken Stellen warten auf der Startseite, der Grund steht daneben. Der Autopilot überlässt dir die Entscheidung auch dann, wenn er schreiben könnte, aber Zweifel hat. Zum Beispiel hast du diesem Recruiter oder dieser Firma schon geschrieben, die Anzeige enthält mehrere Stellen, der Kontakt gehört vielleicht jemand anderem, du hast die Nachricht selbst geändert oder das Senden ist zweimal fehlgeschlagen.</p>
@@ -241,6 +245,7 @@
       <li>Prüfe die Antworten und klick auf „Bewerbung senden“. Das Modell kann sich irren, schau also genau hin.</li>
     </ol>
     <p>Unten in „Formulare“ gibt es zwei Schalter, anfangs beide aus: Senden ohne Prüfung und Easy Apply auf LinkedIn. Die Regeln von LinkedIn verbieten solche Programme, dein Konto kann eingeschränkt oder geschlossen werden. Entscheide, ob du dieses Risiko eingehst. Auf hh.ru und Habr Career füllt die App keine Formulare aus.</p>
+    <p>Bevor ein Formular ohne deine Prüfung rausgeht, gleicht die App die Nachricht und lange Antworten genauso ab wie die Nachrichten des Autopiloten. Passt etwas nicht, wartet das Formular auf dich. <a href="#check">Was der Abgleich findet</a>.</p>
 
     <h2 id="channels">Kanäle</h2>
     <p>Die Kanäle werden nach deinem Beruf ausgesucht. Du findest sie in den Einstellungen, Reiter „Quellen“, und kannst dort jeden ausschalten. Für eigene klick auf „Eigene Kanäle hinzufügen“ und füg Namen oder Links ein, bis zu 50 auf einmal. Die App prüft jeden: ob er öffentlich ist, wann zuletzt etwas kam und wie viele Beiträge zu deinem Beruf passen. Gruppen, private Kanäle und Einladungslinks lassen sich so nicht hinzufügen. Hat ein Kanal aus der Liste keine öffentliche Webseite, liest die App ihn über dein Konto, sobald Telegram verbunden ist.</p>
@@ -316,12 +321,15 @@
     <p>Die App spricht Deutsch, Englisch, Spanisch, Ukrainisch und Russisch. Die Nachricht an den Recruiter wird in der Sprache der Anzeige geschrieben, der CV bleibt in der Sprache deines Lebenslaufs, wenn du im Profil unter „Sprache des CV“ keine andere wählst.</p>
     <h3>Kann ich in zwei Richtungen suchen?</h3>
     <p>Ja. Leg ein zweites Profil an, mit eigenem Lebenslauf, eigenen Regeln, Stellen und Bewerbungen. Es arbeitet das Profil, das gerade offen ist. <a href="#profiles">So geht’s</a>.</p>
-    <h3>Dichtet der CV mir etwas an?</h3>
-    <p>Reihenfolge und Schwerpunkte ändern sich. Zahlen und Namen von Technologien werden mit deinem Lebenslauf abgeglichen. Die Formulierungen stammen vom Modell, sieh dir die ersten CVs also selbst an.</p>
+    <h3 id="check">Dichtet mir das Modell etwas an?</h3>
+    <p>Im CV ändern sich Reihenfolge und Schwerpunkte. In jeder neuen Zeile gleicht die App Zahlen und Namen von Technologien mit deinem Lebenslauf ab: Kommt eine neue Zahl oder eine Technologie dazu, die dort fehlt, bleibt deine ursprüngliche Zeile.</p>
+    <p>Bevor eine Nachricht rausgeht, werden Zahlen, Berufsjahre und Namen von Technologien abgeglichen. Das macht Code, nicht das Modell: Zahlen und Namen sucht er in deinem Lebenslauf, in deinen Antworten für Formulare und in der Anzeige, die Berufsjahre berechnet er aus dem Lebenslauf. Steht eine Zahl oder ein Name nirgendwo oder passen die Berufsjahre nicht, schickt der Autopilot die Nachricht nicht ab. Das gilt auch, wenn eine Technologie in der Anzeige steht, aber nicht im Lebenslauf, und die Nachricht sie als deine Erfahrung ausgibt: „Ich arbeite seit Jahren mit Kafka“. Ein ehrliches „Mit Kafka habe ich noch nicht gearbeitet“, eine Frage oder eine bloße Erwähnung halten sie nicht auf.</p>
+    <p>So eine Nachricht wartet auf der Startseite, und daneben steht, was du prüfen solltest. Auch wenn der Abgleich nicht geklappt hat, zum Beispiel weil sich dein Lebenslauf nicht lesen lässt, wartet die Nachricht auf dich. In einem Formular, das ohne deine Prüfung rausgeht, werden die Nachricht und lange Antworten genauso abgeglichen.</p>
+    <p>Alles findet der Abgleich nicht. Eine Erfindung ohne Zahl und Namen wie „Ich leite eine Abteilung“ bemerkt er nicht, auch keinen Arbeitgeber, bei dem du nie warst, keine Fremdsprache, die du nicht sprichst, und keinen seltenen Namen, der nicht auf seiner Liste steht. Eine Technologie, die dir die Nachricht zu Unrecht zuschreibt, fällt ihm nicht immer auf. Lies die ersten Nachrichten und CVs deshalb besser vor dem Abschicken und schalte den Autopiloten erst danach ein. Manchmal bleibt auch eine Nachricht liegen, in der alles stimmt: Lies sie und schick sie mit dem Knopf ab.</p>
 
     <h2 id="trouble">Wenn etwas nicht klappt</h2>
     <h3>Der Autopilot ist an, aber nichts geht raus</h3>
-    <p>Schau auf den Balken oben auf der Startseite: Dort steht, was fehlt. Ist alles in Ordnung, gab es heute vielleicht keine starken Stellen mit direktem Kontakt. Versuch es mit Schwelle 7 oder nimm einen weiteren Beruf dazu.</p>
+    <p>Schau auf den Balken oben auf der Startseite: Dort steht, was fehlt. Darunter, in der Liste „Warten auf dich“, siehst du, welche Stellen der Autopilot dir überlassen hat und warum. Steht dort „prüfe in der Nachricht“, lies die Nachricht und schick sie mit dem Knopf ab. Ist alles in Ordnung, gab es heute vielleicht keine starken Stellen mit direktem Kontakt. Versuch es mit Schwelle 7 oder nimm einen weiteren Beruf dazu.</p>
     <h3>Wenige oder keine Stellen</h3>
     <p>In den Einstellungen, Reiter „Quellen“, steht bei jedem Kanal, wann er gelesen wurde und was schiefging. Sind die Kanäle in Ordnung, nimm ein paar Kenntnisse aus der Suche oder schalt die LinkedIn-Suche ein.</p>
     <h3>Telegram will eine neue Anmeldung</h3>
