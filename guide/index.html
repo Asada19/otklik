@@ -69,10 +69,10 @@
     <p>More</p>
     <a href="#pro">Pro mode</a>
     <a href="#forms">Forms on websites</a>
-    <!--sites--><a href="#linkedin">LinkedIn</a>
+    <a href="#channels">Channels</a>
     <a href="#hackernews">Hacker News</a>
-    <!--telegram--><a href="#channels">Channels</a>
-    <!--/sources--><a href="#profiles">Several profiles</a>
+    <a href="#linkedin">LinkedIn</a>
+    <a href="#profiles">Several profiles</a>
     <a href="#programs">Other programs</a>
     <a href="#server">Your own server</a>
     <a href="#update">Updates</a>
@@ -204,7 +204,7 @@
     <p>When a recruiter replies, the app drafts an answer. You’re always the one who sends it.</p>
 
     <h2 id="rules">Rules</h2>
-    <p>There is a field at the bottom of Home. Type a rule in plain words: “no crypto”, “remote only”, “no night shifts”. If the model sees that a job breaks one, it scores 3 out of 10 at most and autopilot skips it. If the post doesn’t mention it, or the model misses it, the score doesn’t go down.</p>
+    <p>There is a field at the bottom of Home. Type a rule in plain words: “no crypto”, “remote only”, “no night shifts”. If the model sees that a job breaks one, the job gets 3 out of 10 at most and autopilot skips it. If the post doesn’t mention it, or the model misses it, the score doesn’t go down.</p>
     <p>A new rule works at once: anything autopilot was about to send is scored again first.</p>
     <p>The minimum salary can be in any of 41 currencies, and the model converts a range in another currency only roughly.</p>
     <p>Active rules are shown above the field and in Settings, on the “Auto-send” tab. The cross removes a rule. You can also paste a link to a job into the same field: the app reads and scores it. It doesn’t read LinkedIn, hh.ru and Habr Career pages, not even through short links.</p>
@@ -242,19 +242,19 @@
     </ol>
     <p>At the bottom of “Forms” there are two switches, both off at first: sending without review and Easy Apply on LinkedIn. LinkedIn’s rules forbid such programs, and your account may be restricted or closed. Decide whether you accept that risk. The app doesn’t fill in forms on hh.ru and Habr Career.</p>
 
-    <!--sites--><h2 id="linkedin">LinkedIn</h2>
-    <p>On the “Sources” tab there is a switch called “Search LinkedIn too”, off at first. Turn it on, and every three hours the app looks for new jobs in your profession: remote ones worldwide and those in your country. From there they are handled like jobs from channels: a score, a message and a CV.</p>
-    <p>You don’t need to sign in to LinkedIn: the app looks at pages open to everyone, and your account is not involved. But LinkedIn’s rules forbid programs from collecting jobs even this way, so it’s up to you whether to turn it on. If LinkedIn asks it to wait, the app pauses for a few hours and carries on by itself.</p>
-    <p>These jobs rarely include a recruiter’s contact: people usually apply on the company’s website or on LinkedIn itself. The app prepares the message and the CV, and you send them.</p>
+    <h2 id="channels">Channels</h2>
+    <p>Channels are matched to your profession. You’ll find them in Settings, on the “Sources” tab, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
 
     <h2 id="hackernews">Hacker News</h2>
     <p>Every month Hacker News runs a “Who is hiring?” thread where companies post who they need, in English. The app looks in every six hours and picks the jobs in your profession posted in the last two weeks; there’s nothing to sign in to. This search is on from the start if you’re looking for jobs in English. You can turn it off on the “Sources” tab, with the “Search Hacker News too” switch.</p>
     <p>The app prepares the message and the CV, and you send them. Autopilot never writes there: the thread asks people to apply personally, and readers complain about messages from programs.</p>
 
-    <!--telegram--><h2 id="channels">Channels</h2>
-    <p>Channels are matched to your profession. You’ll find them in Settings, on the “Sources” tab, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
+    <h2 id="linkedin">LinkedIn</h2>
+    <p>On the “Sources” tab there is a switch called “Search LinkedIn too”, off at first. Turn it on, and every three hours the app looks for new jobs in your profession: remote ones worldwide and those in your country. From there they are handled like jobs from channels: a score, a message and a CV.</p>
+    <p>You don’t need to sign in to LinkedIn: the app looks at pages open to everyone, and your account is not involved. But LinkedIn’s rules forbid programs from collecting jobs even this way, so it’s up to you whether to turn it on. If LinkedIn asks it to wait, the app pauses for a few hours and carries on by itself.</p>
+    <p>These jobs rarely include a recruiter’s contact: people usually apply on the company’s website or on LinkedIn itself. The app prepares the message and the CV, and you send them.</p>
 
-    <!--/sources--><h2 id="profiles">Several profiles</h2>
+    <h2 id="profiles">Several profiles</h2>
     <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, daily limits, LinkedIn login and the search switches for LinkedIn and Hacker News are shared.</p>
     <ol>
       <li>Open “Profile”, the “All profiles” tab.</li>
@@ -293,9 +293,9 @@
     <h2 id="privacy">What leaves your computer</h2>
     <p>We don’t have a server: we don’t see who you are or who you write to. Here is everything that leaves your computer, and who gets it:</p>
     <ul>
-      <li><b>To the model you chose.</b> Job posts, your search and rules, your resume with your name but without phone and email, your messages with recruiters. To write a message, it also gets your city, links to your GitHub, LinkedIn and Telegram profiles, and your answers for forms: salary, when you can start, relocation, work permit, whether you need a visa, English level and time zone. On import it reads the whole resume file. If the model is on your computer, all of this stays there.</li>
+      <li><b>To the model you chose.</b> Job posts, your search and rules, your messages with recruiters and your resume. It gets the resume every time it scores a job: with your name and city, but without your phone and email. To write a message or a reply to a recruiter, it also gets links to your GitHub, LinkedIn and Telegram profiles and your answers for forms: salary, when you can start, relocation, work permit, whether you need a visa, English level and time zone. It sees your phone and email on import, when it reads the whole resume file, and when the app prepares answers for a form: on a company website, in Google Forms or in LinkedIn Easy Apply. For Google Forms and Easy Apply, the app prepares them together with the message, sometimes ahead of time, without a click from you. If the model is on your computer, all of this stays there.</li>
       <li><b>To the recruiter.</b> A message and a CV from your Telegram account or your email.</li>
-      <li><b>To the employer’s website.</b> The answers in a form, if you fill it in through the app. For this the model also gets your phone and email.</li>
+      <li><b>To the employer’s website.</b> The answers in a form (your phone and email among them), the message and the CV, if you fill it in through the app.</li>
       <li><b>To job sites.</b> The app itself opens channels on t.me, the Hacker News thread (through hn.algolia.com) and job pages, both linked in posts and pasted by you. To find a job on the company’s own site, it asks Greenhouse, Lever, Ashby, Recruitee and SmartRecruiters about it, and they see the company name. All these sites see your IP address, and often that Daymoon opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
       <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings: “Auto-send”, “Details”, “Watch for replies”.</li>
       <li><b>To other programs.</b> Only if you connect Daymoon to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
@@ -309,11 +309,11 @@
     <h3>Will it write to the same person twice?</h3>
     <p>Not on its own. A job posted in several channels counts as one. If the same recruiter or the same company has another opening, autopilot leaves it: it waits for you on Home with a note of when you wrote to them.</p>
     <h3>Which model should I choose?</h3>
-    <p>A key is the simplest way. Start with Gemini: it has a free tier and needs no card, but on the free tier Google may use your requests to improve its products. If Gemini isn’t available in your country, take DeepSeek: it’s cheap, and you top up the balance in advance. If your resume must not leave your computer, run a model there. And if you already have Claude Code or Codex on your computer, you can connect them too: no key needed, they use your plan’s limits. <a href="#model">How to connect one</a>.</p>
+    <p>A key is the simplest way. Start with Gemini: it has a free tier and needs no card, but on the free tier Google may use your requests to improve its products. If Gemini isn’t available in your country, use DeepSeek: it’s cheap, and you top up your balance in advance. If your resume must not leave your computer, run a model there. And if you already have Claude Code or Codex on your computer, you can connect them too: no key needed, they use your plan’s limits. <a href="#model">How to connect one</a>.</p>
     <h3>Can I use it without a model?</h3>
     <p>You can search: jobs are picked by keywords, with salary and contact if the post gives them. There are no scores, messages, tailored CVs or autopilot without a model.</p>
     <h3>Which languages does it speak?</h3>
-    <p>The app speaks English, Russian, Ukrainian, Spanish and German. The message to a recruiter is written in the language of the job post, while the CV stays in the language of your resume.</p>
+    <p>The app speaks English, Russian, Ukrainian, Spanish and German. The message to a recruiter is written in the language of the job post, while the CV stays in the language of your resume unless you pick another one in your profile, under “CV language”.</p>
     <h3>Can I look for two kinds of work?</h3>
     <p>Yes. Create a second profile with its own resume, rules, jobs and applications. The profile that’s open is the one that works. <a href="#profiles">How to do it</a>.</p>
     <h3>Will the CV claim things I haven’t done?</h3>

@@ -538,15 +538,17 @@ def test_the_move_is_finished():
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_sources_go_in_the_order_of_the_language(lang):
-    """Русским и украинцам сначала Telegram-каналы, остальным сначала LinkedIn и Hacker News."""
-    first = ["channels", "linkedin", "hackernews"] if lang in ("ru/", "uk/") else ["linkedin", "hackernews", "channels"]
+def test_telegram_goes_first(lang):
+    """Порядок источников один на всех языках. LinkedIn последний: он выключен, пока его не включат."""
+    first = ["channels", "hackernews", "linkedin"]
     guide = (ROOT / lang / "guide" / "index.html").read_text(encoding="utf-8")
     for mark in ('href="#', '<h2 id="'):
         assert re.findall(mark + "(channels|linkedin|hackernews)\"", guide) == first
     home = (ROOT / lang / "index.html").read_text(encoding="utf-8")
     names = {"channels": "Telegram", "linkedin": "LinkedIn", "hackernews": "Hacker News"}
     assert re.findall(r"<p><b>(Telegram|LinkedIn|Hacker News)\.</b>", home) == [names[x] for x in first]
+    risks = re.search(r'<dl class="flows".*?</dl>', home, re.S)[0]
+    assert re.findall(r"<dt>(Telegram|LinkedIn)</dt>", risks) == ["Telegram", "LinkedIn"]
 
 
 def test_claude_line_goes_with_one_line(copy):
