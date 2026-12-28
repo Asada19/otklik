@@ -123,17 +123,6 @@
 
     <h2 id="model">Modelo</h2>
     <p>El modelo lee cada oferta, la compara con tu búsqueda y tu currículum, le pone nota y escribe el mensaje. Sin él las ofertas se eligen solo por palabras y el piloto automático no funciona.</p>
-    <h3>Claude Code o Codex, sin clave</h3>
-    <p>Si en el ordenador ya está Claude Code o Codex y has iniciado sesión en él, la app lo encuentra y ofrece conectarlo. Instalar el programa e iniciar sesión te toca a ti.</p>
-    <p>La app ejecuta ese programa y le pasa una petición, como si la escribieras en la terminal. Daymoon no tiene su propia pantalla para entrar en Claude o ChatGPT, y no lee, guarda ni envía los tokens de tu suscripción. Las peticiones gastan los límites de tu suscripción.</p>
-    <p>Tu configuración personal de Claude Code no interviene en estas peticiones: ni <code>CLAUDE.md</code>, ni hooks, ni plugins. Con Codex eso no se puede: él mismo añade a cada petición tus reglas personales de <code>~/.codex/AGENTS.md</code>, y no hay forma de desactivarlo. La app pide al modelo que no las tenga en cuenta, pero puede que no haga caso. Si tienes ese archivo, mira primero qué mensajes salen y activa después el piloto automático.</p>
-    <table>
-      <thead><tr><th>Programa</th><th>Qué hace falta</th><th>Cómo entrar</th></tr></thead>
-      <tbody>
-        <tr><td>Claude Code</td><td>Suscripción a Claude Pro o Max</td><td>Ejecuta <code>claude</code> en la terminal</td></tr>
-        <tr><td>Codex CLI</td><td>Suscripción a ChatGPT Plus o Pro</td><td>Ejecuta <code>codex login</code></td></tr>
-      </tbody>
-    </table>
     <h3>Con clave</h3>
     <p>La clave la sacas tú del servicio y le pagas directamente. La app la comprueba con una petición corta y activa un modelo económico. Puedes elegir otro en Ajustes.</p>
     <table>
@@ -157,6 +146,17 @@
     </ol>
     <p>Un modelo pequeño se equivoca más que los grandes y va más lento: con dos núcleos y sin tarjeta gráfica tardaba unos 40 segundos por oferta. Con él, mejor empieza enviando tú y activa el piloto automático cuando veas cómo puntúa.</p>
     <p>Si usas LM Studio, activa su servidor local y sus modelos aparecerán en la misma lista.</p>
+    <h3>Claude Code o Codex, sin clave</h3>
+    <p>Si en el ordenador ya está Claude Code o Codex y has iniciado sesión en él, la app lo encuentra y ofrece conectarlo. Instalar el programa e iniciar sesión te toca a ti.</p>
+    <p>La app ejecuta ese programa y le pasa una petición, como si la escribieras en la terminal. Daymoon no tiene su propia pantalla para entrar en Claude o ChatGPT, y no lee, guarda ni envía los tokens de tu suscripción. Las peticiones gastan los límites de tu suscripción.</p>
+    <p>Tu configuración personal de Claude Code no interviene en estas peticiones: ni <code>CLAUDE.md</code>, ni hooks, ni plugins. Con Codex eso no se puede: él mismo añade a cada petición tus reglas personales de <code>~/.codex/AGENTS.md</code>, y no hay forma de desactivarlo. La app pide al modelo que no las tenga en cuenta, pero puede que no haga caso. Si tienes ese archivo, mira primero qué mensajes salen y activa después el piloto automático.</p>
+    <table>
+      <thead><tr><th>Programa</th><th>Qué hace falta</th><th>Cómo entrar</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code</td><td>Suscripción a Claude Pro o Max</td><td>Ejecuta <code>claude</code> en la terminal</td></tr>
+        <tr><td>Codex CLI</td><td>Suscripción a ChatGPT Plus o Pro</td><td>Ejecuta <code>codex login</code></td></tr>
+      </tbody>
+    </table>
 
     <h2 id="resume">Currículum</h2>
     <p>Vale un PDF, un DOCX o texto de hasta 10 MB. El modelo lo reparte por campos y tú los revisas. Si en su respuesta hay una cifra, una empresa o una habilidad que no está en el archivo, el campo queda vacío y aparece un aviso. Un escaneo sin texto no sirve.</p>
@@ -204,7 +204,7 @@
     <p>Cuando el reclutador responda, la app preparará la contestación. Siempre la envías tú.</p>
 
     <h2 id="rules">Reglas</h2>
-    <p>Abajo, en Inicio, hay un campo. Escribe una regla con palabras normales: «nada de cripto», «solo remoto», «sin guardias de noche». Una oferta que incumpla alguna recibe como mucho un 3 de 10. Si el anuncio no dice nada al respecto, la regla no cuenta como incumplida.</p>
+    <p>Abajo, en Inicio, hay un campo. Escribe una regla con palabras normales: «nada de cripto», «solo remoto», «sin guardias de noche». Si el modelo ve que una oferta incumple alguna, le pone un 3 de 10 como máximo y el piloto automático se la salta. Si el anuncio no dice nada al respecto o el modelo no se da cuenta, la nota no baja.</p>
     <p>Una regla nueva funciona al momento: lo que el piloto automático iba a enviar se vuelve a puntuar antes.</p>
     <p>El sueldo mínimo puede estar en cualquiera de 41 monedas, y si la oferta está en otra, el modelo la convierte solo de forma aproximada.</p>
     <p>Las reglas activas se ven encima del campo y en Ajustes, pestaña «Envío automático». La cruz quita una regla. En el mismo campo puedes pegar el enlace de una oferta: la app la lee y la puntúa. Las páginas de LinkedIn, hh.ru y Habr Career no las lee, tampoco con un enlace acortado.</p>
@@ -293,7 +293,7 @@
     <h2 id="privacy">Qué sale de tu ordenador</h2>
     <p>No tenemos servidor: no vemos quién eres ni a quién escribes. Esto es todo lo que sale, y a quién:</p>
     <ul>
-      <li><b>Al modelo que elegiste.</b> El texto de las ofertas, tu búsqueda y tus reglas, el currículum sin teléfono ni correo, los mensajes con los reclutadores. Al importar el currículum, lee el archivo entero. Si el modelo está en tu ordenador, no sale nada.</li>
+      <li><b>Al modelo que elegiste.</b> El texto de las ofertas, tu búsqueda y tus reglas, el currículum con tu nombre pero sin teléfono ni correo, los mensajes con los reclutadores. Para escribir un mensaje recibe también tu ciudad, los enlaces a tus perfiles de GitHub, LinkedIn y Telegram y tus respuestas para formularios: salario, cuándo puedes empezar, mudanza, permiso de trabajo, si necesitas visado, nivel de inglés y zona horaria. Al importar el currículum, lee el archivo entero. Si el modelo está en tu ordenador, todo eso se queda en él.</li>
       <li><b>Al reclutador.</b> Un mensaje y el CV desde tu cuenta de Telegram o tu correo.</li>
       <li><b>A la web de la empresa.</b> Las respuestas del formulario, si lo rellenas con la app. Para eso el modelo recibe también tu teléfono y tu correo.</li>
       <li><b>A las webs de empleo.</b> La app abre por su cuenta los canales en t.me, el hilo de Hacker News (a través de hn.algolia.com) y las páginas de las ofertas, tanto las enlazadas en los mensajes como las que pegas tú. Para encontrar una oferta en la web de la propia empresa, pregunta por ella a Greenhouse, Lever, Ashby, Recruitee y SmartRecruiters, que ven el nombre de la empresa. Todas esas webs ven tu dirección IP y, a menudo, que la página la ha abierto Daymoon. Si activas la búsqueda en LinkedIn, LinkedIn verá también lo que buscas: tu profesión, tus habilidades principales y tu país.</li>
@@ -309,7 +309,7 @@
     <h3>¿Escribirá dos veces a la misma persona?</h3>
     <p>Por su cuenta, no. Una oferta publicada en varios canales cuenta como una. Si el mismo reclutador o la misma empresa tienen otra, el piloto automático no la toca: te espera en Inicio con la fecha en que les escribiste.</p>
     <h3>¿Qué modelo elijo?</h3>
-    <p>Si ya tienes Claude Code o Codex en el ordenador, úsalos: no hace falta clave, gastan los límites de tu suscripción. Si no, empieza con Gemini: tiene un límite gratuito y no pide tarjeta, pero en el plan gratuito Google puede usar tus peticiones para mejorar sus productos. Si Gemini no está en tu país, prueba DeepSeek: es barato y el saldo se recarga por adelantado. Si tu currículum no debe salir del ordenador, ejecuta el modelo en él. <a href="#model">Cómo conectarlo</a>.</p>
+    <p>Lo más sencillo es una clave. Empieza con Gemini: tiene un límite gratuito y no pide tarjeta, pero en el plan gratuito Google puede usar tus peticiones para mejorar sus productos. Si Gemini no está en tu país, prueba DeepSeek: es barato y el saldo se recarga por adelantado. Si tu currículum no debe salir del ordenador, ejecuta el modelo en él. Y si ya tienes Claude Code o Codex en el ordenador, también puedes conectarlos: no hace falta clave, usan los límites de tu suscripción. <a href="#model">Cómo conectarlo</a>.</p>
     <h3>¿Se puede usar sin modelo?</h3>
     <p>Buscar sí: las ofertas se eligen por palabras, con sueldo y contacto si aparecen. Sin modelo no hay notas, mensajes, CV a medida ni piloto automático.</p>
     <h3>¿En qué idiomas funciona?</h3>
@@ -342,7 +342,7 @@
     <div><a class="brand" href="../"><span class="logo"><svg viewBox="11 11 42 42" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11 32a21 21 0 1 0 42 0 21 21 0 1 0-42 0ZM18.6 27a5.4 5.4 0 1 0 10.8 0 5.4 5.4 0 1 0-10.8 0ZM32.4 38.5a6.6 6.6 0 1 0 13.2 0 6.6 6.6 0 1 0-13.2 0ZM36.7 22a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0ZM21.7 42a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0Z"/></svg></span><b>Daymoon</b></a>
       <p>Busca trabajo en segundo plano mientras tú haces tu vida. Para Mac, Windows y Linux.</p></div>
     <nav aria-label="App"><h2>App</h2><a href="../#how">Cómo funciona</a><a href="../#privacy">Datos y riesgos</a><a href="../#faq">Preguntas</a><a href="./">Guía</a><a href="../server/">Tu propio servidor</a><a href="../privacy/">Privacidad</a></nav>
-    <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
+    <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
     <p class="legal">© 2026 Daymoon. Sin relación con Telegram, LinkedIn, Hacker News, Anthropic, OpenAI ni con los demás servicios con los que funciona. La web cuenta las visitas sin cookies: <a href="../privacy/#site">qué exactamente</a>.</p>
   </div>
 </footer>

@@ -123,17 +123,6 @@
 
     <h2 id="model">Modell</h2>
     <p>Das Modell liest jede Stelle, vergleicht sie mit deiner Suche und deinem Lebenslauf, vergibt eine Bewertung und schreibt die Nachricht. Ohne Modell wird nur nach Stichwörtern ausgewählt, und der Autopilot läuft nicht.</p>
-    <h3>Claude Code oder Codex, ohne Schlüssel</h3>
-    <p>Ist Claude Code oder Codex schon auf dem Computer und du bist darin angemeldet, findet die App es selbst und bietet an, es zu verbinden. Das Programm installieren und dich anmelden musst du selbst.</p>
-    <p>Die App startet dieses Programm und übergibt ihm eine Anfrage, als hättest du sie ins Terminal getippt. Eine eigene Anmeldung für Claude oder ChatGPT hat Daymoon nicht, und die Tokens deines Abos liest, speichert und verschickt es nicht. Die Anfragen zählen auf die Limits deines Abos.</p>
-    <p>Deine persönlichen Einstellungen von Claude Code spielen bei diesen Anfragen keine Rolle: weder <code>CLAUDE.md</code> noch Hooks noch Plugins. Bei Codex geht das nicht: Es hängt deine persönlichen Regeln aus <code>~/.codex/AGENTS.md</code> selbst an jede Anfrage, und abschalten lässt sich das nicht. Die App bittet das Modell, sie nicht zu beachten, aber vielleicht hält es sich nicht daran. Hast du so eine Datei, sieh dir zuerst an, welche Nachrichten herauskommen, und schalte erst danach den Autopiloten ein.</p>
-    <table>
-      <thead><tr><th>Programm</th><th>Was du brauchst</th><th>So meldest du dich an</th></tr></thead>
-      <tbody>
-        <tr><td>Claude Code</td><td>Abo von Claude Pro oder Max</td><td>Starte <code>claude</code> im Terminal</td></tr>
-        <tr><td>Codex CLI</td><td>Abo von ChatGPT Plus oder Pro</td><td>Führ <code>codex login</code> aus</td></tr>
-      </tbody>
-    </table>
     <h3>Mit Schlüssel</h3>
     <p>Den Schlüssel holst du dir beim Dienst selbst und zahlst direkt an ihn. Die App prüft ihn mit einer kurzen Anfrage und schaltet ein günstiges Modell ein. Ein anderes wählst du in den Einstellungen.</p>
     <table>
@@ -157,6 +146,17 @@
     </ol>
     <p>Ein kleines Modell irrt sich öfter als die großen und ist langsamer: Auf zwei Kernen ohne Grafikkarte dauerte es rund 40 Sekunden pro Stelle. Verschick damit am Anfang lieber selbst und schalte den Autopiloten ein, wenn du siehst, wie es bewertet.</p>
     <p>Nutzt du LM Studio, schalte dort den lokalen Server ein: Die Modelle erscheinen in derselben Liste.</p>
+    <h3>Claude Code oder Codex, ohne Schlüssel</h3>
+    <p>Ist Claude Code oder Codex schon auf dem Computer und du bist darin angemeldet, findet die App es selbst und bietet an, es zu verbinden. Das Programm installieren und dich anmelden musst du selbst.</p>
+    <p>Die App startet dieses Programm und übergibt ihm eine Anfrage, als hättest du sie ins Terminal getippt. Eine eigene Anmeldung für Claude oder ChatGPT hat Daymoon nicht, und die Tokens deines Abos liest, speichert und verschickt es nicht. Die Anfragen zählen auf die Limits deines Abos.</p>
+    <p>Deine persönlichen Einstellungen von Claude Code spielen bei diesen Anfragen keine Rolle: weder <code>CLAUDE.md</code> noch Hooks noch Plugins. Bei Codex geht das nicht: Es hängt deine persönlichen Regeln aus <code>~/.codex/AGENTS.md</code> selbst an jede Anfrage, und abschalten lässt sich das nicht. Die App bittet das Modell, sie nicht zu beachten, aber vielleicht hält es sich nicht daran. Hast du so eine Datei, sieh dir zuerst an, welche Nachrichten herauskommen, und schalte erst danach den Autopiloten ein.</p>
+    <table>
+      <thead><tr><th>Programm</th><th>Was du brauchst</th><th>So meldest du dich an</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code</td><td>Abo von Claude Pro oder Max</td><td>Starte <code>claude</code> im Terminal</td></tr>
+        <tr><td>Codex CLI</td><td>Abo von ChatGPT Plus oder Pro</td><td>Führ <code>codex login</code> aus</td></tr>
+      </tbody>
+    </table>
 
     <h2 id="resume">Lebenslauf</h2>
     <p>Es passt ein PDF, DOCX oder Text bis 10 MB. Das Modell verteilt ihn auf Felder, du prüfst sie. Taucht in seiner Antwort eine Zahl, eine Firma oder eine Kenntnis auf, die nicht in der Datei steht, bleibt das Feld leer und du siehst einen Hinweis. Ein Scan ohne Text geht nicht.</p>
@@ -204,7 +204,7 @@
     <p>Antwortet ein Recruiter, bereitet die App eine Antwort vor. Abschicken musst immer du.</p>
 
     <h2 id="rules">Regeln</h2>
-    <p>Unten auf der Startseite gibt es ein Feld. Schreib eine Regel mit normalen Worten hinein: „nichts mit Krypto“, „nur remote“, „keine Nachtschichten“. Verletzt eine Stelle auch nur eine davon, bekommt sie höchstens 3 von 10. Sagt die Anzeige nichts dazu, gilt die Regel nicht als verletzt.</p>
+    <p>Unten auf der Startseite gibt es ein Feld. Schreib eine Regel mit normalen Worten hinein: „nichts mit Krypto“, „nur remote“, „keine Nachtschichten“. Sieht das Modell, dass eine Stelle gegen eine davon verstößt, gibt es höchstens 3 von 10, und der Autopilot überspringt sie. Steht in der Anzeige nichts dazu oder übersieht das Modell den Verstoß, sinkt die Bewertung nicht.</p>
     <p>Eine neue Regel gilt sofort: Alles, was der Autopilot gerade verschicken wollte, bewertet er vorher neu.</p>
     <p>Das Mindestgehalt kannst du in einer von 41 Währungen angeben, eine Spanne in einer anderen Währung rechnet das Modell nur ungefähr um.</p>
     <p>Die aktiven Regeln stehen über dem Feld und in den Einstellungen, Reiter „Auto-Versand“. Das Kreuz entfernt eine Regel. In dasselbe Feld kannst du auch den Link zu einer Stelle einfügen: Die App liest und bewertet sie. Seiten von LinkedIn, hh.ru und Habr Career liest sie nicht, auch nicht über Kurzlinks.</p>
@@ -293,7 +293,7 @@
     <h2 id="privacy">Was deinen Computer verlässt</h2>
     <p>Einen eigenen Server haben wir nicht: Wir sehen weder, wer du bist, noch, wem du schreibst. Das ist alles, was rausgeht, und an wen:</p>
     <ul>
-      <li><b>An das Modell deiner Wahl.</b> Texte der Stellen, deine Suche und Regeln, der Lebenslauf ohne Telefon und E-⁠Mail, der Austausch mit Recruitern. Beim Import liest es die ganze Datei mit deinem Lebenslauf. Läuft das Modell auf deinem Computer, geht nichts raus.</li>
+      <li><b>An das Modell deiner Wahl.</b> Texte der Stellen, deine Suche und Regeln, der Lebenslauf mit Namen, aber ohne Telefon und E-⁠Mail, der Austausch mit Recruitern. Um eine Nachricht zu schreiben, bekommt es außerdem deine Stadt, Links zu deinen Profilen bei GitHub, LinkedIn und Telegram und deine Antworten für Formulare: Gehalt, möglicher Beginn, Umzug, Arbeitserlaubnis, ob du ein Visum brauchst, Englischniveau und Zeitzone. Beim Import liest es die ganze Datei mit deinem Lebenslauf. Läuft das Modell auf deinem Computer, bleibt all das dort.</li>
       <li><b>An den Recruiter.</b> Nachricht und CV, verschickt von deinem Telegram-Konto oder deiner E-⁠Mail-Adresse.</li>
       <li><b>An die Website des Arbeitgebers.</b> Die Antworten im Formular, wenn du es über die App ausfüllst. Dafür bekommt das Modell auch Telefon und E-⁠Mail.</li>
       <li><b>An Job-Seiten.</b> Die App öffnet selbst Kanäle auf t.me, das Thema auf Hacker News (über hn.algolia.com) und die Seiten von Stellen, die in Beiträgen verlinkt sind oder deren Link du einfügst. Um eine Stelle auf der Website der Firma selbst zu finden, fragt sie bei Greenhouse, Lever, Ashby, Recruitee und SmartRecruiters nach und nennt dabei den Namen der Firma. Auf all diesen Seiten ist deine IP-Adresse zu sehen und oft auch, dass Daymoon die Seite geöffnet hat. Schaltest du die LinkedIn-Suche ein, sieht LinkedIn auch, was du suchst: Beruf, wichtigste Kenntnisse und Land.</li>
@@ -309,7 +309,7 @@
     <h3>Schreibt die App jemandem zweimal?</h3>
     <p>Von selbst nicht. Eine Stelle aus mehreren Kanälen zählt als eine. Hat derselbe Recruiter oder dieselbe Firma eine weitere, rührt der Autopilot sie nicht an: Sie wartet auf der Startseite, mit dem Datum, an dem du dort geschrieben hast.</p>
     <h3>Welches Modell soll ich nehmen?</h3>
-    <p>Hast du Claude Code oder Codex schon auf dem Computer, nimm die: kein Schlüssel nötig, es gelten die Limits deines Abos. Wenn nicht, fang mit Gemini an: Es gibt ein kostenloses Kontingent ohne Karte, allerdings darf Google die Anfragen dort zur Verbesserung seiner Produkte nutzen. Gibt es Gemini in deinem Land nicht, nimm DeepSeek: günstig, das Guthaben lädst du vorher auf. Soll dein Lebenslauf den Computer nicht verlassen, lass das Modell bei dir laufen. <a href="#model">So verbindest du es</a>.</p>
+    <p>Am einfachsten geht es mit einem Schlüssel. Fang mit Gemini an: Es gibt ein kostenloses Kontingent ohne Karte, allerdings darf Google die Anfragen dort zur Verbesserung seiner Produkte nutzen. Gibt es Gemini in deinem Land nicht, nimm DeepSeek: günstig, das Guthaben lädst du vorher auf. Soll dein Lebenslauf den Computer nicht verlassen, lass das Modell bei dir laufen. Und hast du Claude Code oder Codex schon auf dem Computer, kannst du auch die verbinden: kein Schlüssel nötig, sie nutzen die Limits deines Abos. <a href="#model">So verbindest du es</a>.</p>
     <h3>Geht es auch ohne Modell?</h3>
     <p>Suchen geht: Stellen werden nach Stichwörtern ausgewählt, mit Gehalt und Kontakt, falls angegeben. Bewertungen, Nachrichten, passende CVs und Autopilot gibt es ohne Modell nicht.</p>
     <h3>Welche Sprachen kann die App?</h3>
@@ -342,7 +342,7 @@
     <div><a class="brand" href="../"><span class="logo"><svg viewBox="11 11 42 42" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11 32a21 21 0 1 0 42 0 21 21 0 1 0-42 0ZM18.6 27a5.4 5.4 0 1 0 10.8 0 5.4 5.4 0 1 0-10.8 0ZM32.4 38.5a6.6 6.6 0 1 0 13.2 0 6.6 6.6 0 1 0-13.2 0ZM36.7 22a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0ZM21.7 42a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 1 0-5.6 0Z"/></svg></span><b>Daymoon</b></a>
       <p>Sucht im Hintergrund nach Jobs, während du dein Ding machst. Für Mac, Windows und Linux.</p></div>
     <nav aria-label="App"><h2>App</h2><a href="../#how">So geht’s</a><a href="../#privacy">Daten und Risiken</a><a href="../#faq">Fragen</a><a href="./">Anleitung</a><a href="../server/">Eigener Server</a><a href="../privacy/">Datenschutz</a></nav>
-    <nav aria-label="Kontakt"><h2>Kontakt</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Fehler melden</a><a href="https://github.com/Asada19/otklik/releases">Alle Versionen</a></nav>
+    <nav aria-label="Kontakt"><h2>Kontakt</h2><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Fehler melden</a><a href="https://github.com/Asada19/otklik/releases">Alle Versionen</a></nav>
     <p class="legal">© 2026 Daymoon. Nicht verbunden mit Telegram, LinkedIn, Hacker News, Anthropic, OpenAI oder anderen Diensten, mit denen die App arbeitet. Die Website zählt Besuche ohne Cookies: <a href="../privacy/#site">was genau</a>.</p>
   </div>
 </footer>

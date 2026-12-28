@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daymoon: busca trabajo mientras tú haces tu vida</title>
-<meta name="description" content="Una app para Mac, Windows y Linux. Busca ofertas en LinkedIn, Hacker News y canales de Telegram, elige las que encajan con tu currículum, prepara el CV y escribe a los reclutadores desde tu Telegram o tu correo.">
+<meta name="description" content="Busca trabajo en segundo plano: puntúa las ofertas según tu currículum y prepara el mensaje y el CV. Gratis para Mac, Windows y Linux.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://daymoon.site/es/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daymoon: busca trabajo mientras tú haces tu vida">
-<meta property="og:description" content="Busca ofertas en LinkedIn, Hacker News y canales de Telegram, elige las que encajan con tu currículum, prepara el CV, escribe a los reclutadores y te avisa cuando haces falta.">
+<meta property="og:description" content="Busca trabajo en segundo plano: puntúa las ofertas según tu currículum y prepara el mensaje y el CV. Gratis para Mac, Windows y Linux.">
 <meta property="og:url" content="https://daymoon.site/es/">
 <meta property="og:image" content="https://daymoon.site/media/og-es.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,7 +67,7 @@
   <div class="wrap">
     <div class="say">
       <h1>Busca trabajo mientras tú haces tu vida</h1>
-      <p class="lead">Daymoon busca ofertas en LinkedIn, Hacker&nbsp;News y canales de Telegram, escribe a los reclutadores desde&nbsp;tu Telegram o tu correo y&nbsp;te avisa cuando haces falta.</p>
+      <p class="lead">Daymoon lee canales de&nbsp;Telegram con ofertas y&nbsp;Hacker&nbsp;News, puntúa cada oferta según tu currículum y&nbsp;prepara el&nbsp;mensaje y&nbsp;el&nbsp;CV. Los envías tú o, si&nbsp;lo activas, el&nbsp;piloto automático.</p>
       <div class="act">
         <div class="get" data-get>
           <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Descargar para Mac</a>
@@ -79,9 +79,9 @@
         <p class="fine needs">macOS 12 o posterior con Apple Silicon, Windows&nbsp;10&nbsp;y&nbsp;11, Linux</p>
       </div>
     </div>
-    <div class="story" id="days" role="img" aria-label="Tres días de trabajo de Daymoon: miró LinkedIn, Hacker News y 11 canales, escribió a Acme, Northwind, Globex e Initech, descartó una oferta por una regla y anotó un rechazo sin molestar. Solo llegó una notificación: Acme ha respondido y pregunta cuándo te viene bien hablar.">
+    <div class="story" id="days" role="img" aria-label="Tres días de trabajo de Daymoon: miró Hacker News y 11 canales, escribió a Acme, Northwind, Globex e Initech, descartó una oferta por una regla y anotó un rechazo sin molestar. Solo llegó una notificación: Acme ha respondido y pregunta cuándo te viene bien hablar.">
       <div class="quiet">
-        <div><p class="t">Lun 10:38</p><p>Miró LinkedIn, Hacker News y 11 canales</p></div>
+        <div><p class="t">Lun 10:38</p><p>Miró Hacker News y 11 canales</p></div>
         <div><p class="t">Lun 10:41</p><p>Escribió a <b>Acme</b></p></div>
         <div><p class="t">Lun 10:43</p><p>Envió un correo a <b>Northwind</b></p></div>
         <div><p class="t">Lun 17:40</p><p>Descartó una oferta: es cripto</p></div>
@@ -152,7 +152,7 @@
               <p class="sub">También escribirá los mensajes. He mirado el ordenador: se conecta con un clic, sin clave.</p>
               <div class="pick">
                 <div class="ico"><svg><use href="#i-terminal"/></svg></div>
-                <div class="pick-text"><b>Claude Code está en este Mac</b><p>Usa los límites de tu suscripción, sin pagar nada más</p></div>
+                <div class="pick-text"><b>Claude Code está en este Mac</b><p>Usa los límites de tu suscripción</p></div>
                 <div class="cta sm">Conectar</div>
               </div>
               <div class="alts"><p>Codex CLI</p><p>Pegar una clave de API</p><p>Un modelo en este ordenador</p></div>
@@ -239,7 +239,7 @@
       <div class="bit" aria-hidden="true"><div class="cmd big"><p>sin guardias de noche</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
         <div class="said"><p>nada de cripto</p><p>desde 5.000 $</p></div></div>
       <h3>Elige según tus reglas</h3>
-      <p>Compara cada oferta con tu currículum y le pone una nota sobre 10. Las reglas las escribes con tus palabras: si incumple alguna, no hay candidatura.</p>
+      <p>Compara cada oferta con tu currículum y le pone una nota sobre 10. Las reglas las escribes con tus palabras. Si el modelo ve que una oferta incumple alguna, le pone un 3 como máximo y el piloto automático se la salta.</p>
     </div>
     <div>
       <div class="bit" aria-hidden="true"><div class="mail"><p>Hola, Anna: he visto la oferta de Senior Backend en Acme. Llevo cinco años desarrollando sistemas de pago en Go.</p><p class="cv"><svg><use href="#i-file"/></svg>Lucia_Romero_CV.pdf</p></div></div>
@@ -259,7 +259,7 @@
     <header><h2>Datos y&nbsp;riesgos</h2>
       <p>La app pide acceso a tu Telegram o a tu correo. Esto es lo que conviene saber antes de instalarla.</p></header>
     <dl class="flows" id="limits">
-      <div><dt>Datos</dt><dd>El currículum, las ofertas y los mensajes están en tu ordenador; no tenemos servidor. El modelo que elijas recibe el texto de las ofertas, el currículum y las respuestas de los reclutadores. A nosotros la app solo nos envía estadísticas sin tu nombre, y solo si aceptas. <a href="guide/#privacy">Qué sale y a quién</a></dd></div>
+      <div><dt>Datos</dt><dd>El currículum, las ofertas y los mensajes están en tu ordenador; no tenemos servidor. El modelo que elijas recibe el texto de las ofertas, el currículum, tus respuestas para formularios, como el salario, y las respuestas de los reclutadores. A nosotros la app solo nos envía estadísticas sin tu nombre, y solo si aceptas. <a href="guide/#privacy">Qué sale y a quién</a></dd></div>
       <!--sites--><div><dt>LinkedIn</dt><dd>La búsqueda allí está apagada hasta que la actives. La app no entra en tu cuenta, pero las normas de LinkedIn prohíben que los programas recopilen ofertas incluso de páginas públicas. Tú decides.</dd></div>
       <!--telegram--><div><dt>Telegram</dt><dd>Por escribir a desconocidos a veces te impide escribir primero, y por envíos masivos bloquea. Por eso los límites son bajos. El riesgo es menor, pero no es cero. Con el correo es más tranquilo.</dd></div>
       <!--/sources--><div><dt>Errores del modelo</dt><dd>Con el piloto automático ves el mensaje cuando ya ha salido. Si prefieres leerlo antes, apágalo: el mensaje y el CV estarán listos y los envías con un botón.</dd></div>
@@ -275,7 +275,7 @@
     <div class="faq">
       <details data-ask="autopilot"><summary>¿La app envía candidaturas por su cuenta?</summary><p>Sí, si el piloto automático está activo. Escribe por las ofertas de los canales de Telegram y de los enlaces que pegas tú, cuando traen el Telegram o el correo del reclutador, la nota llega a tu mínimo y queda límite para hoy. Sin piloto automático la app prepara el mensaje y el CV, y los envías tú con un botón. Por las ofertas de LinkedIn y Hacker News el piloto automático no escribe nunca. Las respuestas a los reclutadores solo las propone: siempre las envías tú.</p></details>
       <details data-ask="recruiter"><summary>¿Qué verá el reclutador?</summary><p>Un mensaje normal tuyo y un PDF con el CV. No lleva la firma de la app. Suele incluir el enlace al anuncio, para que se entienda a qué te presentas.</p></details>
-      <details id="price" data-ask="price"><summary>¿Cuánto cuesta?</summary><p>La app es gratis. El modelo va aparte. Si ya tienes Claude Code o Codex en el ordenador, la app funciona con ellos: usa los límites de tu suscripción y no pagas nada más. Con una clave pagas al servicio según su tarifa; Gemini tiene un límite gratuito. Un modelo en tu ordenador es gratis, pero más lento y se equivoca más.</p></details>
+      <details id="price" data-ask="price"><summary>¿Cuánto cuesta?</summary><p>La app es gratis. El modelo va aparte. Con una clave pagas al servicio según su tarifa; Gemini tiene un límite gratuito. Un modelo en tu ordenador es gratis, pero más lento y se equivoca más. Claude Code o Codex usan los límites de tu suscripción.</p></details>
       <details data-ask="sources"><summary>¿De dónde salen las ofertas?</summary><!--sites--><p><b>LinkedIn.</b> Al principio está apagado; se activa en el primer inicio o en Ajustes. La app mira páginas abiertas a todos y no entra en tu cuenta.</p><p><b>Hacker News.</b> Una vez al mes publica el hilo «Who is hiring?», donde las empresas cuentan a quién buscan. La app lo lee si buscas ofertas en inglés.</p><!--telegram--><p><b>Telegram.</b> El catálogo tiene 97 canales públicos: 21 en inglés y 76 en ruso. Todos están comprobados: siguen activos y más de la mitad de sus mensajes son ofertas. Solo se activan los de tu profesión; para backend son 11 en inglés. Puedes añadir tus canales.</p><!--/sources--></details>
       <details data-ask="server"><summary>¿Funciona la app con el ordenador apagado?</summary><p>En el ordenador, no: tiene que estar encendido y sin suspenderse. Para trabajar las 24 horas hay una versión para tu propio servidor con Linux. Se instala con comandos y la manejas desde tu propio bot de Telegram. <a href="server/">Qué necesitas</a>.</p></details>
       <details data-ask="roles"><summary>¿Para qué profesiones sirve?</summary><p>El catálogo tiene 31 profesiones: desarrollo, pruebas, infraestructura, datos e IA, análisis, producto, diseño, marketing, textos, ventas, selección y soporte. Si falta la tuya, escríbela con tus palabras. Las de tecnología son las mejor cubiertas. Hay 56 países en los ajustes: la app marca si contratan desde el tuyo.</p></details>
@@ -306,7 +306,7 @@
     <div><a class="brand" href="./"><span class="logo"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Daymoon</b></a>
       <p>Busca trabajo en segundo plano mientras tú haces tu vida. Para Mac, Windows y Linux.</p></div>
     <nav aria-label="App"><h2>App</h2><a href="#how">Cómo funciona</a><a href="#privacy">Datos y riesgos</a><a href="#faq">Preguntas</a><a href="guide/">Guía</a><a href="server/">Tu propio servidor</a><a href="privacy/">Privacidad</a></nav>
-    <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
+    <nav aria-label="Contacto"><h2>Contacto</h2><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Informar de un error</a><a href="https://github.com/Asada19/otklik/releases">Todas las versiones</a></nav>
     <p class="legal">© 2026 Daymoon. Sin relación con Telegram, LinkedIn, Hacker News, Anthropic, OpenAI ni con los demás servicios con los que funciona. La web cuenta las visitas sin cookies: <a href="privacy/#site">qué exactamente</a>.</p>
   </div>
 </footer>

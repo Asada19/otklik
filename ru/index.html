@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daymoon: ищет работу в фоне, пока ты занят своим</title>
-<meta name="description" content="Приложение для Mac, Windows и Linux. Ищет вакансии в Telegram-каналах, на LinkedIn и Hacker News, выбирает под твоё резюме, собирает CV и пишет рекрутерам с твоего Telegram или почты.">
+<meta name="description" content="Ищет работу в фоне: оценивает вакансии по твоему резюме, готовит письмо и CV. Бесплатно для Mac, Windows и Linux.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://daymoon.site/ru/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daymoon: ищет работу в фоне, пока ты занят своим">
-<meta property="og:description" content="Ищет вакансии в Telegram-каналах, на LinkedIn и Hacker News, выбирает под твоё резюме, собирает CV, пишет рекрутерам и зовёт, когда нужен ты.">
+<meta property="og:description" content="Ищет работу в фоне: оценивает вакансии по твоему резюме, готовит письмо и CV. Бесплатно для Mac, Windows и Linux.">
 <meta property="og:url" content="https://daymoon.site/ru/">
 <meta property="og:image" content="https://daymoon.site/media/og-ru.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,7 +68,7 @@
   <div class="wrap">
     <div class="say">
       <h1>Ищет работу в&nbsp;фоне, пока&nbsp;ты занят своим</h1>
-      <p class="lead">Daymoon ищет вакансии в&nbsp;Telegram-каналах, на&nbsp;LinkedIn и&nbsp;Hacker&nbsp;News, пишет рекрутерам с&nbsp;твоего Telegram или почты и&nbsp;зовёт, когда нужен ты.</p>
+      <p class="lead">Daymoon читает Telegram-каналы и&nbsp;Hacker&nbsp;News, оценивает вакансии по&nbsp;твоему резюме, готовит письмо и&nbsp;CV. Отправляешь ты или&nbsp;автопилот, если&nbsp;его включишь.</p>
       <div class="act">
         <div class="get" data-get>
           <a class="btn" data-os="mac" href="https://github.com/Asada19/otklik/releases/latest/download/Daymoon-mac-arm64.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg>Скачать для Mac</a>
@@ -153,7 +153,7 @@
               <p class="sub">Он же напишет письма. Проверил компьютер: можно подключиться в один клик, без ключа.</p>
               <div class="pick">
                 <div class="ico"><svg><use href="#i-terminal"/></svg></div>
-                <div class="pick-text"><b>Claude Code найден на этом Mac</b><p>Тратятся лимиты твоей подписки, отдельно платить не нужно</p></div>
+                <div class="pick-text"><b>Claude Code найден на этом Mac</b><p>Тратятся лимиты твоей подписки</p></div>
                 <div class="cta sm">Подключить</div>
               </div>
               <div class="alts"><p>Codex CLI</p><p>Вставить API-ключ</p><p>Модель на этом компьютере</p></div>
@@ -240,7 +240,7 @@
       <div class="bit" aria-hidden="true"><div class="cmd big"><p>без ночных дежурств</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
         <div class="said"><p>не слать в крипту</p><p>от $5 000</p></div></div>
       <h3>Выбирает по твоим правилам</h3>
-      <p>Каждую вакансию сравнивает с резюме и ставит оценку до 10. Правила пишешь обычными словами: нарушит хоть одно, отклика не будет.</p>
+      <p>Каждую вакансию сравнивает с резюме и ставит оценку до 10. Правила пишешь обычными словами. Если модель увидит, что вакансия нарушает хоть одно, поставит не больше 3, и автопилот её пропустит.</p>
     </div>
     <div>
       <div class="bit" aria-hidden="true"><div class="mail"><p>Здравствуйте, Анна! Увидел вакансию Senior Backend в Acme. Последние пять лет делаю платёжные сервисы на Go.</p><p class="cv"><svg><use href="#i-file"/></svg>Иван_Петров_Резюме.pdf</p></div></div>
@@ -260,7 +260,7 @@
     <header><h2>Данные и&nbsp;риски</h2>
       <p>Приложение просит доступ к твоему Telegram или почте. Вот что важно знать до установки.</p></header>
     <dl class="flows" id="limits">
-      <div><dt>Данные</dt><dd>Резюме, вакансии и письма лежат на твоём компьютере, своего сервера у нас нет. Модель, которую ты выбрал, получает тексты вакансий, резюме и ответы рекрутеров. Нам приложение отправляет только статистику без имени, и то если согласишься. <a href="guide/#privacy">Что и кому уходит</a></dd></div>
+      <div><dt>Данные</dt><dd>Резюме, вакансии и письма лежат на твоём компьютере, своего сервера у нас нет. Модель, которую ты выбрал, получает тексты вакансий, резюме, твои ответы для анкет, например зарплату, и ответы рекрутеров. Нам приложение отправляет только статистику без имени, и то если согласишься. <a href="guide/#privacy">Что и кому уходит</a></dd></div>
       <!--telegram--><div><dt>Telegram</dt><dd>За сообщения незнакомым он иногда запрещает писать первым, за рассылку блокирует. Поэтому лимиты маленькие. Риск от этого меньше, но не нулевой. С почтой спокойнее.</dd></div>
       <!--sites--><div><dt>LinkedIn</dt><dd>Поиск там выключен, пока не включишь его сам. В твой аккаунт приложение не входит, но правила LinkedIn запрещают программам собирать вакансии даже с открытых страниц. Решаешь ты.</dd></div>
       <!--/sources--><div><dt>Ошибки модели</dt><dd>На автопилоте ты видишь письмо уже после отправки. Хочешь читать заранее, выключи его: письмо и CV будут готовы, отправишь одной кнопкой.</dd></div>
@@ -276,7 +276,7 @@
     <div class="faq">
       <details data-ask="autopilot"><summary>Приложение само отправляет отклики?</summary><p>Да, если включён автопилот. Он пишет по вакансиям из Telegram-каналов и по ссылкам, которые ты вставил сам, когда в них есть Telegram или почта рекрутера, оценка не ниже твоего порога и дневной лимит не кончился. Без автопилота приложение готовит письмо и CV, а отправляешь ты, одной кнопкой. По вакансиям с LinkedIn и Hacker News автопилот не пишет никогда. Ответы рекрутерам приложение только предлагает: их всегда отправляешь ты.</p></details>
       <details data-ask="recruiter"><summary>Что увидит рекрутер?</summary><p>Обычное сообщение от тебя и PDF с CV. Подписи приложения там нет. Обычно в тексте есть ссылка на пост с вакансией, чтобы было понятно, на что отклик.</p></details>
-      <details id="price" data-ask="price"><summary>Сколько это стоит?</summary><p>Само приложение бесплатно. Модель отдельно. Если на компьютере уже есть Claude Code или Codex, приложение работает с ними: тратятся лимиты твоей подписки, сверху платить не нужно. По ключу платишь сервису по его тарифу, у Gemini есть бесплатный лимит. Модель на своём компьютере бесплатна, но медленнее и ошибается чаще.</p></details>
+      <details id="price" data-ask="price"><summary>Сколько это стоит?</summary><p>Само приложение бесплатно. Модель отдельно. По ключу платишь сервису по его тарифу, у Gemini есть бесплатный лимит. Модель на своём компьютере бесплатна, но медленнее и ошибается чаще. С Claude Code или Codex тратятся лимиты твоей подписки.</p></details>
       <details data-ask="sources"><summary>Откуда берутся вакансии?</summary><!--telegram--><p><b>Telegram.</b> В каталоге 97 открытых каналов: 76 на русском и 21 на английском. Каждый проверен: живой и больше чем наполовину состоит из вакансий. Включаются только подходящие под твою профессию, для backend-разработчика это 44. Свои каналы можно добавить.</p><!--sites--><p><b>LinkedIn.</b> Сначала выключен, включается при первом запуске или в настройках. Приложение смотрит страницы, открытые всем, и не входит в твой аккаунт.</p><p><b>Hacker News.</b> Раз в месяц там выходит тема «Who is hiring?»: компании сами пишут, кого ищут. Она на английском, поэтому читается, только если ты ищешь и такие вакансии.</p><!--/sources--></details>
       <details data-ask="server"><summary>Работает ли приложение, когда компьютер выключен?</summary><p>На компьютере нет: он должен быть включён и не спать. Для работы круглые сутки есть версия для своего сервера с Linux. Она ставится командами, а управляешь ты ею из своего Telegram-бота. <a href="server/">Что для этого нужно</a>.</p></details>
       <details data-ask="roles"><summary>Для каких профессий подходит?</summary><p>В каталоге 31 профессия: разработка, тестирование, инфраструктура, данные и AI, аналитика, продукт, дизайн, маркетинг, тексты, продажи, найм и поддержка. Если твоей нет, впиши её своими словами. Лучше всего покрыты IT-профессии. Стран в настройках 56: приложение отмечает, возьмут ли на работу из твоей.</p></details>
@@ -307,7 +307,7 @@
     <div><a class="brand" href="./"><span class="logo"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Daymoon</b></a>
       <p>Ищет работу в фоне, пока ты занят своим. Для Mac, Windows и Linux.</p></div>
     <nav aria-label="Приложение"><h2>Приложение</h2><a href="#how">Как работает</a><a href="#privacy">Данные и риски</a><a href="#faq">Вопросы</a><a href="guide/">Инструкция</a><a href="server/">Свой сервер</a><a href="privacy/">Приватность</a></nav>
-    <nav aria-label="Связь"><h2>Связь</h2><a href="https://www.linkedin.com/in/zhumaev-rakhat" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>
+    <nav aria-label="Связь"><h2>Связь</h2><a href="https://github.com/Asada19" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/Asada19/otklik/issues">Сообщить об ошибке</a><a href="https://github.com/Asada19/otklik/releases">Все версии</a></nav>
     <p class="legal">© 2026 Daymoon. Не связан с Telegram, LinkedIn, Hacker News, Anthropic, OpenAI и другими сервисами, с которыми работает. Сайт считает посещения без cookie: <a href="privacy/#site">что именно</a>.</p>
   </div>
 </footer>
