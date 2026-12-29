@@ -45,6 +45,9 @@
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.900 20A9 9 0 1 0 4 16.100L2 22Z"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6"/></symbol>
   <symbol id="i-screen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 16H4a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 4 4ZM8.500 20.500h7M12 16v4.500"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.220 2h-.440a2 2 0 0 0-2 2v.180a2 2 0 0 1-1 1.730l-.430.250a2 2 0 0 1-2 0l-.150-.080a2 2 0 0 0-2.730.730l-.220.380a2 2 0 0 0 .730 2.730l.150.100a2 2 0 0 1 1 1.720v.510a2 2 0 0 1-1 1.740l-.150.090a2 2 0 0 0-.730 2.730l.220.380a2 2 0 0 0 2.730.730l.150-.080a2 2 0 0 1 2 0l.430.250a2 2 0 0 1 1 1.730V20a2 2 0 0 0 2 2h.440a2 2 0 0 0 2-2v-.180a2 2 0 0 1 1-1.730l.430-.250a2 2 0 0 1 2 0l.150.080a2 2 0 0 0 2.730-.730l.220-.390a2 2 0 0 0-.730-2.730l-.150-.080a2 2 0 0 1-1-1.740v-.500a2 2 0 0 1 1-1.740l.150-.090a2 2 0 0 0 .730-2.730l-.220-.380a2 2 0 0 0-2.730-.730l-.150.080a2 2 0 0 1-2 0l-.430-.250a2 2 0 0 1-1-1.730V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 </svg>
 
@@ -135,14 +138,13 @@
           <div class="win-top">
             <div class="dots"><i></i><i></i><i></i></div>
             <div class="win-name"><span class="logo"><svg><use href="#i-mark"/></svg></span>Daymoon</div>
-            <div class="nav on" data-on="9-"><p>Inicio</p><p>Candidaturas</p><p>Perfil</p><p>Ajustes</p></div>
             <div class="pile" data-on="0-7">
               <div class="pill" data-on="1-"><svg><use href="#i-check"/></svg>Claude Code</div>
               <div class="pill" data-on="4-"><svg><use href="#i-check"/></svg>Senior Backend</div>
               <div class="pill" data-on="6-"><svg><use href="#i-check"/></svg>Telegram</div>
             </div>
             <div class="ticker" data-on="3-8"><i class="live"></i><p>Leyendo 11 canales</p></div>
-            <div class="mode on" data-on="9-"><p>Simple</p><p>Pro</p></div>
+            <div class="tools on" data-on="9-"><svg><use href="#i-gear"/></svg><div class="mode"><p>Simple</p><p>Pro</p></div></div>
           </div>
           <div class="stage">
             <div class="panel" data-on="0-1">
@@ -195,33 +197,21 @@
               <div class="launch"><div class="cta">Activar el piloto automático en segundo plano</div><div class="cta plain">Enséñame primero los mensajes</div></div>
             </div>
             <div class="panel board" data-on="9-14">
-              <div class="pulse"><div class="pulse-main"><p class="pulse-title"><i class="live"></i>El piloto automático está en marcha en la barra de menús</p><div class="pulse-sub"><p>nota desde 8</p><div class="flip"><p data-on="0-9">1 de 6 hoy</p><p data-on="10-">2 de 6 hoy</p></div><p>2 elegidas de 14 nuevas</p><p>próxima revisión a las 11:08</p></div></div><div class="switch"><i></i></div></div>
+              <div class="pulse"><i class="live"></i><p class="pulse-title">El piloto automático está en marcha en la barra de menús</p><div class="flip"><p data-on="0-9">1 de 6 hoy</p><p data-on="10-">2 de 6 hoy</p></div><div class="switch"><i></i></div></div>
+              <div class="calm"><b>Por ahora, nada más</b><p>En un día miré 14 ofertas.</p></div>
               <div class="turn">
-                <div data-on="0-9">
-                  <p class="label" data-n="1">Saldrán sin ti</p>
-                  <div class="row"><div class="mark mono">8</div><div class="row-main"><p class="row-title"><b>Northwind</b> — Go Developer</p><p class="row-sub">Remoto · jobs@northwind.example</p></div></div>
-                  <p class="label">Enviado sin ti</p>
-                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Acme</b> — Senior Backend</p><p class="log-to">@ann</p><p class="time">10:41</p></div>
-                </div>
-                <div data-on="10-">
-                  <div class="calm"><b>Por ahora, nada más</b><p>Te aviso cuando respondan.</p></div>
-                  <p class="label">Enviado sin ti</p>
-                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Northwind</b> — Go Developer</p><p class="log-to">jobs@northwind.example</p><p class="time">10:43</p></div>
-                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Acme</b> — Senior Backend</p><p class="log-to">@ann</p><p class="time">10:41</p></div>
-                </div>
+                <div data-on="0-9"><div class="hush"><b>Saldrán sin ti</b><p>Northwind</p><svg><use href="#i-down"/></svg></div><div class="hush"><b>Enviado sin ti</b><p>Acme</p><svg><use href="#i-down"/></svg></div></div>
+                <div data-on="10-"><div class="hush"><b>Enviado sin ti</b><p>Northwind, Acme</p><svg><use href="#i-down"/></svg></div></div>
               </div>
-              <div class="cmd"><p>Suelta el enlace de una oferta o una regla («nada de cripto ni por debajo de 5.000 $»)…</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+              <div class="cmd"><p>Enlace a una oferta o una regla</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
             </div>
             <div class="panel board on" data-on="15-">
-              <div class="pulse"><div class="pulse-main"><p class="pulse-title"><i class="live"></i>El piloto automático está en marcha en la barra de menús</p><div class="pulse-sub"><p>nota desde 8</p><p>1 de 6 hoy</p><p>1 elegida de 9 nuevas</p><p>próxima revisión a las 19:05</p></div></div><div class="switch"><i></i></div></div>
-              <p class="since">Mientras no estabas: 2 candidaturas enviadas, 1 respuesta, 3 ofertas fuertes.</p>
+              <div class="pulse"><i class="live"></i><p class="pulse-title">El piloto automático está en marcha en la barra de menús</p><p class="count">1 de 6 hoy</p><div class="switch"><i></i></div></div>
               <p class="label" data-n="2">Te esperan</p>
-              <div class="row"><div class="mark ok"><svg><use href="#i-chat"/></svg></div><div class="row-main"><p class="row-title"><b>Acme ha respondido</b></p><p class="row-sub">Senior Backend · ¿Cuándo te viene bien hablar?</p></div><p class="time">18:40</p></div>
-              <div class="row"><div class="mark mono">8</div><div class="row-main"><p class="row-title">Staff Python Developer</p><p class="row-sub">7.000 $ · Remoto · formulario en la web</p></div><div class="cta plain">Abrir</div></div>
-              <p class="label">Enviado sin ti</p>
-                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Initech</b> — Backend Engineer</p><p class="log-to">hr@initech.example</p><p class="time">11:20</p></div>
-                <div class="log"><svg><use href="#i-check"/></svg><p class="row-title"><b>Globex</b> — Platform Engineer</p><p class="log-to">@hr</p><p class="time">ayer</p></div>
-              <div class="cmd"><p>Suelta el enlace de una oferta o una regla («nada de cripto ni por debajo de 5.000 $»)…</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
+              <div class="row"><div class="mark ok"><svg><use href="#i-chat"/></svg></div><div class="row-main"><p class="row-title"><b>Acme ha respondido</b></p><p class="row-sub">Senior Backend · ¿Cuándo te viene bien hablar?</p></div><p class="time">18:40</p><svg><use href="#i-down"/></svg></div>
+              <div class="row"><div class="mark mono">8</div><div class="row-main"><p class="row-title"><b>Contoso</b> — Staff Python Developer</p><p class="row-sub">7.000 $ · formulario en la web</p></div><svg><use href="#i-x"/></svg><svg><use href="#i-down"/></svg></div>
+              <div class="hush"><b>Enviado sin ti</b><p>Initech, Globex, Northwind, Acme</p><svg><use href="#i-down"/></svg></div>
+              <div class="cmd"><p>Enlace a una oferta o una regla</p><div class="cmd-go"><svg><use href="#i-up"/></svg></div></div>
             </div>
           </div>
         </div>

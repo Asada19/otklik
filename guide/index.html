@@ -62,12 +62,13 @@
     <a href="#mail">Email</a>
     <p>Every day</p>
     <a href="#autopilot">Autopilot</a>
+    <a href="#letters">Messages and replies</a>
     <a href="#rules">Rules</a>
     <a href="#tray">Menu bar and quitting</a>
     <a href="#notices">Notifications</a>
     <a href="#autostart">Start with the computer</a>
     <p>More</p>
-    <a href="#pro">Pro mode</a>
+    <a href="#pro">Simple and Pro</a>
     <a href="#forms">Forms on websites</a>
     <a href="#channels">Channels</a>
     <a href="#hackernews">Hacker News</a>
@@ -164,7 +165,7 @@
     <h2 id="resume">Resume</h2>
     <p>A PDF, DOCX or text file up to 10 MB will do. The model sorts it into fields and you check them. If its answer contains a number, a company or a skill that isn’t in the file, the field stays empty and you see a warning. A scan without text won’t work.</p>
     <p>No file? Fill in the fields by hand or ask ChatGPT, Claude or another chat that already knows a lot about you: the app gives you the text for the chat and reads its answer. No key needed for this.</p>
-    <p>Every CV is then built from this resume, so every recruiter would see a mistake in it. You can fix it under “Profile”.</p>
+    <p>Every CV is then built from this resume, so every recruiter would see a mistake in it. You can fix it in Settings, under “Resume”, or in Pro under “Profile”.</p>
 
     <h2 id="telegram">Telegram</h2>
     <p>To write to recruiters from your account, the app needs keys that Telegram gives to the owner of the number. It’s free.</p>
@@ -191,7 +192,7 @@
       </tbody>
     </table>
     <p>Enter your address, the name for your emails and the app password, then click “Connect email”. The app checks that it can log in but sends nothing.</p>
-    <p>It looks for replies to emails by the address you wrote to or across the company’s whole domain, and for replies to Telegram and form applications by the company’s name. The model reads what it finds to tell whether it’s a reply, so unrelated emails from that company or with its name can reach it too. Emails aren’t marked as read. To turn this off, open Settings, the “Auto-send” tab, expand “Details” and switch off “Watch for replies”.</p>
+    <p>It looks for replies to emails by the address you wrote to or across the company’s whole domain, and for replies to Telegram and form applications by the company’s name. The model reads what it finds to tell whether it’s a reply, so unrelated emails from that company or with its name can reach it too. Emails aren’t marked as read. To turn this off, open Settings and switch off “Watch for replies”. In Pro it’s on the “Auto-send” tab, under “Details”.</p>
 
     <h2 id="autopilot">Autopilot</h2>
     <p>Every half hour the app reads new posts, scores them, puts together a message and a CV and sends them if all of this is true:</p>
@@ -204,70 +205,85 @@
       <li>the daily limit isn’t used up: it’s 6 applications at first, you can set it to 20 at most, and on Telegram no more than 10 go to people you don’t know.</li>
     </ul>
     <p>Other strong jobs wait for you on Home, with the reason next to them. Autopilot also leaves the decision to you when it could write but isn’t sure. For example, you’ve already written to this recruiter or company, the post has several jobs in it, the contact may be someone else’s, you edited the message yourself, or sending failed twice.</p>
-    <p>You change the threshold and limits in Settings, on the “Auto-send” tab. Stop autopilot with the switch on Home or in the icon’s menu. While it’s paused, jobs keep coming in, and an application goes out only when you click “Send”.</p>
-    <p>When a recruiter replies, the app drafts an answer. You’re always the one who sends it.</p>
+    <p>You change the threshold and limits in Settings, under “Autopilot”, or in Pro on the “Auto-send” tab. Stop autopilot with the switch on Home or in the icon’s menu. While it’s paused, jobs keep coming in, and an application goes out only when you click “Send”.</p>
+
+    <h2 id="letters">Messages and replies</h2>
+    <p>Click a row on Home and the message opens right there. Edit it if you like and click “Send”: exactly what’s on the screen goes out.</p>
+    <p>A recruiter’s reply opens the same way, with an answer the app drafted below it. You’re always the one who sends it.</p>
 
     <h2 id="rules">Rules</h2>
     <p>There is a field at the bottom of Home. Type a rule in plain words: “no crypto”, “remote only”, “no night shifts”. If the model sees that a job breaks one, the job gets 3 out of 10 at most and autopilot skips it. If the post doesn’t mention it, or the model misses it, the score doesn’t go down.</p>
     <p>A new rule works at once: anything autopilot was about to send is scored again first.</p>
     <p>The minimum salary can be in any of 41 currencies, and the model converts a range in another currency only roughly.</p>
-    <p>Active rules are shown above the field and in Settings, on the “Auto-send” tab. The cross removes a rule. You can also paste a link to a job into the same field: the app reads and scores it. It doesn’t read LinkedIn, hh.ru and Habr Career pages, not even through short links.</p>
+    <p>Active rules are in Settings, under “Rules”, where you can edit or erase them. In Pro they’re on Home, and the cross removes a rule. You can also paste a link to a job into the field on Home: the app reads and scores it. It doesn’t read LinkedIn, hh.ru and Habr Career pages, not even through short links.</p>
 
     <h2 id="tray">Menu bar and quitting</h2>
     <p>Closing the window doesn’t stop the work: the app stays as an icon in the menu bar on a Mac and next to the clock on Windows. On a Mac, the number beside the icon shows how many recruiters are waiting for your answer.</p>
-    <p>On a Mac, click the icon; on Windows, right-click it. The menu lets you open the window, turn off autopilot or check the channels now. On Windows a left click opens the window straight away. To close the app completely, choose “Quit” in the menu or “Quit Daymoon” at the bottom of Settings: after that nothing is searched or sent.</p>
-    <p>If you want closing the window to quit the app, turn off “Keep running after the window is closed” in Settings. On Linux not every desktop shows the icon: GNOME needs the AppIndicator extension. Without the icon, closing the window quits the app too.</p>
+    <p>On a Mac, click the icon; on Windows, right-click it. The menu lets you open the window, turn off autopilot or check the channels now. On Windows a left click opens the window straight away. To close the app completely, choose “Quit” in the menu or at the bottom of Settings: after that nothing is searched or sent.</p>
+    <p>If you want closing the window to quit the app, turn off “Running in the background” in Settings; in Pro it’s “Keep running after the window is closed”. On Linux not every desktop shows the icon: GNOME needs the AppIndicator extension. Without the icon, closing the window quits the app too.</p>
 
     <h2 id="notices">Notifications</h2>
-    <p>They arrive in four cases:</p>
+    <p>They arrive in five cases:</p>
     <ul>
       <li>a recruiter replied with something real: a question, an interview, an offer;</li>
       <li>there’s a job scored 9 or 10 out of 10 that autopilot won’t apply to by itself, twice a day at most;</li>
-      <li>autopilot stopped: Telegram asks you to log in again, the mailbox rejected the password, the password storage didn’t open, the model doesn’t respond or its balance has run out, once a day at most for each reason;</li>
+      <li>sending or the model broke: Telegram asks you to log in again, the mailbox rejected the password, the password storage didn’t open, the model doesn’t respond or its balance has run out, once a day at most for each reason. If only Telegram or only email is down, autopilot keeps sending through the one that works;</li>
+      <li>the channels can’t be read three checks in a row;</li>
       <li>you close the window for the first time: the notification reminds you where the icon is.</li>
     </ul>
-    <p>Rejections and automatic replies are noted quietly. If there are more than two pieces of news at once, they come as one notification. Clicking it opens the right place. You can turn notifications off in Settings, under “Running in the background”.</p>
+    <p>Rejections and automatic replies are noted quietly. If there are more than two pieces of news at once, they come as one notification. Clicking it opens the right place. You can turn notifications off in Settings, with the “Notifications” switch.</p>
     <p>While you’re in the app window there are no notifications: it’s all on Home anyway. If they don’t arrive with the window closed either, check that they’re allowed for Daymoon in your system settings. On a Mac, permission is requested before the first one.</p>
 
     <h2 id="autostart">Start with the computer</h2>
-    <p>At the last step of the first launch it’s already on, and you can turn it off there. Later you change it in Settings, under “Running in the background”. The app starts with your computer and lives in its icon, with no window. On a Mac, drag it to Applications first: it can’t start by itself from the DMG.</p>
-    <p>In the same place there’s “Stay awake while plugged in”, off at first: while autopilot is working, a plugged-in computer won’t go to sleep by itself, but a laptop with its lid closed usually does anyway. On Linux, not every desktop has this switch.</p>
+    <p>At the last step of the first launch it’s already on, and you can turn it off there. Later you change it in Settings, under “About”, or in Pro under “Running in the background”. The app starts with your computer and lives in its icon, with no window. On a Mac, drag it to Applications first: it can’t start by itself from the DMG.</p>
+    <p>In Pro, on Home and in Settings, there’s “Stay awake while plugged in”, off at first: while autopilot is working, a plugged-in computer won’t go to sleep by itself, but a laptop with its lid closed usually does anyway. On Linux, not every desktop has this switch.</p>
 
-    <h2 id="pro">Pro mode</h2>
-    <p>The switch is at the top of the window. In Simple mode Home is all you need. Pro adds two sections: “Jobs”, the full list with scores and reasons, and “Forms”.</p>
-    <p>The list of jobs is handy from the keyboard: arrows move through it, <code>X</code> dismisses a job, <code>L</code> puts it off.</p>
+    <h2 id="pro">Simple and Pro</h2>
+    <p>The switch is at the top of the window. It only changes what you see: the threshold, limits and sending stay the same.</p>
+    <h3>Simple</h3>
+    <p>One page, no tabs: what autopilot is doing, what’s waiting for you and what went out. Settings are under the gear.</p>
+    <figure class="shot"><picture><source srcset="../media/simple-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../media/simple-en.webp" width="820" height="770" alt="Home in Simple: the autopilot line, an open reply from a recruiter and the jobs waiting for you." loading="lazy"></picture></figure>
+    <h3>Pro</h3>
+    <p>Seven tabs, plus charts and rules next to the list on Home.</p>
+    <figure class="shot"><picture><source srcset="../media/pro-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../media/pro-en.webp" width="1100" height="870" alt="Home in Pro: seven tabs, the jobs waiting for you and, on the right, the path of jobs over 30 days, applications by day and rules." loading="lazy"></picture></figure>
+    <ul>
+      <li><b>Jobs.</b> The full list with scores and reasons. Arrows move through it, <code>X</code> dismisses a job, <code>L</code> puts it off.</li>
+      <li><b>Stats.</b> How many jobs were found, what didn’t match and why autopilot didn’t send. Click a bar to open those jobs.</li>
+      <li><b>Fine tuning.</b> A tab in Settings: daily limits for Telegram and email, when to follow up, and a blocklist shared by all profiles.</li>
+    </ul>
+    <p class="fine">The data in the screenshots is made up.</p>
 
     <h2 id="forms">Forms on websites</h2>
     <p>If a company takes applications through a form, the app fills it in and you submit it. You need a connected model, a resume and Chrome on your computer; on Windows, Edge works too.</p>
     <ol>
       <li>Prepare the application and click “Fill in the form”. A separate Chrome window with its own profile opens: signing in to a site or passing a captcha there is up to you.</li>
-      <li>If a form asks something your resume doesn’t answer, the question shows up under “Forms”. The answer is remembered for the next forms, and you can delete it there.</li>
+      <li>If a form asks something your resume doesn’t answer, the question shows up under “Forms”: the row on Home takes you there. The answer is remembered for the next forms, and you can delete it there.</li>
       <li>Check the answers and click “Send the application”. The model can be wrong, so look carefully.</li>
     </ol>
-    <p>At the bottom of “Forms” there are two switches, both off at first: sending without review and Easy Apply on LinkedIn. LinkedIn’s rules forbid such programs, and your account may be restricted or closed. Decide whether you accept that risk. The app doesn’t fill in forms on hh.ru and Habr Career.</p>
-    <p>Before sending a form without review, the app checks the message and long answers the same way as autopilot’s messages. If something doesn’t match, the form waits for you. <a href="#check">What the check catches</a>.</p>
+    <p>At the bottom of “Forms” (in Simple, open it in Settings under “Forms on sites”) there are two switches, both off at first: sending without review and Easy Apply on LinkedIn. LinkedIn’s rules forbid such programs, and your account may be restricted or closed. Decide whether you accept that risk. The app doesn’t fill in forms on hh.ru and Habr Career.</p>
+    <p>A form goes out without review only while autopilot is on. Before sending a form without review, the app checks the message and long answers the same way as autopilot’s messages. If something doesn’t match, the form waits for you. <a href="#check">What the check catches</a>.</p>
 
     <h2 id="channels">Channels</h2>
-    <p>Channels are matched to your profession. You’ll find them in Settings, on the “Sources” tab, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
+    <p>Channels are matched to your profession. You’ll find them in Settings, under “Sources”, where you can turn off any of them. To add your own, click “Add your own channels” and paste names or links, up to 50 at a time. The app checks each one: whether it’s public, when it last posted and how many posts fit your profession. Groups, private channels and invite links can’t be added this way. If a channel on the list has no public web page, the app reads it from your account once Telegram is connected.</p>
 
     <h2 id="hackernews">Hacker News</h2>
-    <p>Every month Hacker News runs a “Who is hiring?” thread where companies post who they need, in English. The app looks in every six hours and picks the jobs in your profession posted in the last two weeks; there’s nothing to sign in to. This search is on from the start if you’re looking for jobs in English. You can turn it off on the “Sources” tab, with the “Search Hacker News too” switch.</p>
+    <p>Every month Hacker News runs a “Who is hiring?” thread where companies post who they need, in English. The app looks in every six hours and picks the jobs in your profession posted in the last two weeks; there’s nothing to sign in to. This search is on from the start if you’re looking for jobs in English. You can turn it off in Settings, under “Sources”, with the “Search Hacker News too” switch.</p>
     <p>The app prepares the message and the CV, and you send them. Autopilot never writes there: the thread asks people to apply personally, and readers complain about messages from programs.</p>
 
     <h2 id="linkedin">LinkedIn</h2>
-    <p>On the “Sources” tab there is a switch called “Search LinkedIn too”, off at first. Turn it on, and every three hours the app looks for new jobs in your profession: remote ones worldwide and those in your country. From there they are handled like jobs from channels: a score, a message and a CV.</p>
+    <p>In Settings, under “Sources”, there is a switch called “Search LinkedIn too”, off at first. Turn it on, and every three hours the app looks for new jobs in your profession: remote ones worldwide and those in your country. From there they are handled like jobs from channels: a score, a message and a CV.</p>
     <p>You don’t need to sign in to LinkedIn: the app looks at pages open to everyone, and your account is not involved. But LinkedIn’s rules forbid programs from collecting jobs even this way, so it’s up to you whether to turn it on. If LinkedIn asks it to wait, the app pauses for a few hours and carries on by itself.</p>
     <p>These jobs rarely include a recruiter’s contact: people usually apply on the company’s website or on LinkedIn itself. The app prepares the message and the CV, and you send them.</p>
 
     <h2 id="profiles">Several profiles</h2>
-    <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, autopilot with its threshold and daily limits, LinkedIn login and the search switches for LinkedIn and Hacker News are shared.</p>
+    <p>If you’re looking in two directions or want to try a different resume, add another profile. Each has its own resume, search and rules, its own jobs, scores and applications. The model, language, Telegram, email, autopilot with its threshold and daily limits, the blocklist, LinkedIn login and the search switches for LinkedIn and Hacker News are shared.</p>
     <ol>
-      <li>Open “Profile” and click “New profile”.</li>
+      <li>Open “Resume” in Settings, or “Profile” in Pro, and click “New profile”.</li>
       <li>Drop in a resume. The app reads it as it did on the first launch, and you correct anything it got wrong. Nothing is taken from the old profile, and there’s no need to connect the model, Telegram or email again.</li>
       <li>Check the threshold, the limit and how applications are sent. All profiles share them: if your choice changes something in the others, the app says so right there.</li>
     </ol>
     <p>Changed your mind? On the resume step click “Back to”, and no empty profile is left in the list. The app names the profile after the resume, and you can rename it later.</p>
-    <p>With a second profile, the name of the open one appears at the top of the window: click it to switch or to add another. You can rename or delete a profile under “Profile”, on the “All profiles” tab.</p>
+    <p>With a second profile, the name of the open one appears at the top of the window: click it to switch or to add another. You can rename or delete a profile there too, under “All profiles”.</p>
     <p>Same resume, different search? On the “All profiles” tab, click “Make a copy” on the open profile. A copy takes the resume, search, rules and your channels, but collects jobs from scratch.</p>
     <p>Channels are read and applications are sent only for the open profile. When you open another one, the app catches up on its channels for the last three days.</p>
 
@@ -280,7 +296,7 @@
     <p>You need an Ubuntu or Debian server, a model key and some comfort with the terminal. Claude and ChatGPT subscriptions don’t work on a server, and you fill in website forms yourself. <a href="../server/">How to install it and move your data</a>.</p>
 
     <h2 id="update">Updates</h2>
-    <p>When a new version is out, an “Update to…” button with its number appears in the top bar. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About the app”.</p>
+    <p>When a new version is out, an “Update to…” button with its number appears in the top bar. The app downloads the file, checks its signature, installs it and opens again. Your data stays. You can also check by hand in Settings, under “About”, or in Pro under “About the app”.</p>
     <p>After an update your Mac may ask for the keychain password: to the system this is a new program that wants to read your key. Enter your computer password and click “Always Allow”.</p>
     <p>The button has been there since version 0.5.0. If yours is older, download the latest version from the site and install it.</p>
     <p>Before version 1.1 the app was called Otklik. It’s the same program, and your data and settings are still there after the update. If you install Daymoon by hand, on a Mac and with the AppImage it lands next to the old program instead of replacing it: quit Otklik and delete it first. Your data stays. While the old program is running, Daymoon won’t open. And don’t start the old one again with autopilot on: it doesn’t know that it must not write to LinkedIn and Hacker News jobs by itself.</p>
@@ -305,7 +321,7 @@
       <li><b>To the recruiter.</b> A message and a CV from your Telegram account or your email.</li>
       <li><b>To the employer’s website.</b> The answers in a form (your phone and email among them), the message and the CV, if you fill it in through the app.</li>
       <li><b>To job sites.</b> The app itself opens channels on t.me, the Hacker News thread (through hn.algolia.com) and job pages, both linked in posts and pasted by you. To find a job on the company’s own site, it asks Greenhouse, Lever, Ashby, Recruitee and SmartRecruiters about it, and they see the company name. All these sites see your IP address, and often that Daymoon opened the page. If you turn on LinkedIn search, LinkedIn also sees what you are looking for: your profession, main skills and country.</li>
-      <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings: “Auto-send”, “Details”, “Watch for replies”.</li>
+      <li><b>To Telegram and your email service.</b> The same as when you write to someone yourself. Only chats with people you wrote to are opened. In your mailbox, the app looks for replies by the recruiter’s address, the company’s domain or its name, so the model may also read an unrelated email from that company or with its name in it. You can turn this off in Settings, with the “Watch for replies” switch.</li>
       <li><b>To other programs.</b> Only if you connect Daymoon to them yourself. Then Claude, Cursor or another program can see jobs, drafts, your search and your resume, including phone and email.</li>
       <li><b>To GitHub.</b> A check for a new version. All it says about you is your IP address.</li>
       <li><b>Us, if you agree.</b> Statistics without your name: what you use and what breaks. They are stored in PostHog, on servers in the USA. Without your consent nothing is sent. <a href="../privacy/#app">Full list</a>.</li>
@@ -315,13 +331,13 @@
     <h3>Do I need to log in to Telegram?</h3>
     <p>To search, no: channels are read through t.me pages that anyone can open in a browser. To write to recruiters from Telegram, yes, with your own keys from my.telegram.org. Once you’re logged in, channels without such a page are read from your account too. If you’d rather not log in, connect only email. Jobs with a Telegram contact will then be left to you.</p>
     <h3>Will it write to the same person twice?</h3>
-    <p>Not on its own. A job posted in several channels counts as one. If the same recruiter or the same company has another opening, autopilot leaves it: it waits for you on Home with a note of when you wrote to them.</p>
+    <p>Not on its own. A job posted in several channels counts as one. If the same recruiter or the same company has another opening, autopilot leaves it: it waits for you on Home with a note of when you wrote to them. If the connection drops while a message is being sent, the app asks you to check the chat and sends again only when you click.</p>
     <h3>Which model should I choose?</h3>
     <p>A key is the simplest way. Start with Gemini: it has a free tier and needs no card, but on the free tier Google may use your requests to improve its products. If Gemini isn’t available in your country, use DeepSeek: it’s cheap, and you top up your balance in advance. If your resume must not leave your computer, run a model there. And if you already have Claude Code or Codex on your computer, you can connect them too: no key needed, they use your plan’s limits. <a href="#model">How to connect one</a>.</p>
     <h3>Can I use it without a model?</h3>
     <p>You can search: jobs are picked by keywords, with salary and contact if the post gives them. There are no scores, messages, tailored CVs or autopilot without a model.</p>
     <h3>Which languages does it speak?</h3>
-    <p>The app speaks English, Russian, Ukrainian, Spanish and German. The message to a recruiter is written in the language of the job post, while the CV stays in the language of your resume unless you pick another one in your profile, under “CV language”.</p>
+    <p>The app speaks English, Russian, Ukrainian, Spanish and German. The message to a recruiter is written in the language of the job post, while the CV stays in the language of your resume unless you pick another one next to it, under “CV language”.</p>
     <h3>Can I look for two kinds of work?</h3>
     <p>Yes. Create a second profile with its own resume, rules, jobs and applications. The profile that’s open is the one that works. <a href="#profiles">How to do it</a>.</p>
     <h3 id="check">Will the model claim things I haven’t done?</h3>
@@ -334,9 +350,9 @@
     <h3>Autopilot is on, but nothing goes out</h3>
     <p>Look at the bar at the top of Home: it says what’s missing. The “Waiting for you” list below shows which jobs autopilot left to you and why. If it says “check this in the message”, read the message and send it with the button. If everything is fine, there may have been no strong jobs with a direct contact today. Try a threshold of 7 or add another profession.</p>
     <h3>Few jobs or none</h3>
-    <p>In Settings, on the “Sources” tab, each channel shows when it was last read and what went wrong. If the channels are fine, remove a few skills from your search or turn on LinkedIn search.</p>
+    <p>In Settings, under “Sources”, each channel shows when it was last read and what went wrong. If the channels are fine, remove a few skills from your search or turn on LinkedIn search.</p>
     <h3>Telegram asks you to log in again</h3>
-    <p>The session was ended on another device or closed by Telegram itself. Connect it again in Settings, on the “Auto-send” tab: the keys are already saved, you only need a code.</p>
+    <p>The session was ended on another device or closed by Telegram itself. Connect it again in Settings, under “Telegram”, or in Pro on the “Auto-send” tab: the keys are already saved, you only need a code.</p>
     <h3>Telegram won’t let you write first</h3>
     <p>Write to <a href="https://t.me/SpamBot">@SpamBot</a>: it tells you whether there is a restriction and until when. Meanwhile switch to email or send by hand.</p>
     <h3>Email doesn’t accept the password</h3>

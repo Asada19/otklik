@@ -323,15 +323,18 @@ def test_pages_fit_and_links_work(chrome, lang, width):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_guide_shows_the_last_setup_step(chrome, lang):
-    """Снимок последнего шага настройки на языке страницы, в светлой теме и в тёмной."""
+def test_guide_shows_the_app(chrome, lang):
+    """Снимки программы на языке страницы, в светлой теме и в тёмной: последний шаг настройки, «Простой» и «Профи»."""
     for theme, name in (("light", ""), ("dark", "-dark")):
         with visit(chrome, color_scheme=theme) as v:
-            img = v.open(lang + "guide/").page.locator(".shot img")
-            img.scroll_into_view_if_needed()
-            v.page.wait_for_function("() => document.querySelector('.shot img').naturalWidth")
-            src, real, shown = img.evaluate("e => [e.currentSrc, e.naturalWidth / e.naturalHeight, e.width / e.height]")
-            assert src.endswith(f"/media/setup-{lang.strip('/') or 'en'}{name}.webp") and abs(real - shown) < .01
+            all_ = v.open(lang + "guide/").page.locator(".shot img")
+            assert all_.count() == 3
+            for i, what in enumerate(("setup", "simple", "pro")):
+                img = all_.nth(i)
+                img.scroll_into_view_if_needed()
+                v.page.wait_for_function("(i) => document.querySelectorAll('.shot img')[i].naturalWidth", arg=i)
+                src, real, shown = img.evaluate("e => [e.currentSrc, e.naturalWidth / e.naturalHeight, e.width / e.height]")
+                assert src.endswith(f"/media/{what}-{lang.strip('/') or 'en'}{name}.webp") and abs(real - shown) < .01
 
 
 COPY = {"": ("Copy", "Copied"), "ru/": ("Скопировать", "Скопировано"), "uk/": ("Скопіювати", "Скопійовано"), "es/": ("Copiar", "Copiado"), "de/": ("Kopieren", "Kopiert")}
@@ -583,7 +586,7 @@ def test_works_on_a_domain_and_in_a_folder(chrome, copy, base):
         links = {urljoin(v.site + name.removesuffix("index.html"), x) for name, text in pages.items() if name.endswith(("html", "xml"))
                  for x in re.findall(r'(?:(?:href|src|srcset)="|<loc>|content="(?=http))([^"#<]+)', text)}
         own = {x for x in links if x.startswith(v.site)}
-        assert len(own) == 51 and not [x for x in links - own if x.startswith("http://127")]  # 20 страниц, 15 картинок, 10 логотипов и 6 общих файлов
+        assert len(own) == 71 and not [x for x in links - own if x.startswith("http://127")]  # 20 страниц, 35 картинок, 10 логотипов и 6 общих файлов
         assert [x for x in own if v.page.request.get(x).status != 200] == []
         p = v.page
         assert p.goto(f"{v.site}guide/nothing/here").status == 404

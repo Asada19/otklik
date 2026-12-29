@@ -90,7 +90,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
 
     <h2 id="move">Traslado desde el ordenador</h2>
     <ol>
-      <li>En la app, abre Ajustes, apartado «Servidor». Existe desde la versión 1.1: si no lo ves, primero <a href="../guide/#update">actualiza la app</a>. Pulsa «Pasar a un servidor»: la búsqueda en el ordenador se detiene, en Descargas aparece un archivo cifrado y en pantalla, su código. El código se muestra una sola vez.</li>
+      <li>En la app, abre Ajustes y pulsa abajo «Copia de seguridad»: ahí está el apartado «Servidor». En Pro está en la pestaña «General». Si no lo ves, primero <a href="../guide/#update">actualiza la app</a>. Pulsa «Pasar a un servidor»: la búsqueda en el ordenador se detiene, en Descargas aparece un archivo cifrado y en pantalla, su código. El código se muestra una sola vez.</li>
       <li>Pasa el archivo al servidor. Lo más fácil es enviárselo a tu bot y, en el mensaje siguiente, el código. El bot admite archivos de hasta 20 MB. O cópialo por SSH: la app muestra los comandos listos junto al código, solo tienes que cambiar <code>user@server</code> por tu acceso SSH.</li>
       <li>Conecta Telegram: en el servidor siempre hay que iniciar sesión aparte. El comando es el mismo, <code>sudo daymoon setup</code>.</li>
       <li>Activa el piloto automático con el botón «Continuar» del bot. No se activa solo: el servidor no puede comprobar si la búsqueda en el ordenador está detenida.</li>
@@ -99,7 +99,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
     <p>Si el modelo o el correo del archivo no son los del servidor, este te muestra adónde irán los datos y te pide confirmación. Acepta solo si tanto la clave como el buzón son tuyos: su dueño ve todo lo que pasa por ellos.</p>
 
     <h2 id="back">Volver al ordenador</h2>
-    <p>Ejecuta el comando en el servidor y apunta enseguida el código del archivo: no se volverá a mostrar. Después descarga el archivo y recíbelo en la app: Ajustes, apartado «Servidor», «Recibir un archivo». Aquí también activas tú el piloto automático.</p>
+    <p>Ejecuta el comando en el servidor y apunta enseguida el código del archivo: no se volverá a mostrar. Después descarga el archivo y recíbelo en la app: el mismo apartado «Servidor», «Recibir un archivo». Aquí también activas tú el piloto automático.</p>
     <pre><code>sudo daymoon export</code></pre>
     <p>El archivo aparece en la carpeta actual. Para descargarlo, ejecuta esto en tu ordenador, con tu acceso SSH en lugar de <code>user@server</code>:</p>
     <pre><code>scp "user@server:to-computer-*.jobhunt" .</code></pre>

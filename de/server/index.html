@@ -90,7 +90,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
 
     <h2 id="move">Umzug vom Computer</h2>
     <ol>
-      <li>Öffne in der App die Einstellungen, Abschnitt „Server“. Es gibt ihn seit Version 1.1: Fehlt er, <a href="../guide/#update">aktualisiere zuerst die App</a>. Klick auf „Auf einen Server umziehen“: Die Suche auf dem Computer stoppt, in den Downloads liegt eine verschlüsselte Datei, und auf dem Bildschirm steht der Code dazu. Der Code wird nur einmal angezeigt.</li>
+      <li>Öffne in der App die Einstellungen und klick unten auf „Sicherung“: Dort ist der Abschnitt „Server“. In „Pro“ steht er im Reiter „Allgemein“. Fehlt er, <a href="../guide/#update">aktualisiere zuerst die App</a>. Klick auf „Auf einen Server umziehen“: Die Suche auf dem Computer stoppt, in den Downloads liegt eine verschlüsselte Datei, und auf dem Bildschirm steht der Code dazu. Der Code wird nur einmal angezeigt.</li>
       <li>Übergib die Datei dem Server. Am einfachsten schickst du sie deinem Bot und in der nächsten Nachricht den Code: Das geht bis 20 MB. Oder kopiere sie per SSH: Die fertigen Befehle zeigt die App neben dem Code, statt <code>user@server</code> setzt du dein Login ein.</li>
       <li>Verbinde Telegram: Auf dem Server ist dafür immer eine eigene Anmeldung nötig. Der Befehl ist derselbe, <code>sudo daymoon setup</code>.</li>
       <li>Schalte den Autopiloten mit dem Knopf „Weiter“ im Bot ein. Von selbst startet er nicht: Der Server kann nicht prüfen, ob die Suche auf dem Computer gestoppt ist.</li>
@@ -99,7 +99,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
     <p>Weichen Modell oder Postfach in der Datei von denen auf dem Server ab, zeigt er, wohin die Daten gehen, und fragt nach. Stimme nur zu, wenn Schlüssel und Postfach dir gehören: Wem sie gehören, der sieht alles, was darüber läuft.</p>
 
     <h2 id="back">Zurück auf den Computer</h2>
-    <p>Führe den Befehl auf dem Server aus und notier dir gleich den Code zur Datei: Er wird kein zweites Mal angezeigt. Lade dann die Datei herunter und übernimm sie in der App: Einstellungen, Abschnitt „Server“, „Datei übernehmen“. Den Autopiloten schaltest du auch hier selbst ein.</p>
+    <p>Führe den Befehl auf dem Server aus und notier dir gleich den Code zur Datei: Er wird kein zweites Mal angezeigt. Lade dann die Datei herunter und übernimm sie in der App: im selben Abschnitt „Server“, „Datei übernehmen“. Den Autopiloten schaltest du auch hier selbst ein.</p>
     <pre><code>sudo daymoon export</code></pre>
     <p>Die Datei liegt im aktuellen Ordner. Um sie herunterzuladen, führe diesen Befehl auf deinem Computer aus, mit deinem Login statt <code>user@server</code>:</p>
     <pre><code>scp "user@server:to-computer-*.jobhunt" .</code></pre>

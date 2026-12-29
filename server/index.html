@@ -90,7 +90,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
 
     <h2 id="move">Moving from the computer</h2>
     <ol>
-      <li>In the app, open Settings, the “Server” section. It arrived in version 1.1: if you don’t see it, <a href="../guide/#update">update the app</a> first. Click “Move to a server”: search on the computer stops, an encrypted file appears in Downloads, and its code appears on the screen. The code is shown only once.</li>
+      <li>In the app, open Settings and click “Backup” at the bottom: the “Server” section is there. In Pro it’s on the “General” tab. If you don’t see it, <a href="../guide/#update">update the app</a> first. Click “Move to a server”: search on the computer stops, an encrypted file appears in Downloads, and its code appears on the screen. The code is shown only once.</li>
       <li>Pass the file to the server. The easiest way is to send it to your bot, with the code in the next message: that works for files up to 20 MB. Or copy it over SSH: the app shows ready-made commands next to the code. Just replace <code>user@server</code> with your own login.</li>
       <li>Connect Telegram: on the server it always logs in separately. The command is the same, <code>sudo daymoon setup</code>.</li>
       <li>Turn on autopilot with the “Continue” button in the bot. It won’t turn on by itself: the server can’t check that the computer has stopped.</li>
@@ -99,7 +99,7 @@ sudo env DAYMOON_RELEASE=https://github.com/Asada19/otklik/releases/latest/downl
     <p>If the model or email in the file differs from the one on the server, the server shows where your data will go and asks you to confirm. Agree only if both the key and the mailbox are yours: their owner sees everything that passes through them.</p>
 
     <h2 id="back">Moving back to the computer</h2>
-    <p>Run the command on the server and write down the file code right away: it won’t be shown again. Then download the file and accept it in the app: Settings, the “Server” section, “Accept a file”. Here too you turn on autopilot yourself.</p>
+    <p>Run the command on the server and write down the file code right away: it won’t be shown again. Then download the file and accept it in the app: the same “Server” section, “Accept a file”. Here too you turn on autopilot yourself.</p>
     <pre><code>sudo daymoon export</code></pre>
     <p>The file appears in the current folder. To download it, run this on your computer, with your own login in place of <code>user@server</code>:</p>
     <pre><code>scp "user@server:to-computer-*.jobhunt" .</code></pre>

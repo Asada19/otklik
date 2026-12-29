@@ -127,20 +127,22 @@ def test_models_strip(chrome, lang):  # noqa: F811
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_drawn_window_looks_like_the_app(chrome, lang):  # noqa: F811
-    """В нарисованном окне знак стоит у названия, а вкладки ровно по середине и никого не задевают."""
-    first = {"": "Home", "ru/": "Главная", "uk/": "Головна", "es/": "Inicio", "de/": "Start"}[lang]
+    """В нарисованном окне, как в «Простом» 1.2, вкладок нет: слева знак с названием, справа шестерёнка и выбор режима. Ничего не обрезано."""
+    modes = {"": ["Simple", "Pro"], "ru/": ["Простой", "Профи"], "uk/": ["Простий", "Профі"], "es/": ["Simple", "Pro"], "de/": ["Einfach", "Pro"]}[lang]
     with still(chrome, lang) as v:
         p = v.open(lang).page
-        assert p.locator(".win .nav p").first.inner_text() == first
-        for width in (*WIDE, *range(641, 1000, 20)):
+        assert p.locator(".win .mode p").all_inner_texts() == modes and not p.locator(".win .nav").count()
+        for width in (*WIDE, *range(641, 1000, 20), 390, 360):
             size(p, width)
-            win, nav, logo = (p.evaluate(BOX, q) for q in (".win", ".win .nav", ".win-name .logo"))
-            assert abs(nav["l"] + nav["r"] - win["l"] - win["r"]) < 2, width
-            name = p.evaluate("() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.win-name')); return r.getBoundingClientRect().right; }")
-            assert logo["r"] - logo["l"] == 20 and max(name, logo["r"]) + 6 <= nav["l"], width
-            if p.locator(".win .mode").is_visible():
-                assert p.evaluate(BOX, ".win .mode")["l"] >= nav["r"] + 6, width
-            assert win["r"] - nav["r"] > 12 and p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            win, gear, mode, logo = (p.evaluate(BOX, q) for q in (".win", ".tools > svg", ".win .mode", ".win-name .logo"))
+            left = p.evaluate("""() => { const r = document.createRange(), name = document.querySelector('.win-name'); r.selectNodeContents(name);
+                return name.offsetWidth ? r.getBoundingClientRect().right : document.querySelector('.dots').getBoundingClientRect().right; }""")
+            assert width < 641 or logo["r"] - logo["l"] == 20, width
+            assert left + 6 <= gear["l"] < gear["r"] < mode["l"] and 11 <= win["r"] - mode["r"] <= 17, width
+            field, inside = (p.evaluate(BOX, q) for q in (".board.on .cmd", ".board.on .hush"))
+            assert inside["b"] + 8 <= field["t"] and field["b"] <= win["b"] - 8, width
+            assert p.locator(".board.on .pulse *, .board.on .hush b").evaluate_all("all => all.every(e => e.scrollWidth <= e.clientWidth + 1 || !e.clientWidth)"), width
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 @pytest.mark.parametrize("theme", ["dark", "light"])
